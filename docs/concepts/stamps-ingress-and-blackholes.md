@@ -10,11 +10,20 @@ Open Reticulum meshes have no central account authority or global gatekeeper. In
 ## Defense-in-depth pipeline
 
 ```mermaid
-flowchart LR
-    Pkt["Inbound Traffic<br/>(TCP / LoRa / LAN)"] --> L1["1. OS & Listener<br/>nftables / ufw · client_limit<br/>fast_flapping · blocked_ips"]
-    L1 --> L2["2. Interface Gate<br/>IFAC · hop_limiter<br/>ingress_control · announce_rate"]
-    L2 --> L3["3. Network Stamps & Blackholes<br/>RNS 1.6.x [stamps] PoW<br/>Local & subscribed blackholes"]
-    L3 --> L4["4. LXMF Admission<br/>stamp_cost / tickets<br/>propagation_stamp_throttle"]
+flowchart TB
+    classDef rsMuted stroke-width:1.25px
+    classDef rsWarn stroke-width:1.5px
+    classDef rsAccent stroke-width:1.5px
+    classDef rsSuccess stroke-width:1.5px
+
+    Pkt["<b>Inbound Traffic</b><br/>TCP · LoRa · LAN"]:::rsMuted
+    L1["<b>1. OS &amp; Listener</b><br/>nftables / ufw · client_limit · fast_flapping · blocked_ips"]
+    L2["<b>2. Interface Gate</b><br/>IFAC · hop_limiter · ingress_control · announce_rate"]
+    L3["<b>3. Network Stamps &amp; Blackholes</b><br/>Reticulum 1.6.x PoW stamps · Local &amp; subscribed blackholes"]:::rsWarn
+    L4["<b>4. LXMF Admission</b><br/>Message &amp; propagation stamps · Tickets · Peer throttling"]:::rsAccent
+    Ok["<b>Accepted Traffic</b><br/>Routed or delivered cleanly"]:::rsSuccess
+
+    Pkt --> L1 --> L2 --> L3 --> L4 --> Ok
 ```
 
 ## 1. Proof-of-work stamps (Network & LXMF)

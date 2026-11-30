@@ -11,13 +11,23 @@ description: End-to-end Rust (lrgp-rs) and Python (lrgp-py) tutorial for buildin
 
 ```mermaid
 stateDiagram-v2
+    classDef rsAccent stroke-width:1.5px
+    classDef rsSuccess stroke-width:1.5px
+    classDef rsWarn stroke-width:1.5px
+    classDef rsMuted stroke-width:1.25px
+
     [*] --> Pending: challenge
     Pending --> Active: accept
     Pending --> Declined: decline
     Pending --> Expired: pending TTL
     Active --> Active: move / draw_offer / draw_decline
-    Active --> Finished: terminal move / resign / draw_accept
+    Active --> Completed: terminal move / resign / draw_accept
     Active --> Expired: active TTL
+
+    class Pending,Expired rsWarn
+    class Active rsAccent
+    class Completed rsSuccess
+    class Declined rsMuted
 ```
 
 Every LRGP action rides inside standard LXMF fields plus a human-readable fallback body for non-LRGP clients:

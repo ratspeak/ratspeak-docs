@@ -22,6 +22,20 @@ Links are used for stateful work: request/response APIs, reliable channels, larg
 
 ## Link Establishment
 
+```mermaid
+sequenceDiagram
+    participant Alice as Alice (Initiator)
+    participant Relay as Transport Relay
+    participant Bob as Bob (Destination)
+
+    Alice->>Relay: 1. Link Request (ephemeral key)
+    Relay->>Bob: Forward & mark Link ID
+    Bob->>Relay: 2. Signed Link Proof
+    Relay->>Alice: Return proof on marked path
+    Note over Alice,Bob: 3. Active forward-secret Link
+    Alice-->>Bob: 4. Optional Identify (encrypted)
+```
+
 At a high level, link establishment works like this:
 
 1. **Link request.** The initiator creates fresh ephemeral key material and sends a Link Request packet to the destination hash.
@@ -90,16 +104,25 @@ LXMF is deliberately small enough for constrained links but flexible enough for 
 
 ```mermaid
 flowchart TD
-    S["Send LXMF Message (Automatic)"] --> Q1{"Attachment / Game<br/>or > 287 B?"}
-    Q1 -- "No (short text + ratchet known)" --> Opp["Opportunistic<br/>(single encrypted packet)"]
-    Q1 -- "Yes" --> Dir["Direct<br/>(ephemeral Link / Resource)"]
-    Opp -- "Proof received" --> Del["Delivered ✓✓"]
-    Dir -- "Link / Resource proof" --> Del
-    Opp -- "Terminal failure" --> Q2{"Offline Inbox<br/>reachable?"}
-    Dir -- "Terminal failure" --> Q2
-    Q2 -- "Yes" --> Prop["In Offline Inbox ✉<br/>(sealed on propagation node)"]
-    Q2 -- "No (Keep trying ON)" --> Wait["Waiting to send ⏳<br/>(retries up to 24 h)"]
-    Q2 -- "No (Keep trying OFF)" --> Fail["Not delivered !"]
+    classDef rsAccent stroke-width:1.5px
+    classDef rsSuccess stroke-width:1.5px
+    classDef rsWarn stroke-width:1.5px
+    classDef rsDanger stroke-width:1.5px
+
+    S["<b>Send Message (Automatic)</b>"]:::rsAccent --> Pick{"Short text, ratchet known,<br/>no open Link, fits 1 packet?"}
+    Pick -- "Yes" --> Opp["<b>Opportunistic</b><br/>1 encrypted packet"]
+    Pick -- "No" --> Dir["<b>Direct</b><br/>Link or Resource"]
+    Opp --> Proof{"Proof<br/>received?"}
+    Dir --> Proof
+    Proof -- "Yes" --> Del["<b>Delivered</b><br/>Proof verified"]:::rsSuccess
+    Proof -- "No" --> Inbox{"Offline Inbox<br/>configured?"}
+    Inbox -- "Yes" --> PropTry["<b>Try Offline Inbox</b><br/>Deposit sealed blob"]
+    PropTry -- "Accepted" --> Prop["<b>In Offline Inbox</b><br/>Held for pickup"]:::rsAccent
+    PropTry -- "Failed" --> Retry{"Network error &amp;<br/>Keep trying ON?"}
+    Inbox -- "No" --> Retry
+    Retry -- "Yes (&lt; 24 h)" --> Wait["<b>Waiting to send</b><br/>Retries on wake / 5 m"]:::rsWarn
+    Wait -. "Retry" .-> Pick
+    Retry -- "No / expired" --> Fail["<b>Not delivered</b><br/>Failed or timed out"]:::rsDanger
 ```
 
 LXMF can deliver a message three ways.

@@ -11,18 +11,20 @@ The `Ratspeak` desktop and mobile application pairs a layered Rust workspace (ed
 
 ```mermaid
 flowchart TB
-    UI["dashboard/ (Vanilla HTML / Modular CSS / JS)<br/>Served via Tauri asset protocol · Zero embedded HTTP server"]
-    Shell["src-tauri + ratspeak-tauri<br/>#[tauri::command] IPC bridge · TauriEmitter"]
-    RT["ratspeak-runtime<br/>AppState · RNS / LXMF / LRGP / rsLXST async loops · Zero Tauri deps"]
-    DB["ratspeak-db<br/>SQLite WAL · r2d2 pool · Schema migrations"]
-    Core["ratspeak-core<br/>Domain types · Emitter trait · AppError · Zero IPC/DB/RNS deps"]
-    Proto["Sibling Protocol Workspaces<br/>rsReticulum · rsLXMF · rsLXST (lxst-voice) · lrgp-rs"]
+    classDef rsAccent stroke-width:1.5px
+    classDef rsMuted stroke-width:1.25px
+
+    UI["<b>dashboard/</b><br/>Vanilla HTML, CSS &amp; JS · Tauri asset protocol"]:::rsAccent
+    Shell["<b>src-tauri + ratspeak-tauri</b><br/>#[tauri::command] IPC bridge &amp; TauriEmitter"]
+    RT["<b>ratspeak-runtime</b><br/>AppState &amp; async RNS / LXMF / LRGP / LXST loops"]
+    DB["<b>ratspeak-db</b><br/>SQLite WAL · r2d2 pool · Migrations"]
+    Core["<b>ratspeak-core</b><br/>Domain types · Emitter · AppError"]:::rsMuted
+    Proto["<b>Protocol Crates</b><br/>rsReticulum · rsLXMF · lrgp-rs · rsLXST"]:::rsMuted
 
     UI <-->|"invoke / listen"| Shell --> RT
     RT --> DB --> Core
     RT --> Core
     RT --> Proto
-    Shell --> Core
 ```
 
 | Workspace crate / dir | Role & dependency boundary |

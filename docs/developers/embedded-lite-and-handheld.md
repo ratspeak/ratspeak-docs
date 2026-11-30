@@ -11,10 +11,15 @@ Ratspeak's embedded stack brings byte-exact Reticulum and LXMF to memory-constra
 
 ```mermaid
 flowchart TB
-    FW["ESP32-S3 C++ Firmware (ratspeak-handheld)<br/>LVGL UI · Radio HAL (SX1262 / LR1110) · Wi-Fi · LittleFS / SD · Clocks & RNG"]
-    ABI["C ABI Static Library (libratspeak_protocol.a + ratspeak_protocol.h)<br/>Opaque ctx · Caller-owned transport & scratch buffers · Zero-unwind panic contract · Resumable PoW jobs"]
-    LITE["no_std Rust Protocol Core (Rust 1.87+)<br/>rsLXMFLite (lxmf-lite-core) · rsReticulumLite (rns-lite-core) · lxst-embedded / lxst-codec2"]
-    FW <-->|"C FFI calls + caller buffers"| ABI <--> LITE
+    classDef rsAccent stroke-width:1.5px
+    classDef rsWarn stroke-width:1.5px
+    classDef rsMuted stroke-width:1.25px
+
+    FW["<b>ESP32-S3 C++ Firmware (ratspeak-handheld)</b><br/>LVGL UI · Radio HAL (SX1262 / LR1110) · Wi-Fi · LittleFS / SD"]:::rsAccent
+    ABI["<b>C ABI Static Library (libratspeak_protocol.a)</b><br/>ratspeak_protocol.h · Caller-owned buffers · Zero-unwind · Resumable PoW"]:::rsWarn
+    LITE["<b>no_std Rust Protocol Core (Rust 1.87+)</b><br/>rns-lite-core · lxmf-lite-core · lxst-embedded / lxst-codec2"]:::rsMuted
+
+    FW <-->|"C FFI + caller buffers"| ABI <-->|"no_std calls"| LITE
 ```
 
 ## 1. `rsReticulumLite` (`rns-lite-core`)

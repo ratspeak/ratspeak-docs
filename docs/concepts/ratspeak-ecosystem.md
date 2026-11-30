@@ -12,10 +12,14 @@ For messaging, start with [Choosing Your Setup](../getting-started/choosing-your
 
 ```mermaid
 flowchart TB
-    Apps["Applications & Devices<br/>Ratspeak App (Desktop/Mobile) · Ratspeak Handheld (ESP32-S3) · CLI Tools"]
-    Mid["Messaging, Voice & Games<br/>rsLXMF / rsLXMFLite · rsLXST (Voice) · LRGP (Games) · LXMFace"]
-    Net["Reticulum Transport & Crypto<br/>rsReticulum / rsReticulumLite · Identities · Links · Channels · Resources · Stamps"]
-    Phys["Physical & Overlay Carriers<br/>LoRa (RNode) · LAN (AutoInterface) · TCP / Backbone · Bluetooth · Serial / KISS · I2P"]
+    classDef rsAccent stroke-width:1.5px
+    classDef rsMuted stroke-width:1.25px
+
+    Apps["<b>Applications &amp; Devices</b><br/>Ratspeak (Desktop / Mobile) · Handheld (ESP32-S3) · CLI Tools"]:::rsAccent
+    Mid["<b>Messaging, Voice &amp; Games</b><br/>rsLXMF / Lite · rsLXST (Voice) · LRGP (Games) · LXMFace"]
+    Net["<b>Reticulum Transport &amp; Crypto</b><br/>rsReticulum / Lite · Identities · Links · Resources · Stamps"]
+    Phys["<b>Physical &amp; Overlay Carriers</b><br/>LoRa (RNode) · LAN · TCP / Backbone · Bluetooth · Serial · I2P"]:::rsMuted
+
     Apps --> Mid --> Net --> Phys
 ```
 

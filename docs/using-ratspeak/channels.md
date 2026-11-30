@@ -13,16 +13,34 @@ Channels are shared text conversations hosted by a hub. Unlike private LXMF chat
 
 ## Private LXMF vs. Channels
 
+### Private LXMF — end-to-end encrypted
+
 ```mermaid
-flowchart LR
-    subgraph Private["Private LXMF Message (End-to-End Encrypted)"]
-      A1["Alice"] -->|"Sealed for Bob only"| N1["Transport / Offline Inbox<br/>(cannot read plaintext)"] -->|"Sealed"| B1["Bob<br/>(decrypts)"]
-    end
-    subgraph Chan["Channels (Hub-Readable Group Room)"]
-      A2["Alice"] -->|"Link encrypted to Hub"| H2["Channel Hub<br/>(READS & relays plaintext)"]
-      H2 -->|"Link encrypted to Bob"| B2["Bob"]
-      H2 -->|"Link encrypted to Carol"| C2["Carol"]
-    end
+flowchart TB
+    classDef rsMuted stroke-width:1.25px
+    classDef rsSuccess stroke-width:1.5px
+
+    A1["<b>Alice</b> — Encrypts message for Bob"]
+    N1["<b>Transport / Offline Inbox</b><br/>Forwards or stores sealed bytes · Cannot read plaintext"]:::rsMuted
+    B1["<b>Bob</b> — Decrypts private message"]:::rsSuccess
+
+    A1 -->|"Encrypted for Bob"| N1 -->|"Still sealed"| B1
+```
+
+### Channels — hub-readable group room
+
+```mermaid
+flowchart TB
+    classDef rsWarn stroke-width:1.5px
+
+    A2["<b>Alice</b> — Sends channel message"]
+    H2["<b>Channel Hub</b><br/>Reads &amp; relays room plaintext"]:::rsWarn
+    B2["<b>Bob</b>"]
+    C2["<b>Carol</b>"]
+
+    A2 -->|"Link to Hub"| H2
+    H2 -->|"Link to Bob"| B2
+    H2 -->|"Link to Carol"| C2
 ```
 
 | Property | Private Messages (LXMF) | Channels |

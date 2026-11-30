@@ -20,23 +20,26 @@ Because the default ports and directories are separate, desktop Ratspeak and a s
 
 ## Common deployment topologies
 
+### Single server (shared instance)
+
 ```mermaid
 flowchart LR
-    subgraph Host["Single Server (Shared Instance)"]
-      RNS["rnsd-rs<br/>(owns TCP / LoRa interfaces)<br/>127.0.0.1:37428–37429"]
-      LXMD["lxmd-rs<br/>(Offline Inbox)"]
-      CLI["rnstatus-rs / rnpath-rs / rngit-rs"]
-      LXMD <-->|local RPC| RNS
-      CLI <-->|local RPC| RNS
-    end
+    classDef rsAccent stroke-width:1.5px
+    classDef rsMuted stroke-width:1.25px
 
-    subgraph Field["LoRa-to-IP Community Gateway"]
-      HH["Handheld / RNode<br/>(LoRa Medium Fast)"]
-      PI["Raspberry Pi Gateway<br/>LoRa: mode=gateway<br/>WAN: mode=boundary"]
-      VPS["VPS Backbone Hub<br/>BackboneInterface<br/>mode=gateway"]
-      HH <-->|LoRa RF| PI
-      PI <-->|TCP / Backbone| VPS
-    end
+    LXMD["<b>lxmd-rs</b><br/>Offline Inbox"] <-->|"Local RPC"| RNS["<b>rnsd-rs</b><br/>Owns TCP &amp; LoRa<br/>127.0.0.1:37428–37429"]:::rsAccent
+    CLI["<b>CLI Tools</b><br/>rnstatus · rnpath · rngit"]:::rsMuted <-->|"Local RPC"| RNS
+```
+
+### LoRa-to-IP community gateway
+
+```mermaid
+flowchart LR
+    classDef rsAccent stroke-width:1.5px
+    classDef rsMuted stroke-width:1.25px
+
+    HH["<b>Handheld</b><br/>LoRa RF"]:::rsMuted <-->|"LoRa"| PI["<b>Raspberry Pi</b><br/>LoRa: gateway<br/>WAN: boundary"]
+    PI <-->|"TCP"| VPS["<b>VPS Hub</b><br/>Backbone<br/>(gateway)"]:::rsAccent
 ```
 
 ### RNode-over-TCP vs. Reticulum `TCPClientInterface`
@@ -45,8 +48,11 @@ These two TCP connections are frequently confused:
 
 ```mermaid
 flowchart LR
-    A["Ratspeak / rnsd-rs"] -- "TCPClientInterface<br/>(HDLC Reticulum packets)" --> B["Remote rnsd-rs / Public Hub<br/>(port 4242)"]
-    C["Ratspeak / rnsd-rs"] -- "RNodeInterface (tcp://)<br/>(KISS radio control stream)" --> D["Networked RNode Bridge<br/>(controls remote LoRa chip)"]
+    classDef rsAccent stroke-width:1.5px
+    classDef rsWarn stroke-width:1.5px
+
+    A["<b>Ratspeak</b><br/>or rnsd-rs"] -->|"TCPClientInterface<br/>Reticulum HDLC packets"| B["<b>Remote rnsd-rs / Hub</b><br/>Public or private node (:4242)"]:::rsAccent
+    C["<b>Ratspeak</b><br/>or rnsd-rs"] -->|"RNodeInterface (tcp://)<br/>KISS radio control stream"| D["<b>Networked RNode Bridge</b><br/>Private LAN / VPN radio control"]:::rsWarn
 ```
 
 - Use **`TCPClientInterface` / `BackboneInterface`** to join another Reticulum node over the internet or LAN.

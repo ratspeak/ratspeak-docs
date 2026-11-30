@@ -128,6 +128,14 @@ html.docs-doc-page{
   --tk-plain:#15204a;--tk-com:#5a6488;--tk-kw:#1838ed;--tk-str:#0b7a46;--tk-fn:#8a5300;--tk-num:#a3127a;--tk-punc:#3b4673;
   --a-note:#3b4673;--a-note-bg:#f1f3f9;--a-tip:#0b7a46;--a-tip-bg:#e6f5ec;--a-info:#1838ed;--a-info-bg:#eaefff;
   --a-warn:#8a5300;--a-warn-bg:#fff3dc;--a-danger:#c0262d;--a-danger-bg:#fdeaea;
+  --mm-canvas:#f8faff;--mm-node-bg:#ffffff;--mm-node-border:rgb(21 32 74 / .24);--mm-node-text:#15204a;--mm-sub-text:#3b4673;
+  --mm-cluster-bg:#eef2ff;--mm-cluster-border:rgb(24 56 237 / .26);--mm-cluster-title:#1838ed;
+  --mm-edge:#5a6488;--mm-edge-label-bg:#f8faff;--mm-edge-label-text:#3b4673;
+  --mm-accent-bg:#eaefff;--mm-accent-border:#1838ed;--mm-accent-text:#15204a;
+  --mm-tip-bg:#e6f5ec;--mm-tip-border:#0b7a46;--mm-tip-text:#0b5130;
+  --mm-warn-bg:#fff3dc;--mm-warn-border:#a66300;--mm-warn-text:#5e3800;
+  --mm-danger-bg:#fdeaea;--mm-danger-border:#c0262d;--mm-danger-text:#7d161b;
+  --mm-muted-bg:#f1f3f9;--mm-muted-border:rgb(21 32 74 / .20);--mm-muted-text:#3b4673;
   --ifm-background-color:var(--bg);--ifm-font-color-base:var(--text);--ifm-heading-color:var(--heading);--ifm-heading-font-weight:700;
   --ifm-link-color:var(--link);--ifm-link-hover-color:var(--link-hover);
   --ifm-font-size-base:16px;--ifm-line-height-base:1.625;
@@ -145,6 +153,14 @@ html.docs-doc-page[data-theme='dark']{
   --tk-plain:#e3e8f8;--tk-com:#8f99c2;--tk-kw:#a9b8ff;--tk-str:#9fe6c0;--tk-fn:#ffd58a;--tk-num:#ff9fd6;--tk-punc:#c3cae4;
   --a-note:#c3cae4;--a-note-bg:#1b2459;--a-tip:#6fe0a9;--a-tip-bg:#15302f;--a-info:#a9b8ff;--a-info-bg:#1e2a70;
   --a-warn:#ffc766;--a-warn-bg:#352d1c;--a-danger:#ff9b9b;--a-danger-bg:#3a1f2e;
+  --mm-canvas:#0f163c;--mm-node-bg:#1b2459;--mm-node-border:rgb(169 184 255 / .34);--mm-node-text:#f1f5ff;--mm-sub-text:#c3cae4;
+  --mm-cluster-bg:#141d4d;--mm-cluster-border:rgb(169 184 255 / .28);--mm-cluster-title:#a9b8ff;
+  --mm-edge:#8f9ed9;--mm-edge-label-bg:#0f163c;--mm-edge-label-text:#c3cae4;
+  --mm-accent-bg:#22307a;--mm-accent-border:#a9b8ff;--mm-accent-text:#f1f5ff;
+  --mm-tip-bg:#13342c;--mm-tip-border:#5fe0a1;--mm-tip-text:#d8faea;
+  --mm-warn-bg:#362c18;--mm-warn-border:#ffc766;--mm-warn-text:#ffebc4;
+  --mm-danger-bg:#3d1c2b;--mm-danger-border:#ff8f8f;--mm-danger-text:#ffd6d6;
+  --mm-muted-bg:#151e4a;--mm-muted-border:rgb(169 184 255 / .24);--mm-muted-text:#c3cae4;
 }
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 html.docs-doc-page :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
@@ -461,9 +477,94 @@ html.docs-doc-page[data-rs-section='tutorials'] .rs-nav a[data-section='tutorial
 .docs-doc-page .tabs__item:hover{background:var(--tint);color:var(--text)}
 .docs-doc-page .tabs__item--active{border-bottom-color:var(--link);color:var(--link)}
 
-/* ── Mermaid diagrams ── */
-.docs-doc-page .docusaurus-mermaid-container{margin:24px 0;padding:16px;border:1px solid var(--hairline);background:var(--surface);overflow-x:auto}
-.docs-doc-page .docusaurus-mermaid-container svg{max-width:100%;height:auto;display:block;margin:0 auto}
+/* ── Mermaid diagrams: Ratspeak Paper / Cobalt visual system ── */
+.docs-doc-page .docusaurus-mermaid-container{margin:24px 0 28px;padding:22px 18px;border:1px solid var(--hairline);background:var(--mm-canvas);overflow-x:auto}
+.docs-doc-page .docusaurus-mermaid-container svg{max-width:100%;height:auto;display:block;margin:0 auto;font-family:'DM Sans',system-ui,sans-serif!important}
+.docs-doc-page .docusaurus-mermaid-container svg .node rect,
+.docs-doc-page .docusaurus-mermaid-container svg .node polygon,
+.docs-doc-page .docusaurus-mermaid-container svg .node circle,
+.docs-doc-page .docusaurus-mermaid-container svg .node ellipse,
+.docs-doc-page .docusaurus-mermaid-container svg .node path,
+.docs-doc-page .docusaurus-mermaid-container svg .statediagram-state rect.basic,
+.docs-doc-page .docusaurus-mermaid-container svg .actor{fill:var(--mm-node-bg)!important;stroke:var(--mm-node-border)!important;stroke-width:1.35px!important}
+.docs-doc-page .docusaurus-mermaid-container svg .node rect,
+.docs-doc-page .docusaurus-mermaid-container svg .statediagram-state rect.basic,
+.docs-doc-page .docusaurus-mermaid-container svg rect.actor{rx:5px;ry:5px}
+.docs-doc-page .docusaurus-mermaid-container svg .nodeLabel,
+.docs-doc-page .docusaurus-mermaid-container svg .nodeLabel p,
+.docs-doc-page .docusaurus-mermaid-container svg .nodeLabel span,
+.docs-doc-page .docusaurus-mermaid-container svg .node .label,
+.docs-doc-page .docusaurus-mermaid-container svg .statediagram-state .nodeLabel,
+.docs-doc-page .docusaurus-mermaid-container svg text.actor>tspan,
+.docs-doc-page .docusaurus-mermaid-container svg .messageText{color:var(--mm-node-text)!important;fill:var(--mm-node-text)!important;font-family:'DM Sans',system-ui,sans-serif!important;font-size:14.5px!important;line-height:1.38!important}
+.docs-doc-page .docusaurus-mermaid-container svg .nodeLabel b,
+.docs-doc-page .docusaurus-mermaid-container svg .nodeLabel strong{font-weight:700}
+.docs-doc-page .docusaurus-mermaid-container svg .cluster rect{fill:var(--mm-cluster-bg)!important;stroke:var(--mm-cluster-border)!important;stroke-width:1.25px!important;stroke-dasharray:4 3;rx:6px;ry:6px}
+.docs-doc-page .docusaurus-mermaid-container svg .cluster-label .nodeLabel,
+.docs-doc-page .docusaurus-mermaid-container svg .cluster-label span,
+.docs-doc-page .docusaurus-mermaid-container svg .cluster-label p{color:var(--mm-cluster-title)!important;fill:var(--mm-cluster-title)!important;font-weight:700!important;font-size:13.5px!important;letter-spacing:.01em}
+.docs-doc-page .docusaurus-mermaid-container svg .flowchart-link,
+.docs-doc-page .docusaurus-mermaid-container svg .transition,
+.docs-doc-page .docusaurus-mermaid-container svg path.path,
+.docs-doc-page .docusaurus-mermaid-container svg .messageLine0,
+.docs-doc-page .docusaurus-mermaid-container svg .messageLine1,
+.docs-doc-page .docusaurus-mermaid-container svg .actor-line{stroke:var(--mm-edge)!important;stroke-width:1.5px!important}
+.docs-doc-page .docusaurus-mermaid-container svg .actor-line{stroke-width:1.25px!important;stroke-dasharray:4 3}
+.docs-doc-page .docusaurus-mermaid-container svg .marker,
+.docs-doc-page .docusaurus-mermaid-container svg marker path,
+.docs-doc-page .docusaurus-mermaid-container svg .arrowheadPath,
+.docs-doc-page .docusaurus-mermaid-container svg #arrowhead path,
+.docs-doc-page .docusaurus-mermaid-container svg #crosshead path{fill:var(--mm-edge)!important;stroke:var(--mm-edge)!important}
+/* Edge labels: cleanly blended into canvas (beats Mermaid's #id .edgeLabel p rule) */
+.docs-doc-page .docusaurus-mermaid-container svg .edgeLabel foreignObject{overflow:visible}
+.docs-doc-page .docusaurus-mermaid-container svg .edgeLabel,
+.docs-doc-page .docusaurus-mermaid-container svg .edgeLabel div,
+.docs-doc-page .docusaurus-mermaid-container svg .edgeLabel span,
+.docs-doc-page .docusaurus-mermaid-container svg .edgeLabel p{background:var(--mm-edge-label-bg)!important;background-color:var(--mm-edge-label-bg)!important;color:var(--mm-edge-label-text)!important;fill:var(--mm-edge-label-text)!important;font-family:'DM Sans',system-ui,sans-serif!important;font-size:13px!important;font-weight:400!important;line-height:1.3!important}
+.docs-doc-page .docusaurus-mermaid-container svg .edgeLabel rect,
+.docs-doc-page .docusaurus-mermaid-container svg .edgeLabel .labelBkg,
+.docs-doc-page .docusaurus-mermaid-container svg .labelBox{background:var(--mm-edge-label-bg)!important;background-color:var(--mm-edge-label-bg)!important;fill:var(--mm-edge-label-bg)!important;opacity:1!important}
+.docs-doc-page .docusaurus-mermaid-container svg .edgeLabel p{padding:1px 3px!important;margin:0!important;border-radius:3px}
+.docs-doc-page .docusaurus-mermaid-container svg .note{fill:var(--mm-accent-bg)!important;stroke:var(--mm-accent-border)!important;stroke-width:1.25px!important;rx:5px;ry:5px}
+.docs-doc-page .docusaurus-mermaid-container svg .noteText>tspan{fill:var(--mm-accent-text)!important;font-family:'DM Sans',system-ui,sans-serif!important;font-size:13.5px!important}
+.docs-doc-page .docusaurus-mermaid-container svg circle.state-start{fill:var(--mm-cluster-title)!important;stroke:var(--mm-cluster-title)!important}
+.docs-doc-page .docusaurus-mermaid-container svg .state-end{stroke:var(--mm-cluster-title)!important}
+/* Semantic node accents (high-specificity for both flowcharts and stateDiagram-v2) */
+.docs-doc-page .docusaurus-mermaid-container svg .node.rsAccent rect,
+.docs-doc-page .docusaurus-mermaid-container svg .node.rsAccent polygon,
+.docs-doc-page .docusaurus-mermaid-container svg .node.rsAccent path,
+.docs-doc-page .docusaurus-mermaid-container svg .statediagram-state.rsAccent rect.basic{fill:var(--mm-accent-bg)!important;stroke:var(--mm-accent-border)!important;stroke-width:1.5px!important}
+.docs-doc-page .docusaurus-mermaid-container svg .node.rsAccent .nodeLabel,
+.docs-doc-page .docusaurus-mermaid-container svg .node.rsAccent .nodeLabel p,
+.docs-doc-page .docusaurus-mermaid-container svg .statediagram-state.rsAccent .nodeLabel{color:var(--mm-accent-text)!important;fill:var(--mm-accent-text)!important}
+.docs-doc-page .docusaurus-mermaid-container svg .node.rsSuccess rect,
+.docs-doc-page .docusaurus-mermaid-container svg .node.rsSuccess polygon,
+.docs-doc-page .docusaurus-mermaid-container svg .node.rsSuccess path,
+.docs-doc-page .docusaurus-mermaid-container svg .statediagram-state.rsSuccess rect.basic{fill:var(--mm-tip-bg)!important;stroke:var(--mm-tip-border)!important;stroke-width:1.5px!important}
+.docs-doc-page .docusaurus-mermaid-container svg .node.rsSuccess .nodeLabel,
+.docs-doc-page .docusaurus-mermaid-container svg .node.rsSuccess .nodeLabel p,
+.docs-doc-page .docusaurus-mermaid-container svg .statediagram-state.rsSuccess .nodeLabel{color:var(--mm-tip-text)!important;fill:var(--mm-tip-text)!important}
+.docs-doc-page .docusaurus-mermaid-container svg .node.rsWarn rect,
+.docs-doc-page .docusaurus-mermaid-container svg .node.rsWarn polygon,
+.docs-doc-page .docusaurus-mermaid-container svg .node.rsWarn path,
+.docs-doc-page .docusaurus-mermaid-container svg .statediagram-state.rsWarn rect.basic{fill:var(--mm-warn-bg)!important;stroke:var(--mm-warn-border)!important;stroke-width:1.5px!important}
+.docs-doc-page .docusaurus-mermaid-container svg .node.rsWarn .nodeLabel,
+.docs-doc-page .docusaurus-mermaid-container svg .node.rsWarn .nodeLabel p,
+.docs-doc-page .docusaurus-mermaid-container svg .statediagram-state.rsWarn .nodeLabel{color:var(--mm-warn-text)!important;fill:var(--mm-warn-text)!important}
+.docs-doc-page .docusaurus-mermaid-container svg .node.rsDanger rect,
+.docs-doc-page .docusaurus-mermaid-container svg .node.rsDanger polygon,
+.docs-doc-page .docusaurus-mermaid-container svg .node.rsDanger path,
+.docs-doc-page .docusaurus-mermaid-container svg .statediagram-state.rsDanger rect.basic{fill:var(--mm-danger-bg)!important;stroke:var(--mm-danger-border)!important;stroke-width:1.5px!important}
+.docs-doc-page .docusaurus-mermaid-container svg .node.rsDanger .nodeLabel,
+.docs-doc-page .docusaurus-mermaid-container svg .node.rsDanger .nodeLabel p,
+.docs-doc-page .docusaurus-mermaid-container svg .statediagram-state.rsDanger .nodeLabel{color:var(--mm-danger-text)!important;fill:var(--mm-danger-text)!important}
+.docs-doc-page .docusaurus-mermaid-container svg .node.rsMuted rect,
+.docs-doc-page .docusaurus-mermaid-container svg .node.rsMuted polygon,
+.docs-doc-page .docusaurus-mermaid-container svg .node.rsMuted path,
+.docs-doc-page .docusaurus-mermaid-container svg .statediagram-state.rsMuted rect.basic{fill:var(--mm-muted-bg)!important;stroke:var(--mm-muted-border)!important;stroke-width:1.25px!important}
+.docs-doc-page .docusaurus-mermaid-container svg .node.rsMuted .nodeLabel,
+.docs-doc-page .docusaurus-mermaid-container svg .node.rsMuted .nodeLabel p,
+.docs-doc-page .docusaurus-mermaid-container svg .statediagram-state.rsMuted .nodeLabel{color:var(--mm-muted-text)!important;fill:var(--mm-muted-text)!important}
 
 /* ── Search highlight on target page ── */
 mark[class*='search-result-highlight']{background:var(--cta);color:var(--on-cta);padding:0 2px}
