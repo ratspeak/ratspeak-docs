@@ -1,36 +1,62 @@
 ---
 sidebar_label: Stamps, ingress & blackholes
-description: How Reticulum 1.6.x and LXMF 1.3.x resist floods and spam with proof-of-work stamps, ingress control, and blackhole lists.
+description: How Reticulum 1.6.x and LXMF 1.3.x resist floods and spam with proof-of-work stamps, ingress control, packet filters, and opt-in blackhole lists.
 ---
 
 # Stamps, ingress control, and blackholes
 
-Open mesh networks have no central registration gatekeeper. Instead, Reticulum and LXMF combine three complementary defense layers to raise the cost of spam and floods without breaking decentralization.
+Open Reticulum meshes have no central account authority or global gatekeeper. Instead, Reticulum (`1.6.x` / `rsReticulum 1.5.x`) and LXMF (`1.3.x` / `rsLXMF 1.5.x`) layer independent, local defenses so every operator can resist traffic floods and spam without sacrificing decentralization.
+
+## Defense-in-depth pipeline
+
+```mermaid
+flowchart LR
+    Pkt["Inbound Traffic<br/>(TCP / LoRa / LAN)"] --> L1["1. OS & Listener<br/>nftables / ufw · client_limit<br/>fast_flapping · blocked_ips"]
+    L1 --> L2["2. Interface Gate<br/>IFAC · hop_limiter<br/>ingress_control · announce_rate"]
+    L2 --> L3["3. Network Stamps & Blackholes<br/>RNS 1.6.x [stamps] PoW<br/>Local & subscribed blackholes"]
+    L3 --> L4["4. LXMF Admission<br/>stamp_cost / tickets<br/>propagation_stamp_throttle"]
+```
 
 ## 1. Proof-of-work stamps (Network & LXMF)
 
-A **stamp** is a small Hashcash-style proof-of-work value attached to an announce, path request, link request, or LXMF message. Generating a stamp requires modest CPU work from the sender; verifying it takes a single cheap hash check on the receiver.
+A **stamp** is a lightweight Hashcash-style proof-of-work value attached to an announce, path request, link request, or LXMF message. Generating a stamp requires bounded CPU time on the sender; verifying it is a single cheap hash check on every router or recipient.
 
-- **Network stamps (Reticulum 1.6.x, `[stamps]`):** Protect transport routers against mass announce floods, path-request storms, and link-request floods (`destination_cost`, `pr_cost`, `lr_cost`). Costs can be fractional (e.g. `15.8`, `23.5`).
-- **LXMF stamps & tickets (LXMF 1.3.x):** Protect messaging recipients and propagation nodes against unsolicited message spam (`stamp_cost`, `propagation_stamp_cost_target`, `peering_cost`).
-- **Tickets (fast path for known peers):** Once two people correspond, a recipient can issue a time-bounded **ticket** allowing the peer to bypass LXMF proof-of-work on subsequent messages — keeping first contact expensive for spammers while everyday chats stay instant and battery-friendly.
+### Reticulum 1.6.x network stamps (`[stamps]`)
 
-## 2. Ingress control (`ingress_control`)
+Network stamps protect transport routers against mass announce floods, path-request storms, and link-request floods. Both costs and values use **fractional floating-point numbers** (`f64` in `rsReticulum 1.5.x`):
 
-Ingress control protects every interface against sudden announce or path-request bursts — whether from a misbehaving peer, a reconnecting branch, or a deliberate flood.
+| Stamp type | Default inbound cost (`*_cost`) | Default outbound target (`*_value`) | Purpose |
+|---|---:|---:|---|
+| **Destination announces** | `23.5` | `25.0` | Bounds mass destination announce generation |
+| **Path requests (PR)** | `15.8` | `15.8` | Raises cost of path-request amplification storms |
+| **Link requests (LR)** | `12.5` | *(per destination)* | Protects link responders from handshake floods (`lr_cost`, max `40`) |
 
-- **New vs. established windows:** A newly started interface uses tighter burst thresholds (`ic_burst_freq_new = 3.0/s`, `ic_pr_burst_freq_new = 3.0/s`) during its initial `ic_new_time` (default 2 hours), then relaxes to established thresholds (`ic_burst_freq = 10.0/s`, `ic_pr_burst_freq = 8.0/s`).
-- **Bounded holding queue:** Once incoming announces exceed the burst rate, excess announces are held in a bounded queue (`ic_max_held_announces = 64`) for `ic_burst_hold` + `ic_burst_penalty` seconds, then released steadily every `ic_held_release_interval` (5 s). Already-known active destinations still get priority over floods of brand-new unknown hashes.
-- **Per-destination rate limiting:** `announce_rate_target`, `announce_rate_grace`, and `announce_rate_penalty` throttle individual noisy destinations without penalizing quiet neighbors on the same link.
+Reticulum rolls network stamps out in phases: `1.6.0` (`rsReticulum 1.5.0`) validates stamps and stamps link requests when a destination advertises a cost; `1.6.1` (`rsReticulum 1.5.1`) turns on `stamp_destinations = yes` and `stamp_prs = yes` by default; `enforce_stamps` remains opt-in until `1.6.2` so operators can avoid dropping pre-1.6 peers prematurely.
+
+### LXMF 1.3.x message & propagation stamps + tickets
+
+- **Direct message stamps (`[lxmf] stamp_cost`, default `12`):** Recipients advertise their desired cost in `lxmf.delivery` announces.
+- **Propagation stamps (`propagation_stamp_cost_target = 16.0`, `flexibility = 3.0`, `peering_cost = 18.0`):** Propagation nodes reject under-stamped deposits and throttle misbehaving sync peers for `propagation_stamp_throttle` minutes (minimum `5`).
+- **Tickets (fast path for known correspondents):** Once two people correspond, a recipient can issue a time-bounded **ticket** that lets the peer bypass LXMF proof-of-work on future messages. Tickets keep first contact expensive for spammers while everyday chats remain instant and battery-friendly (tickets expire and never bypass a local block).
+
+## 2. Ingress control (`ingress_control`) & rate limits
+
+Ingress control is **enabled by default** (`ingress_control = yes`) on every Reticulum interface to absorb sudden announce or path-request bursts — whether from a reconnecting subnet, a misconfigured device, or a deliberate flood:
+
+- **New vs. established windows:** During the first `ic_new_time` seconds (`7200` s = 2 hours) after an interface comes up, tighter burst triggers apply (`ic_burst_freq_new = 3.0/s` for announces, `ic_pr_burst_freq_new = 3.0/s` for path requests). After that warmup window, established limits apply (`ic_burst_freq = 10.0/s`, `ic_pr_burst_freq = 8.0/s`).
+- **Bounded holding queue:** When incoming traffic exceeds the burst rate, excess announces are held for `ic_burst_hold` (`15` s) + `ic_burst_penalty` (`15` s) in a bounded queue (`ic_max_held_announces = 64`), then released gradually every `ic_held_release_interval` (`5` s). Already-known active destinations take priority over floods of brand-new unknown hashes.
+- **Per-destination rate limiting:** `announce_rate_target` (e.g. `3600` s for hourly), `announce_rate_grace`, and `announce_rate_penalty` throttle individual noisy destinations without penalizing quiet neighbors sharing the same link. (Ratspeak 1.1.x defaults auto-announce to **1 hour** specifically so healthy clients stay under public hubs' hourly targets.)
+- **Packet filters (`[filter]`):** `hop_limiter` drops packets arriving at or above a hop ceiling (`[filter] hop_limiter` globally, or per-interface `hop_limiter` in `rsReticulum 1.5.1+`), while `ignored_types` / `required_only` + `allowed_types` filter unwanted destination aspects before they consume routing table space.
 
 ## 3. Blackhole management
 
-When a specific cryptographic identity behaves abusively, transport operators can **blackhole** its 32-character identity hash (`rnpath-rs -B <hash> --duration <hours> --reason "..."`).
+When specific cryptographic identities abuse your node, operators can **blackhole** their 32-character identity hash locally (`rnpath-rs -B <identity_hash> --duration <hours> --reason "..."` and remove with `rnpath-rs -U <hash>`):
 
-- **Local enforcement:** The node drops announces and traffic from that identity immediately.
-- **Opt-in shared lists:** A transport operator can publish their blocklist (`publish_blackhole = yes`), and peer hubs can choose to subscribe (`blackhole_sources = <trusted_transport_hash>`). Subscription is strictly opt-in and local — no single operator can ban an identity globally across the whole network.
+- **Local enforcement:** Your node immediately drops announces and routed traffic from that identity.
+- **Opt-in shared lists:** A transport operator can publish their blocklist (`publish_blackhole = yes` under `[reticulum]`), and peer hubs can explicitly subscribe to trusted operators (`blackhole_sources = <hash1>, <hash2>`, refreshed every `blackhole_update_interval` **minutes**, default `60`, minimum `2`).
+- **No global kill switch:** Subscription is strictly local and opt-in — no single operator can unilaterally ban an identity across the Reticulum network.
 
 ## Next steps
 
-- Apply these defenses on a live server in [Hardening, Firewalls, and Anti-flood](../deployment/hardening-firewalls-and-anti-flood.md).
-- Inspect all config keys in [`rnsd-rs` config](../reference/configuration-reference.md) and [`lxmd-rs` config](../reference/lxmd-configuration.md).
+- Apply these defenses step-by-step on a live server in [Hardening, Firewalls, and Anti-flood](../deployment/hardening-firewalls-and-anti-flood.md).
+- Inspect every daemon key in [`rnsd-rs` config](../reference/configuration-reference.md) and [`lxmd-rs` config](../reference/lxmd-configuration.md).

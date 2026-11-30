@@ -49,12 +49,29 @@ On a healthy LAN these values are rarely noticeable. On LoRa, packet radio, and 
 
 ## What Rides on a Link
 
-- **Reticulum Channels:** Reliable, ordered message streams over a link (separate from Ratspeak's hub-hosted Channels rooms). Ideal for structured application protocols where ordering matters.
-- **Buffers:** Stream-oriented byte pipes (`RawChannelReader` / `RawChannelWriter`) built on top of Reticulum Channels — used for interactive shells (`rnsh-rs`), streaming telemetry, or continuous byte streams without manual framing.
-- **Request / Response:** RPC-style calls (`link.request("/path", payload)`) where a client sends a request over an active link and receives a typed response (or large Resource response automatically when payloads exceed one packet). Used by NomadNet pages, remote management (`rnstatus-rs -R`), and `rngit-rs`.
-- **Resources:** Reliable, compressed, chunked transfers for payloads larger than one packet (files, images, large LXMF messages), with automatic retransmission and integrity verification.
+Multiple higher-level primitives can share a single established Link simultaneously without reopening handshakes:
 
-Multiple higher-level operations can share the same link while it remains active.
+### Reticulum Channels
+
+Reliable, ordered, sequenced message delivery over an active Link (separate from Ratspeak's hub-hosted **Channels** chat rooms). Reticulum Channels handle window sizing, acknowledgements, and retransmissions automatically for structured application messages that fit within a Channel envelope.
+
+### Buffers (streaming byte pipes)
+
+**Buffers** layer a continuous, stream-oriented byte pipe (`create_bidirectional_buffer` / `RawChannelReader` & `RawChannelWriter`) on top of a Reticulum Channel with a 16-bit `stream_id`. Applications read and write arbitrary byte streams (`AsyncRead` / `AsyncWrite` in Rust) without manual packet framing or chunking — ideal for interactive shells (`rnsh-rs`), serial tunnels, or continuous telemetry streams.
+
+### Request / Response (RPC over Links)
+
+**Request / Response** provides RPC-style calls over an established Link:
+
+- A server registers a handler on a destination path (for example `"/echo"` or `"/status"`) with an access policy (`AllowAll`, `AllowList` of authorized identity hashes, or `AllowNone`).
+- A client invokes `link.request(path, payload, timeout)` over the encrypted Link.
+- Small requests and responses travel in single encrypted Link packets; payloads exceeding a single packet are **automatically promoted to a Reticulum Resource** with progress tracking and integrity verification.
+
+Request / Response powers NomadNet page fetching, remote node administration (`rnstatus-rs -R`, `rnpath-rs -R`, `lxmd-rs --remote`), and `rngit-rs` Git operations.
+
+### Resources
+
+**Resources** provide reliable, chunked, integrity-verified transfers for payloads larger than one packet (files, images, voice memos, and large LXMF messages). Resources support optional compression (negotiated with the peer), automatic part retransmission, streaming directly to disk on the receiver (`receive_resource_files` / `accept_to_file`), and multi-segment transfers on full host nodes. (On `no_std` MCU targets using `rsReticulumLite`, local Resource transfers are capped at **3,659 bytes**, encrypted and single-segment.)
 
 ## What LXMF Adds
 
