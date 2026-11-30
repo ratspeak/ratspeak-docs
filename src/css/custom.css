@@ -71,18 +71,18 @@ a{text-underline-offset:4px}
 html[data-rs-section='docs'] .rs-nav a[data-section='docs'],
 html[data-rs-section='hub'] .rs-nav a[data-section='docs'],
 html[data-rs-section='tutorials'] .rs-nav a[data-section='tutorials']{text-decoration:underline;text-decoration-thickness:2px}
-/* Light/dark toggle: utility control left of the social links with a hairline divider, keeping Download anchored far right */
-.navbar__items--right{gap:16px}
-.navbar__items--right>[class*='colorModeToggle']{order:-1;display:inline-flex;align-items:center;position:relative;margin-right:4px;padding-right:16px}
+/* Light/dark toggle & social icons: matching borderless ghost buttons separated by a vertical hairline, keeping Download anchored far right */
+.navbar__items--right{gap:14px}
+.navbar__items--right>[class*='colorModeToggle']{order:-1;display:inline-flex;align-items:center;position:relative;padding-right:14px}
 .navbar__items--right>[class*='colorModeToggle']::after{content:'';position:absolute;right:0;top:50%;width:1px;height:20px;transform:translateY(-50%);background:var(--line-band)}
 .navbar [class*='colorModeToggle'] button{width:38px;height:38px;border:0;border-radius:0;color:var(--on-band)}
 .navbar [class*='colorModeToggle'] button:hover{background:rgb(255 255 255 / .14)}
 .navbar__items--right>.rs-social-item{order:1;padding:0}
-.navbar__items--right>.rs-download-item{order:2;padding:0}
-.rs-social{display:flex;align-items:center;gap:16px}
-.social-link{position:relative;display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:50%;border:1.5px solid var(--line-band);color:var(--on-band)}
+.navbar__items--right>.rs-download-item{order:2;padding:0;margin-left:4px}
+.rs-social{display:flex;align-items:center;gap:6px}
+.social-link{position:relative;display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:0;border:0;color:var(--on-band)}
 .social-link::before{content:'';position:absolute;inset:-2px}
-.social-link:hover{background:rgb(255 255 255 / .12);color:var(--on-band)}
+.social-link:hover{background:rgb(255 255 255 / .14);color:var(--on-band)}
 .social-link svg{width:20px;height:20px;fill:currentColor}
 .social-name{display:none}
 .header-download{display:inline-flex;align-items:center;min-height:40px;padding:11px 16px;background:var(--cta);color:var(--on-cta);border:2px solid var(--on-cta);box-shadow:3px 3px 0 #15204a;font-size:14px;font-weight:700;line-height:1;text-decoration:none;transition:transform .15s,box-shadow .15s}
@@ -180,7 +180,8 @@ html.docs-doc-page[data-rs-section='tutorials'] .rs-nav a[data-section='tutorial
 .docs-doc-page .navbar__items--right>[class*='colorModeToggle']::after{background:var(--line)}
 .docs-doc-page .navbar [class*='colorModeToggle'] button{color:var(--nav-text)}
 .docs-doc-page .navbar [class*='colorModeToggle'] button:hover{background:var(--tint)}
-.docs-doc-page .social-link,.docs-doc-page .social-link:hover{border-color:var(--line);color:var(--nav-text)}
+.docs-doc-page .social-link{color:var(--nav-text)}
+.docs-doc-page .social-link:hover{background:var(--tint);color:var(--nav-text)}
 .docs-doc-page .header-download,[data-theme='dark'] .docs-doc-page .header-download{box-shadow:3px 3px 0 var(--lane)}
 .docs-doc-page .header-download:hover,[data-theme='dark'] .docs-doc-page .header-download:hover{box-shadow:1px 1px 0 var(--lane)}
 .docs-doc-page .navbar__toggle{color:var(--heading)}
