@@ -143,21 +143,30 @@ for (const {full, rel} of files) {
   }
 }
 
-// Verify every excluded legacy docs/products/*.md and placeholder route has a redirect.
+// Verify every retired legacy route still has a redirect in docusaurus.config.js.
+const REQUIRED_REDIRECTS = [
+  '/tutorials/networking/placeholder',
+  '/docs/products/ratspeak',
+  '/docs/products/rsdeck',
+  '/docs/products/rspager',
+  '/docs/products/rscardputer',
+  '/docs/products/thinknode-m9',
+  '/docs/products/rsnode',
+  '/docs/products/rsreticulum',
+  '/docs/products/rslxmf',
+  '/docs/products/rslxst',
+  '/docs/products/lrgp',
+  '/docs/products/lxmface',
+  '/docs/products/ratkey',
+  '/docs/products/rngit',
+];
 const redirectFroms = new Set(
   Array.from(configText.matchAll(/from:\s*['"]([^'"]+)['"]/g), (m) => m[1]),
 );
-const productsDir = path.join(ROOT, 'docs', 'products');
-for (const entry of readdirSync(productsDir)) {
-  if (!/\.(md|mdx)$/.test(entry)) continue;
-  const slug = entry.replace(/\.(md|mdx)$/, '');
-  const expected = `/docs/products/${slug}`;
+for (const expected of REQUIRED_REDIRECTS) {
   if (!redirectFroms.has(expected)) {
-    errors.push(`docusaurus.config.js: missing redirect for excluded legacy route ${expected}`);
+    errors.push(`docusaurus.config.js: missing redirect for retired route ${expected}`);
   }
-}
-if (!redirectFroms.has('/tutorials/networking/placeholder')) {
-  errors.push('docusaurus.config.js: missing redirect for /tutorials/networking/placeholder');
 }
 
 // Verify strict link & anchor build checks remain enabled.

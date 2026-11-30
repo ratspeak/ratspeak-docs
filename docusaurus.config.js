@@ -254,7 +254,6 @@ const config = {
           routeBasePath: '/docs',
           sidebarPath: './sidebars.js',
           editUrl: 'https://github.com/ratspeak/ratspeak-docs/edit/main/',
-          exclude: ['**/products/**'],
         },
         blog: false,
         theme: {
@@ -273,7 +272,6 @@ const config = {
         routeBasePath: 'tutorials',
         sidebarPath: './sidebars-tutorials.js',
         editUrl: 'https://github.com/ratspeak/ratspeak-docs/edit/main/',
-        exclude: ['**/networking/placeholder.md'],
         rehypePlugins: [tutorialSteps],
       },
     ],

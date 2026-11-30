@@ -16,6 +16,8 @@ Get official packages from [ratspeak.org/download.html](https://ratspeak.org/dow
 
 ## Platform installation
 
+<span id="android" />
+
 <Tabs groupId="os">
 <TabItem value="macos" label="macOS" default>
 
@@ -80,6 +82,10 @@ iOS does not expose general USB serial radio access — connect a LoRa radio ove
 
 </TabItem>
 </Tabs>
+
+### First-launch security warnings \{#first-launch-security-warnings}
+
+On first run, operating systems may warn about newly downloaded binaries or sideloaded mobile builds (macOS Gatekeeper, Windows SmartScreen, Linux FUSE/AppImage, or Android "Install unknown apps"). Verify your download checksum against [Ratspeak GitHub releases](https://github.com/ratspeak/Ratspeak/releases), then see [Launching and OS warnings](../reference/troubleshooting.md#launching-and-os-warnings) for platform-specific steps.
 
 ## Microphone permission (voice calls)
 
