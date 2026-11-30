@@ -69,6 +69,7 @@ const config = {
     require.resolve('./src/js/navbarActive.js'),
     require.resolve('./src/js/mobileSidebar.js'),
     require.resolve('./src/js/searchShortcut.js'),
+    require.resolve('./src/js/themeHandoff.js'),
   ],
 
   headTags: [
@@ -264,6 +265,22 @@ const config = {
   ],
 
   plugins: [
+    function themeHandoffPlugin(context) {
+      const key = `theme${context.siteStorage.namespace}`;
+      return {
+        name: 'ratspeak-theme-handoff',
+        injectHtmlTags() {
+          return {
+            headTags: [
+              {
+                tagName: 'script',
+                innerHTML: `(()=>{try{const u=new URL(location.href),q=u.searchParams.get('theme');if(q==='light'||q==='dark'){try{if(q==='light')localStorage.setItem(${JSON.stringify(key)},'light');else localStorage.removeItem(${JSON.stringify(key)})}catch(e){}u.searchParams.delete('theme');history.replaceState(null,'',u.pathname+u.search+u.hash)}}catch(e){}})()`,
+              },
+            ],
+          };
+        },
+      };
+    },
     [
       '@docusaurus/plugin-content-docs',
       {
