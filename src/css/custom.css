@@ -71,13 +71,14 @@ a{text-underline-offset:4px}
 html[data-rs-section='docs'] .rs-nav a[data-section='docs'],
 html[data-rs-section='hub'] .rs-nav a[data-section='docs'],
 html[data-rs-section='tutorials'] .rs-nav a[data-section='tutorials']{text-decoration:underline;text-decoration-thickness:2px}
-/* Light/dark toggle on the portal cobalt band */
-.navbar [class*='colorModeToggle'] button{width:40px;height:40px;border:1.5px solid var(--line-band);border-radius:50%;color:var(--on-band)}
-.navbar [class*='colorModeToggle'] button:hover{background:rgb(255 255 255 / .12)}
+/* Light/dark toggle: utility control left of the social links with a hairline divider, keeping Download anchored far right */
 .navbar__items--right{gap:16px}
-.navbar__items--right>.rs-download-item{padding:0}
-/* Telegram and Discord, sized and spaced like ratspeak.org's header */
-.navbar__items--right>.rs-social-item{padding:0}
+.navbar__items--right>[class*='colorModeToggle']{order:-1;display:inline-flex;align-items:center;position:relative;margin-right:4px;padding-right:16px}
+.navbar__items--right>[class*='colorModeToggle']::after{content:'';position:absolute;right:0;top:50%;width:1px;height:20px;transform:translateY(-50%);background:var(--line-band)}
+.navbar [class*='colorModeToggle'] button{width:38px;height:38px;border:0;border-radius:0;color:var(--on-band)}
+.navbar [class*='colorModeToggle'] button:hover{background:rgb(255 255 255 / .14)}
+.navbar__items--right>.rs-social-item{order:1;padding:0}
+.navbar__items--right>.rs-download-item{order:2;padding:0}
 .rs-social{display:flex;align-items:center;gap:16px}
 .social-link{position:relative;display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:50%;border:1.5px solid var(--line-band);color:var(--on-band)}
 .social-link::before{content:'';position:absolute;inset:-2px}
@@ -96,7 +97,8 @@ html[data-rs-section='tutorials'] .rs-nav a[data-section='tutorials']{text-decor
   .navbar__title{font-size:22px}
   .navbar__logo,.navbar__logo img{width:28px;height:28px}
   .navbar__items--right .rs-download-item{display:flex}
-  .navbar__items--right>.rs-social-item{display:none}
+  .navbar__items--right>.rs-social-item,
+  .navbar__items--right>[class*='colorModeToggle']{display:none}
   /* the drawer flattens both panels: site links on top, the docs menu under them */
   .navbar-sidebar{background:var(--bg);box-shadow:none;min-height:100dvh;overflow:hidden;z-index:401}
   .navbar-sidebar__backdrop{background:var(--scrim);z-index:400}
@@ -175,7 +177,8 @@ html.docs-doc-page :focus-visible{outline:2px solid var(--focus);outline-offset:
 .docs-doc-page .rs-nav a[aria-current='page'],
 html.docs-doc-page[data-rs-section='docs'] .rs-nav a[data-section='docs'],
 html.docs-doc-page[data-rs-section='tutorials'] .rs-nav a[data-section='tutorials']{color:var(--nav-text);text-decoration-color:var(--link);text-underline-offset:6px}
-.docs-doc-page .navbar [class*='colorModeToggle'] button{border-color:var(--line);color:var(--nav-text)}
+.docs-doc-page .navbar__items--right>[class*='colorModeToggle']::after{background:var(--line)}
+.docs-doc-page .navbar [class*='colorModeToggle'] button{color:var(--nav-text)}
 .docs-doc-page .navbar [class*='colorModeToggle'] button:hover{background:var(--tint)}
 .docs-doc-page .social-link,.docs-doc-page .social-link:hover{border-color:var(--line);color:var(--nav-text)}
 .docs-doc-page .header-download,[data-theme='dark'] .docs-doc-page .header-download{box-shadow:3px 3px 0 var(--lane)}
@@ -459,8 +462,8 @@ html.docs-doc-page[data-rs-section='tutorials'] .rs-nav a[data-section='tutorial
   .navbar-sidebar .rs-nav a[href='/'],
   .navbar-sidebar .rs-nav a[href='/docs']{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M5 2.5h7l3.5 3.5v11.5H5z'/%3E%3Cpath d='M12 2.5V6h3.5M7.5 10.5h5M7.5 13.5h5'/%3E%3C/svg%3E")}
   .navbar-sidebar .rs-nav a[href='/tutorials']{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M3.5 5.5 10 3l6.5 2.5L10 8z'/%3E%3Cpath d='M5.5 7v5.5c0 1.2 2 2.5 4.5 2.5s4.5-1.3 4.5-2.5V7'/%3E%3C/svg%3E")}
-  .navbar-sidebar__brand [class*='colorModeToggle'] button{border-color:var(--line-band);color:var(--on-band)}
-  .docs-doc-page .navbar-sidebar__brand [class*='colorModeToggle'] button{border-color:var(--line);color:var(--heading)}
+  .navbar-sidebar__brand [class*='colorModeToggle'] button{border:0;border-radius:0;color:var(--on-band)}
+  .docs-doc-page .navbar-sidebar__brand [class*='colorModeToggle'] button{border:0;border-radius:0;color:var(--heading)}
 }
 
 /* ── Tutorials WIP banner ── */

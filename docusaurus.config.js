@@ -31,7 +31,7 @@ const footerMarkup = `
       <p>Built on <a href="/docs/concepts/what-is-reticulum">Reticulum</a></p>
     </div>
     <nav class="foot-cols" aria-label="Footer">
-      <div><h2>Product</h2><ul><li><a href="${site}/download.html">Download</a></li><li><a href="/docs">Docs</a></li><li><a href="/tutorials">Tutorials</a></li><li><a href="${site}/map.html">Map</a></li><li><a href="${site}/portal.html">Holder portal</a></li></ul></div>
+      <div><h2>Product</h2><ul><li><a href="${site}/download.html">Download</a></li><li><a href="/">Docs</a></li><li><a href="${site}/map.html">Map</a></li><li><a href="${site}/portal.html">Holder portal</a></li></ul></div>
       <div><h2>Source</h2><ul><li><a href="https://github.com/ratspeak">GitHub${ext}</a></li><li><a href="https://github.com/ratspeak/Ratspeak">Ratspeak app${ext}</a></li><li><a href="https://github.com/ratspeak/ratspeak-handheld">Handheld firmware${ext}</a></li><li><a href="https://github.com/ratspeak/ratspeak-docs">These docs${ext}</a></li></ul></div>
       <div><h2>Community</h2><ul><li><a href="${site}/discord">Discord${ext}</a></li><li><a href="${site}/telegram">Telegram${ext}</a></li><li><a href="${site}/community-guidelines.html">Guidelines</a></li><li><a href="${site}/community.html">Community token</a></li></ul></div>
       <div><h2>Help &amp; legal</h2><ul><li><a href="${site}/support.html">Support</a></li><li><a href="/docs/reference/licenses">Licenses</a></li><li><a href="${site}/privacy.html">Privacy</a></li><li><a href="${site}/terms.html">Terms</a></li></ul></div>
@@ -394,7 +394,7 @@ const config = {
           {
             type: 'html',
             position: 'left',
-            value: `<nav class="rs-nav" aria-label="Main navigation"><a href="${site}/map.html">Map</a><a href="/docs" data-section="docs">Docs</a><a href="/tutorials" data-section="tutorials">Tutorials</a><a href="${site}/#play">How it works</a></nav>`,
+            value: `<nav class="rs-nav" aria-label="Main navigation"><a href="${site}/map.html">Map</a><a href="/" data-section="docs">Docs</a><a href="${site}/#play">How it works</a></nav>`,
           },
           {type: 'html', position: 'right', className: 'rs-social-item', value: `<div class="rs-social">${socialLinksHtml}</div>`},
           {type: 'html', position: 'right', className: 'rs-download-item', value: `<a class="header-download" href="${site}/download.html">Download</a>`},

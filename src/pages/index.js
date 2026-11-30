@@ -47,7 +47,6 @@ const QUICK = [
   {to: '/docs/reference/cli-tools-reference', label: 'CLI tools cheat sheet'},
   {to: '/docs/reference/troubleshooting', label: 'Troubleshooting'},
   {to: '/docs/reference/faq', label: 'FAQ'},
-  {to: '/tutorials', label: 'Flashing tutorials'},
 ];
 
 const SECTIONS = [
