@@ -61,29 +61,92 @@ A running service is only the first check. Query its interfaces using the same c
 
 ## Docker
 
-A container can run the same standalone daemon, but its image must contain a compatible binary and required runtime libraries. The release archive is not itself a container image. Test the image on the target architecture before putting it into service.
+A container can run the same standalone daemons (`rnsd-rs` and `lxmd-rs`). Build a minimal image from the prebuilt release binaries for your container architecture:
 
-For an image you have prepared, here named `rnsd-image`, a TCP-only deployment can use:
-
-```bash
-docker run -d --name rnsd-rs \
-  --mount type=bind,src="$HOME/.rsReticulum",dst=/data/reticulum \
-  -p 4242:4242 \
-  --restart unless-stopped \
-  rnsd-image rnsd-rs --config /data/reticulum --service
+```dockerfile
+# Dockerfile — place rnsd-rs, rnstatus-rs, rnpath-rs, rnid-rs, and lxmd-rs in ./bin/
+FROM debian:bookworm-slim
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates \
+    && rm -rf /var/lib/apt/lists/* \
+    && useradd --create-home --uid 10001 operator
+COPY bin/rnsd-rs bin/rnstatus-rs bin/rnpath-rs bin/rnid-rs bin/lxmd-rs /usr/local/bin/
+RUN chmod 0755 /usr/local/bin/rnsd-rs /usr/local/bin/rnstatus-rs /usr/local/bin/rnpath-rs /usr/local/bin/rnid-rs /usr/local/bin/lxmd-rs
+USER operator
+WORKDIR /home/operator
+ENTRYPOINT ["rnsd-rs"]
 ```
 
-The image must have `rnsd-rs` on `PATH` and allow that command to run. Create the host directory and config first, with permissions matching the container user. Configure the TCP server to listen on the container's `0.0.0.0:4242`. Publishing the port does not create that listener.
+### Compose stack: `rnsd-rs` + `lxmd-rs` (shared instance)
 
-For AutoInterface discovery on a physical LAN, Docker Engine on Linux can use `--network host` instead of `-p`. Check IPv6 multicast and firewall behavior on the host. Docker Desktop's opt-in host networking has different limitations; do not assume it provides the same LAN discovery behavior. See Docker's [host networking documentation](https://docs.docker.com/engine/network/drivers/host/).
+Containers sharing a network namespace (`network_mode: "service:rnsd"`) share the local Reticulum instance over loopback. Mount the same Reticulum config directory into both containers:
 
-For I2P, run the I2P router, for example i2pd, in its own container on a private network shared with `rnsd-rs`. Enable SAM there and set the interface's `i2p_sam_host` to the router container's name. Never publish the SAM port. Start order doesn't matter: the interface keeps retrying SAM until it answers.
+```yaml
+# docker-compose.yml
+services:
+  rnsd:
+    build: .
+    container_name: rnsd-rs
+    restart: unless-stopped
+    command: ["--config", "/data/reticulum", "--service"]
+    ports:
+      - "4242:4242/tcp"
+    volumes:
+      - ./data/reticulum:/data/reticulum
+    healthcheck:
+      test: ["CMD", "rnstatus-rs", "--config", "/data/reticulum"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
 
-For a USB radio, pass the specific device and arrange permissions. For an RNode TCP bridge, configure its actual `tcp://host:port` endpoint and test reachability from the container. Do not expose the radio-control socket publicly without considering who can control that radio.
+  lxmd:
+    build: .
+    container_name: lxmd-rs
+    restart: unless-stopped
+    network_mode: "service:rnsd"
+    depends_on:
+      rnsd:
+        condition: service_healthy
+    entrypoint: ["lxmd-rs"]
+    command: ["--config", "/data/lxmf", "--rnsconfig", "/data/reticulum", "--service"]
+    volumes:
+      - ./data/reticulum:/data/reticulum
+      - ./data/lxmf:/data/lxmf
+```
 
-With `--service`, normal daemon logs are in `/data/reticulum/logfile`, also visible through the host mount.
+### Compose sidecar: `rnsd-rs` + `i2pd`
 
-Keep the state directory outside the container and back it up. Record the image, config and mount before an update; preserve the mount when replacing the container.
+Keep I2P's SAM port (`7656`) strictly on an internal Docker network — never publish it to the host:
+
+```yaml
+services:
+  i2pd:
+    image: purplei2p/i2pd:latest
+    restart: unless-stopped
+    command: ["--sam.enabled=true", "--sam.address=0.0.0.0", "--sam.port=7656"]
+    volumes:
+      - ./data/i2pd:/home/i2pd/data
+    networks:
+      - mesh_internal
+
+  rnsd:
+    build: .
+    restart: unless-stopped
+    command: ["--config", "/data/reticulum", "--service"]
+    volumes:
+      - ./data/reticulum:/data/reticulum
+    networks:
+      - mesh_internal
+
+networks:
+  mesh_internal:
+    driver: bridge
+```
+
+In `./data/reticulum/config`, point `I2PInterface` at `i2p_sam_host = i2pd` and `i2p_sam_port = 7656`. Start order does not matter: `I2PInterface` retries SAM until `i2pd` answers.
+
+For AutoInterface discovery on a physical LAN, Docker Engine on Linux can use `network_mode: host` instead of `ports`. For a USB radio, pass the stable device path (`devices: ["/dev/serial/by-id/usb-EXAMPLE:/dev/rnode"]`). If you recreate the `rnsd` container, restart `lxmd` too so it joins the new network namespace.
+
+With `--service`, daemon logs go to `/data/reticulum/logfile` and `/data/lxmf/logfile`. Back up both host state directories before replacing containers or upgrading images.
 
 ## Public backbone with discovery
 
@@ -118,7 +181,37 @@ To check it:
 ## Offline Inbox node walkthrough
 
 1. Start `rnsd-rs` with a working network configuration and shared-instance support.
-2. Create the LXMF configuration directory. Review `lxmd-rs --exampleconfig` for storage, peering and access settings.
+2. Create `~/.rsLXMF/config` (you can inspect all defaults with `lxmd-rs --exampleconfig`). A minimal production propagation-node config:
+
+   ```ini
+   [propagation]
+     enable_node = yes
+     node_name = Example Offline Inbox
+     announce_at_start = yes
+     announce_interval = 360
+     autopeer = yes
+     autopeer_maxdepth = 6
+     message_storage_limit = 500
+     propagation_message_max_accepted_size = 256
+     propagation_sync_max_accepted_size = 10240
+     propagation_stamp_cost_target = 16.0
+     propagation_stamp_cost_flexibility = 3.0
+     propagation_stamp_throttle = 5
+     peering_cost = 18.0
+     max_peers = 20
+     max_inbound_syncs = 3
+     auth_required = no
+     # control_allowed = <admin_identity_hash>
+
+   [lxmf]
+     display_name = Example Node
+     announce_at_start = no
+
+   [logging]
+     loglevel = 4
+   ```
+
+   For anti-spam and flood-throttling tuning, see [Hardening, Firewalls, and Anti-flood](hardening-firewalls-and-anti-flood.md#6-lxmf-propagation-throttling-lxmd-rs).
 3. Start the propagation service:
 
    ```bash

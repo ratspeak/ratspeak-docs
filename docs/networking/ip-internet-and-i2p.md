@@ -89,7 +89,21 @@ Do not turn this into a multicast recipe by changing both addresses: multicast g
 
 ## I2PInterface — IP-hiding transport
 
-`I2PInterface` carries Reticulum through an I2P SAM session. It addresses an I2P destination instead of connecting directly to the remote node’s clearnet IP. Private LXMF encryption still applies above that carrier; I2P does not hide activity from every observer. Start an I2P router with SAM enabled first; the default endpoint is `127.0.0.1:7656`.
+`I2PInterface` carries Reticulum through an I2P SAM session. It addresses an I2P destination instead of connecting directly to the remote node’s clearnet IP. Private LXMF encryption still applies above that carrier; I2P does not hide activity from every observer.
+
+Start an I2P router (such as `i2pd`) with its SAM bridge enabled first (default `127.0.0.1:7656`):
+
+```bash
+# Debian / Ubuntu
+sudo apt update && sudo apt install -y i2pd
+# Confirm sam.enabled = true in /etc/i2pd/i2pd.conf, then:
+sudo systemctl enable --now i2pd
+
+# Verify SAM is listening locally (keep 7656 bound to 127.0.0.1)
+ss -tlnp | grep 7656
+```
+
+Then add `I2PInterface` under `[interfaces]`:
 
 ```ini
 [[I2P]]

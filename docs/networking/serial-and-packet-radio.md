@@ -16,6 +16,17 @@ Before connecting a modem, establish whether it expects Reticulum's HDLC-style f
 
 `SerialInterface` already adds **HDLC-style framing**. It does not write unframed Reticulum packets to the port. Use it when the other endpoint implements the same framing.
 
+```ini
+[[Direct Serial Link]]
+  type = SerialInterface
+  enabled = yes
+  port = /dev/ttyUSB0
+  speed = 115200
+  databits = 8
+  parity = none
+  stopbits = 1
+```
+
 | Key | Meaning |
 |---|---|
 | `port` | Device path, such as `/dev/ttyUSB0`, `/dev/cu.usbserial-XXXX` or `COM3`. |
@@ -29,6 +40,22 @@ Both ends must use matching settings. A mismatch can corrupt or prevent frames; 
 ## KISSInterface (TNCs and LoRa modems)
 
 `KISSInterface` communicates with a compatible KISS TNC over serial. KISS frames use delimiter `0xC0` and escape byte `0xDB`. Confirm that the firmware supplies the framing and radio behavior you need; “LoRa modem” alone does not establish compatibility.
+
+```ini
+[[Packet Radio TNC]]
+  type = KISSInterface
+  enabled = yes
+  port = /dev/ttyUSB0
+  speed = 115200
+  databits = 8
+  parity = none
+  stopbits = 1
+  preamble = 350
+  txtail = 20
+  persistence = 64
+  slottime = 20
+  flow_control = false
+```
 
 In addition to serial settings, the interface accepts:
 
@@ -47,6 +74,23 @@ Automatic callsign beacons need both `id_interval` and `id_callsign`. Sending da
 
 `AX25KISSInterface` wraps Reticulum packets in AX.25 frames carried by a KISS TNC. Configuration includes `callsign` and `ssid` (`0`–`15`) alongside the serial/TNC settings.
 
+```ini
+[[Amateur AX25 TNC]]
+  type = AX25KISSInterface
+  enabled = yes
+  callsign = N0CALL
+  ssid = 0
+  port = /dev/ttyUSB0
+  speed = 115200
+  databits = 8
+  parity = none
+  stopbits = 1
+  preamble = 350
+  txtail = 20
+  persistence = 64
+  slottime = 20
+```
+
 A callsign header does not make encrypted traffic permissible on an amateur band, and AX.25 is not universally required for every amateur transmission. Check the rules for the service and country before transmitting. For example, US amateur rules restrict messages encoded to obscure their meaning and separately prescribe station identification: [47 CFR 97.113](https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-B/section-97.113) and [97.119](https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-B/section-97.119).
 
 ## HDLC
@@ -58,6 +102,14 @@ Use `type = SerialInterface` for this framing over a serial cable. A custom brid
 ## PipeInterface
 
 `PipeInterface` starts a subprocess and exchanges HDLC-framed data over the child's stdin/stdout. It can connect Reticulum to a custom bridge without adding a new interface driver.
+
+```ini
+[[Custom Pipe Bridge]]
+  type = PipeInterface
+  enabled = yes
+  command = /usr/local/bin/my-hdlc-bridge --mode client
+  respawn_delay = 5
+```
 
 The required key is `command`; `respawn_delay` defaults to **5 seconds**. The interface attempts to restart a process that exits. Keep diagnostic output off the child's stdout, which carries protocol frames.
 

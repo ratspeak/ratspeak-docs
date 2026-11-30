@@ -145,6 +145,32 @@ Slower presets consume more airtime for a given payload. Choose a preset that pr
 
 Standalone rsReticulum supports `RNodeMultiInterface` for compatible multi-interface RNode firmware. Each configured sub-interface has its own virtual port and radio settings while sharing the physical serial endpoint. As in Python Reticulum, the interface mode is read from the device section and applies to every sub-interface, while `flow_control` is read from each sub-interface.
 
+```ini
+[[Dual-Band RNode]]
+  type = RNodeMultiInterface
+  enabled = yes
+  port = /dev/serial/by-id/usb-EXAMPLE_RNODE-if00
+  mode = access_point
+
+  [[[LoRa 915]]]
+    vport = 0
+    frequency = 915000000
+    bandwidth = 250000
+    txpower = 17
+    spreadingfactor = 9
+    codingrate = 5
+    flow_control = false
+
+  [[[LoRa 433]]]
+    vport = 1
+    frequency = 433000000
+    bandwidth = 125000
+    txpower = 14
+    spreadingfactor = 8
+    codingrate = 5
+    flow_control = false
+```
+
 The app’s **Set up a radio** flow configures an `RNodeInterface`; do not assume it automatically creates a multi-radio configuration. For a multi-interface installation, verify the firmware’s virtual-port layout and the selected daemon release’s configuration support. Use a single-radio setup until that mapping is established.
 
 ## Practical notes
