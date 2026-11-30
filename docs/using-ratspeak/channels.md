@@ -13,6 +13,18 @@ Channels are shared text conversations hosted by a hub. Unlike private LXMF chat
 
 ## Private LXMF vs. Channels
 
+```mermaid
+flowchart LR
+    subgraph Private["Private LXMF Message (End-to-End Encrypted)"]
+      A1["Alice"] -->|"Sealed for Bob only"| N1["Transport / Offline Inbox<br/>(cannot read plaintext)"] -->|"Sealed"| B1["Bob<br/>(decrypts)"]
+    end
+    subgraph Chan["Channels (Hub-Readable Group Room)"]
+      A2["Alice"] -->|"Link encrypted to Hub"| H2["Channel Hub<br/>(READS & relays plaintext)"]
+      H2 -->|"Link encrypted to Bob"| B2["Bob"]
+      H2 -->|"Link encrypted to Carol"| C2["Carol"]
+    end
+```
+
 | Property | Private Messages (LXMF) | Channels |
 |---|---|---|
 | **Encryption** | End-to-end encrypted between sender and recipient | Encrypted on each client-to-hub link; **readable by the hub** |

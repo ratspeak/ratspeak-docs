@@ -47,6 +47,13 @@ Long names do not make packets larger because only hashes are placed on the wire
 
 ## Announces
 
+```mermaid
+flowchart LR
+    Src["Alice's Node<br/>Signs announce (Ed25519)<br/>dest_hash + pubkeys"] -->|"1. Broadcast"| R1["Transport Relay A<br/>Verifies sig · Records next-hop<br/>Increments hops = 1"]
+    R1 -->|"2. Delayed rebroadcast"| R2["Transport Relay B<br/>Records next-hop = Relay A<br/>Increments hops = 2"]
+    R2 -->|"3. Delivers"| Dst["Bob's Node<br/>Learns path: Alice via Relay B (2 hops)<br/>Can now encrypt & send back"]
+```
+
 An announce is how a destination becomes reachable. A Single destination announce includes:
 
 | Field | Purpose |

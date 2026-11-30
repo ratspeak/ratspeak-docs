@@ -39,6 +39,7 @@ cd rsReticulum && cargo doc --workspace --no-deps --open
 
 ## Where to go next
 
-- Review individual component guides: [rsReticulum](rsreticulum.md), [rsLXMF](rslxmf.md), [LRGP](lrgp.md), [Git over Reticulum](rngit.md), [LXMFace](lxmface.md), [Ratkey](ratkey.md), and [rsLXST](rslxst.md).
-- Build the desktop/mobile app from source in [Building from source](../reference/building-from-source.md).
-- Inspect the internal frontend↔Rust bridge in [Tauri IPC reference](../reference/tauri-ipc-reference.md).
+- Start coding in Rust: [Reticulum in Rust](quickstart-reticulum-rust.md), [LXMF in Rust](quickstart-lxmf-rust.md), or [Building games with LRGP](building-lrgp-games.md).
+- Embedded & MCU work: [Embedded Lite & Handheld FFI](embedded-lite-and-handheld.md).
+- App development: [App architecture & contributing](app-architecture-and-contributing.md), [Building from source](../reference/building-from-source.md), and [Tauri IPC reference](../reference/tauri-ipc-reference.md).
+- Component references: [rsReticulum](rsreticulum.md), [rsLXMF](rslxmf.md), [LRGP](lrgp.md), [Git over Reticulum](rngit.md), [LXMFace](lxmface.md), [Ratkey](ratkey.md), and [rsLXST](rslxst.md).
