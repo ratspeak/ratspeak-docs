@@ -1,92 +1,83 @@
 ---
-sidebar_position: 3
+sidebar_label: Antennas, range & LoRa bands
+description: Practical guide to LoRa antennas, realistic range factors, transmit power, regional ISM bands, and spreading-factor airtime tradeoffs.
 ---
 
-# Antennas, range and power
+# Antennas, range, and regional LoRa bands
 
-A working LoRa link depends on both radios, their antennas, the path between them
-and the radio settings. A board's advertised range is not a coverage guarantee
-for your installation. Test the route where you intend to use it.
+A reliable LoRa link depends on matched radio settings, antenna tuning, line-of-sight placement, and local regulatory limits. Advertised "50 km" marketing claims reflect unobstructed hilltop-to-hilltop tests — always test on your real route.
 
-## Choose a suitable antenna
+:::danger Never transmit without an antenna
+Always attach a matched antenna before powering on a LoRa radio. Transmitting into an open or damaged SMA/u.FL connector can permanently damage the transmitter.
+:::
 
-Check the antenna's specified frequency range against your operating frequency.
-A label such as “900 MHz” is not enough to establish that it works well at both
-868 and 915 MHz. The radio board must also support the chosen band.
+## Choosing an antenna
 
-Check the connector on both ends, including its center contact. SMA and RP-SMA
-are different; matching threads alone do not establish a correct connection.
-For a board with a small snap-on antenna socket, use the matching cable assembly
-and avoid pulling on the cable or twisting the socket.
+Check two things before connecting any antenna:
+1. **Frequency tuning:** Match your exact band (`868 MHz` vs `915 MHz` vs `433 MHz`). A generic "900 MHz" stub often performs poorly on one or both sub-bands.
+2. **Connector polarity:** **SMA** (male pin inside plug) and **RP-SMA** (female socket inside plug) share identical threads — verify the center pin visually. Handle tiny u.FL / IPEX board sockets gently without twisting.
 
-Attach the antenna before transmitting. Do not transmit with the antenna removed
-or a damaged feed cable.
+| Antenna type | Typical gain | Pattern & best use |
+|---|---|---|
+| **Short stub / whip** | `0 – 2 dBi` | Portable handhelds; convenient, sensitive to body/hand detuning. |
+| **1/4-wave or 1/2-wave dipole** | `2 – 3 dBi` | Best all-around indoor/window/portable upgrade; wide vertical beamwidth. |
+| **Outdoor fiberglass collinear** | `5 – 8 dBi` | Fixed rooftops/masts covering peers in all directions (flatter donut pattern — can overshoot nearby ground nodes if mounted too high). |
+| **Directional Yagi / panel** | `9 – 14 dBi` | Point-to-point fixed backhaul between two known sites; rejects off-axis interference. |
 
-| Antenna arrangement | What to consider |
-| --- | --- |
-| A short antenna fitted to a handheld | Convenient to carry; your hand, body and nearby metal can change its performance. |
-| An outdoor omnidirectional antenna | Useful for peers in several directions. Check its radiation pattern, mounting requirements and cable loss. |
-| A directional antenna | Useful for a fixed link when you can aim it at the other site. It provides less coverage in other directions. |
+Higher dBi does **not** add energy — it focuses radiation into a narrower beam. Account for coaxial cable loss (keep feedlines short or use LMR-400 for long mast runs).
 
-Higher gain concentrates radiation into particular directions; it does not
-improve coverage equally everywhere. Choose the pattern for the locations you
-need to reach, not just the largest dBi number. RAK's
-[antenna-gain explanation](https://news.rakwireless.com/antenna-gain-explained-what-dbi-actually-means-for-your-iot-network/)
-shows this tradeoff.
+## Illustrative range expectations
 
-## Placement and range
+Real-world range depends heavily on terrain, building materials, antenna height, and LoRa preset (slower presets add link margin at the cost of airtime). Typical ballpark ranges on sub-GHz LoRa with a properly tuned antenna:
 
-Start with two devices that work at a short distance, then test the intended
-locations. Keep their radio settings matched as described in
-[LoRa and RNode](../networking/lora-and-rnode.md).
+| Environment | Typical ballpark range | Main limiting factor |
+|---|---|---|
+| **Dense urban / indoors** | `0.5 – 2 km` | Concrete, steel, low-E glass, urban noise floor |
+| **Suburban / rooftop to handheld** | `2 – 8 km` | Trees, rooflines, Fresnel zone obstruction |
+| **Rural / rolling hills** | `8 – 20 km` | Terrain ridges and antenna elevation |
+| **Clear hilltop line-of-sight** | `20 – 60+ km` | Curvature of the earth and local noise floor |
 
-- Move antennas clear of nearby metal and obstructions. Compare a window,
-  an outdoor position and a higher position before changing radio settings.
-- Keep the antennas' orientation consistent. For ordinary vertical whips, start
-  with both upright.
-- Check both directions: receiving a peer's announce does not prove that the
-  peer can receive your messages.
-- Record the antenna, location, radio settings and delivery results. Change one
-  thing at a time so you can tell what helped.
+Always verify **two-way** delivery: hearing a high-power hilltop node does not prove your handheld can reach back.
 
-Hills, buildings, vegetation, interference and antenna placement can all change
-coverage. A successful test from a hilltop does not establish the range of the
-same equipment at street level. Long antenna cables also lose signal; use a
-cable specified for your frequency and account for its length.
+## Transmit power conversions
 
-For the underlying antenna principles, see STMicroelectronics'
-[antenna selection guidelines](https://www.st.com/resource/en/application_note/dm00068254-antenna-selection-guidelines-stmicroelectronics.pdf).
+| TX power | Approximate power | Typical use |
+|---|---|---|
+| `10 dBm` | `10 mW` | Short-range testing / low battery draw |
+| `14 dBm` | `25 mW` | Standard EU868 ERP ceiling (14 dBm / 25 mW on main 868 MHz sub-bands) |
+| `17 dBm` | `50 mW` | Ratspeak Medium Fast default where permitted |
+| `20 dBm` | `100 mW` | Common SX1276/SX1262 high-output setting |
+| `22 dBm` | `158 mW` | SX1262 hardware maximum (verify regional ERP/EIRP limits) |
 
-## Transmit power
+More power cannot fix a mismatched antenna, wrong frequency/preset, or obstructed hill.
 
-Transmit power is commonly shown in dBm. These are power conversions, not
-recommended settings or permitted limits:
+## Regional LoRa bands quick reference
 
-| Power | Approximate milliwatts |
-| --- | --- |
-| 10 dBm | 10 mW |
-| 14 dBm | 25 mW |
-| 17 dBm | 50 mW |
-| 20 dBm | 100 mW |
-| 22 dBm | 158 mW |
+:::caution Verify local radio regulations before transmitting
+The table below summarizes common license-free ISM sub-bands for orientation only and is **not legal advice**. Antenna gain counts toward ERP/EIRP ceilings, and sub-band rules change by country. Always check your national telecom regulator.
+:::
 
-More transmit power does not fix a mismatched antenna, an incompatible radio
-setting or a peer that cannot send a reply. It can also increase the demand on
-the power supply. Check those causes before raising it.
+| Region | Common sub-band | Software default | Typical regulatory notes |
+|---|---|---|---|
+| **US / Canada (FCC Part 15.247)** | `902 – 928 MHz` | `915.0 MHz` | No fixed duty-cycle cap; max 1 W (+30 dBm) TX / 36 dBm EIRP under DTS/FHSS rules (check 500 kHz vs narrowband rules). |
+| **Europe (ETSI EN 300 220)** | `863 – 870 MHz` | `868.0 MHz` | `868.0–868.6 MHz`: **1% duty cycle**, 14 dBm ERP. `869.4–869.65 MHz` (g3): **10% duty cycle**, up to 27 dBm ERP (verify country adoption). |
+| **Australia / NZ** | `915 – 928 MHz` | `915.0 MHz` | Up to 1 W EIRP across `915–928 MHz` (AU) / `921.5–928 MHz` (NZ). |
+| **Asia-Pacific (AS923)** | `920 – 925 MHz` | `923.0 MHz` | Varies significantly by country (Japan, Korea, Singapore, Taiwan); check local LBT/duty-cycle limits. |
+| **433 MHz ISM (ITU Region 1)** | `433.05 – 434.79 MHz` | `433.0 MHz` | Often 10 mW ERP / 10% duty cycle; not a handheld preset. |
 
-Use settings permitted for your country, frequency, equipment and antenna.
-A region preset is a starting configuration, not a certification that your
-installation meets local radio rules. Check the applicable regulator's limits
-on frequency, radiated power and channel use. Antenna gain and cable loss matter
-when a limit is expressed as radiated power rather than transmitter output.
+For EU868 RNodes managed by `rnsd-rs`, configure duty-cycle caps directly in the interface block (`airtime_limit_long = 1.0`).
 
-## When a link is unreliable
+## Spreading factor & airtime tradeoffs
 
-First confirm the board revision, antenna band and connections. Then compare
-frequency, bandwidth, spreading factor, coding rate and preamble at both ends.
-Test with a stable power supply and a clear path before increasing range.
+Each step up in Spreading Factor (SF) roughly **doubles time-on-air** and halves throughput while adding ~2.5 dB of receiver sensitivity:
 
-If a slower radio preset improves delivery, allow for its longer airtime and
-lower throughput. Keep messages short during testing. See
-[LoRa and RNode](../networking/lora-and-rnode.md) for settings and
-[troubleshooting](../reference/troubleshooting.md) for connection failures.
+| Preset style (250 kHz BW, CR 4/5) | SF | Approx. 50-byte packet airtime | Tradeoff |
+|---|---|---|---|
+| **Short / Fast** | `SF7` | ~25–35 ms | High throughput, short range, lowest airtime |
+| **Medium Fast (Ratspeak default)** | `SF9` | ~90–120 ms | Balanced range, speed, and EU868 airtime |
+| **Long / Slow** | `SF11 – SF12` | ~350–800+ ms | Maximum link margin, high collision & duty-cycle cost |
+
+## Next steps
+
+- Configure LoRa presets and RNode interfaces in [LoRa and RNode](../networking/lora-and-rnode.md).
+- Compare handheld and RNode hardware in [Buying guide & boards](rnode-and-supported-boards.md).

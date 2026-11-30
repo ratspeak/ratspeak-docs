@@ -10,6 +10,15 @@ For messaging, start with [Choosing Your Setup](../getting-started/choosing-your
 
 ## How the pieces stack
 
+```mermaid
+flowchart TB
+    Apps["Applications & Devices<br/>Ratspeak App (Desktop/Mobile) · Ratspeak Handheld (ESP32-S3) · CLI Tools"]
+    Mid["Messaging, Voice & Games<br/>rsLXMF / rsLXMFLite · rsLXST (Voice) · LRGP (Games) · LXMFace"]
+    Net["Reticulum Transport & Crypto<br/>rsReticulum / rsReticulumLite · Identities · Links · Channels · Resources · Stamps"]
+    Phys["Physical & Overlay Carriers<br/>LoRa (RNode) · LAN (AutoInterface) · TCP / Backbone · Bluetooth · Serial / KISS · I2P"]
+    Apps --> Mid --> Net --> Phys
+```
+
 - **rsReticulum** handles packets, identities, announces, paths, links, resources and interfaces. It also supplies `rnsd-rs` and the command-line tools.
 - **rsLXMF** adds signed messages, delivery methods, propagation storage, stamps and tickets. Ratspeak provides the conversation UI above it.
 - **rsLXST** is the experimental voice/media layer over Reticulum. Ratspeak supplies the platform audio handling for its calls.
@@ -25,14 +34,14 @@ The table lists current releases; the app builds on the same protocol releases.
 
 | Component | Role | Start here |
 |---|---|---|
-| [Ratspeak](../products/ratspeak.md) | App; public release 1.1.0, plus the iOS TestFlight channel | [Install & Platform Setup](../getting-started/install-and-platform-setup.md) |
-| [rsReticulum](../products/rsreticulum.md) | Rust networking stack and node tools; release 1.5.0 | [Infrastructure & Ops](../deployment/infrastructure-and-ops.md) |
-| [rsLXMF](../products/rslxmf.md) | Rust messaging library and `lxmd-rs`; release 1.5.0 | [Infrastructure & Ops](../deployment/infrastructure-and-ops.md) |
-| [rsLXST](../products/rslxst.md) | Experimental voice component; release 0.4.0 | Library README and API reference |
+| [Ratspeak](../what-is-ratspeak.mdx) | App; public release 1.1.0, plus the iOS TestFlight channel | [Install & Platform Setup](../getting-started/install-and-platform-setup.md) |
+| [rsReticulum](../developers/rsreticulum.md) | Rust networking stack and node tools; release 1.5.0 | [Infrastructure & Ops](../deployment/infrastructure-and-ops.md) |
+| [rsLXMF](../developers/rslxmf.md) | Rust messaging library and `lxmd-rs`; release 1.5.0 | [Offline Inbox (`lxmd-rs`)](../deployment/offline-inbox-lxmd.md) |
+| [rsLXST](../developers/rslxst.md) | Experimental voice component; release 0.4.0 | [Voice & calls](../using-ratspeak/voice-and-calls.md) |
 | [Ratspeak Handheld](../hardware/handheld-guide.md) | Beta firmware 2.3.5; supported modes depend on board | [Flashing firmware](../hardware/flashing-firmware.md) |
-| [LRGP](../products/lrgp.md) | Standalone Rust/Python game protocol implementations | [Games](../using-ratspeak/games.md) |
-| [LXMFace](../products/lxmface.md) | Avatar library for application developers | Library README |
-| [Ratkey](../products/ratkey.md) | Experimental hardware identity work and the desktop PIV integration | [Settings & Identity](../using-ratspeak/settings-and-identity.md) |
+| [LRGP](../developers/lrgp.md) | Standalone Rust/Python game protocol implementations | [Games](../using-ratspeak/games.md) |
+| [LXMFace](../developers/lxmface.md) | Avatar library for application developers | [Developers overview](../developers/overview.md) |
+| [Ratkey](../developers/ratkey.md) | Experimental hardware identity work and the desktop PIV integration | [Identity & backups](../using-ratspeak/identity-and-backups.md) |
 
 Ratspeak 1.1.0 bundles rsReticulum 1.5.0, rsLXMF 1.5.0, and rsLXST 0.4.0, following Reticulum 1.6.0, LXMF 1.3.0, and LXST 0.6.0. The app's dependency manifest selects their exact commits; developers should build from it, as explained in [Building from source](../reference/building-from-source.md).
 

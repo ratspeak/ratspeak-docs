@@ -49,9 +49,10 @@ On a healthy LAN these values are rarely noticeable. On LoRa, packet radio, and 
 
 ## What Rides on a Link
 
-**Reticulum Channels** provide reliable, ordered message streams over a link. This protocol facility is separate from Ratspeak’s hub-hosted Channels rooms. They are the right abstraction for request/response protocols and application data that must arrive in sequence.
-
-**Resources** move payloads that are too large for a single packet. A resource transfer chunks the data, retransmits missing parts, reassembles the payload and verifies the completed transfer. Files, images, and larger LXMF payloads use this pattern.
+- **Reticulum Channels:** Reliable, ordered message streams over a link (separate from Ratspeak's hub-hosted Channels rooms). Ideal for structured application protocols where ordering matters.
+- **Buffers:** Stream-oriented byte pipes (`RawChannelReader` / `RawChannelWriter`) built on top of Reticulum Channels — used for interactive shells (`rnsh-rs`), streaming telemetry, or continuous byte streams without manual framing.
+- **Request / Response:** RPC-style calls (`link.request("/path", payload)`) where a client sends a request over an active link and receives a typed response (or large Resource response automatically when payloads exceed one packet). Used by NomadNet pages, remote management (`rnstatus-rs -R`), and `rngit-rs`.
+- **Resources:** Reliable, compressed, chunked transfers for payloads larger than one packet (files, images, large LXMF messages), with automatic retransmission and integrity verification.
 
 Multiple higher-level operations can share the same link while it remains active.
 
@@ -69,6 +70,20 @@ LXMF is the message layer used by Ratspeak. It defines a compact signed envelope
 LXMF is deliberately small enough for constrained links but flexible enough for chat, mail-like workflows, telemetry, game moves, and app-specific payloads.
 
 ## Delivery Modes
+
+```mermaid
+flowchart TD
+    S["Send LXMF Message (Automatic)"] --> Q1{"Attachment / Game<br/>or > 287 B?"}
+    Q1 -- "No (short text + ratchet known)" --> Opp["Opportunistic<br/>(single encrypted packet)"]
+    Q1 -- "Yes" --> Dir["Direct<br/>(ephemeral Link / Resource)"]
+    Opp -- "Proof received" --> Del["Delivered ✓✓"]
+    Dir -- "Link / Resource proof" --> Del
+    Opp -- "Terminal failure" --> Q2{"Offline Inbox<br/>reachable?"}
+    Dir -- "Terminal failure" --> Q2
+    Q2 -- "Yes" --> Prop["In Offline Inbox ✉<br/>(sealed on propagation node)"]
+    Q2 -- "No (Keep trying ON)" --> Wait["Waiting to send ⏳<br/>(retries up to 24 h)"]
+    Q2 -- "No (Keep trying OFF)" --> Fail["Not delivered !"]
+```
 
 LXMF can deliver a message three ways.
 

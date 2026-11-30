@@ -1,239 +1,149 @@
 ---
-sidebar_position: 2
+sidebar_label: Flashing & backups
+description: Flash Ratspeak Handheld v2.3.5 or RNode firmware via browser, esptool, bmorcelli's Launcher, or source, and back up/restore flash safely.
 ---
 
-# Flashing firmware
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 
-Install **Ratspeak Handheld v2.3.5 beta** on T-Deck Plus, T-Pager (SX1262),
-Cardputer Adv or ThinkNode M9. Cardputer requires Cap LoRa-1262 for LoRa.
-Firmware is available from the [download page](https://ratspeak.org/download.html)
-and [GitHub releases](https://github.com/ratspeak/ratspeak-handheld/releases).
+# Flashing firmware and backups
 
-## Before flashing
-
-Back up an existing handheld before changing its firmware.
-**Compatible web updates preserve identity, messages and settings.** If the
-installation cannot be identified or updated safely, the flasher offers
-**Erase and install** or **Cancel**. Erasing removes all internal data; see
-[backup instructions](#back-up-an-existing-handheld) if you need to keep it.
+Install **Ratspeak Handheld v2.3.5 beta** on [T-Deck Plus](t-deck-plus.md), [T-Pager](t-pager.md) (SX1262), [Cardputer Adv](cardputer-adv.md) (requires Cap LoRa-1262), or [ThinkNode M9](thinknode-m9.md), or flash upstream RNode firmware onto a dedicated LoRa board.
 
 :::danger Attach an antenna before transmitting
 Attach a suitable LoRa antenna before powering the radio. Transmitting without an antenna can permanently damage the RF stage.
 :::
 
-## Choose a package
+## Before flashing {#before-flashing}
 
-- **Full** (**Messenger and radio** on the download page) includes Standalone
-  and RNode, with a launcher to choose between them.
-- **Standalone** (**Messenger only**) is the on-device messenger, using LoRa or WiFi.
-- **RNode** (**Radio for your phone or computer**) turns the handheld into a
-  radio for a Reticulum client over USB or BLE.
+**Back up an existing handheld first.** Compatible web flasher updates preserve identity, messages, and settings; if an installation cannot be updated safely, the flasher prompts for **Erase and install** or **Cancel**.
 
-T-Deck, T-Pager and Cardputer offer all three packages. M9 offers Standalone
-only in this release. Download the `.bin` for your device and intended mode:
+| Package | Download page label | Included modes | Available devices |
+|---|---|---|---|
+| **Full** | Messenger and radio | Standalone + RNode + mode launcher | T-Deck Plus, T-Pager, Cardputer Adv |
+| **Standalone** | Messenger only | On-device LXMF messenger (LoRa/Wi-Fi) | All four (T-Deck, T-Pager, Cardputer, M9) |
+| **RNode** | Radio for your phone or computer | USB/BLE RNode for a host app | T-Deck Plus, T-Pager, Cardputer Adv |
 
-| Device | Example download |
-| --- | --- |
-| T-Deck Plus | `tdeck-full.bin` |
-| T-Pager | `pager-standalone.bin` |
-| Cardputer Adv | `cardputer-rnode.bin` |
-| ThinkNode M9 | `m9-standalone.bin` |
+Complete `.bin` filenames: `tdeck-full.bin`, `pager-standalone.bin`, `cardputer-rnode.bin`, `m9-standalone.bin` (from [v2.3.5 releases](https://github.com/ratspeak/ratspeak-handheld/releases/tag/v2.3.5)).
 
-Each `.bin` is a complete image for the [web flasher](#web-flasher) or
-[esptool](#esptool). T-Deck, T-Pager and Cardputer also have a
-`-standalone-launcher.bin` for [bmorcelli's Launcher](#bmorcellis-launcher).
-Use the files from the same release; legacy ZIP packages have their own instructions.
+## Choose an installation method
 
-## Web flasher
+<Tabs groupId="flash-method">
+<TabItem value="web" label="Web flasher (recommended)" default>
 
-Use Chrome or Edge on a computer, with a USB data cable.
+### Web flasher {#web-flasher}
 
-1. Open the [download page](https://ratspeak.org/download.html), select your
-   device, choose its package under **Firmware**, then select **Flash in browser**.
-2. Check the package and version. M9 supports Standalone only.
-3. Connect the device and choose **Select USB device**. If it does not connect,
-   try [download mode](#recovery-download-mode).
-4. Select **Install Ratspeak**. The flasher checks the device and updates compatible
-   firmware automatically. An erase always requires confirmation. Keep USB
-   connected until flashing finishes, then restart the device if needed.
+Use **Chrome or Edge** on desktop with a USB data cable.
 
-To use a `.bin` you already downloaded or built, open the
-[advanced flasher](https://ratspeak.org/flash.html), upload it on the **Upload**
-tab, and select **Install firmware**.
+1. Open [ratspeak.org/download.html](https://ratspeak.org/download.html), select your device, choose its package under **Firmware**, and click **Flash in browser**.
+2. Confirm the version and package (M9 supports Standalone only).
+3. Connect USB and click **Select USB device** (enter [download mode](#recovery-download-mode) if it does not connect).
+4. Click **Install Ratspeak** and keep the tab open until verification completes.
 
-## esptool {#esptool}
+To flash a local `.bin`, open the [advanced flasher](https://ratspeak.org/flash.html) **Upload** tab and click **Install firmware**.
+
+**Illustrated browser tutorials (with screenshots):**
+- [Flash Ratspeak Handheld on T-Deck Plus](/tutorials/webinstaller-flashing/lilygo-tdeck)
+- [Flash upstream RNode on Heltec LoRa32](/tutorials/webinstaller-flashing/heltec-lora32)
+
+</TabItem>
+<TabItem value="esptool" label="esptool (CLI)">
+
+### esptool {#esptool}
 
 :::danger Factory installation erases internal data
-Running `erase-flash` wipes all internal data, including your identity, messages, and settings. [Back up first](#back-up-an-existing-handheld). To preserve an existing compatible installation, use the [web flasher](#web-flasher) instead.
+Running `erase-flash` wipes all internal data, including identity, messages, and settings. [Back up first](#back-up-an-existing-handheld). Use the web flasher to preserve compatible installations.
 :::
 
-Download the complete image for the exact device and mode. Install
-[esptool](https://docs.espressif.com/projects/esptool/en/latest/esp32s3/esptool/basic-commands.html)
-in a Python virtual environment:
+Install `esptool` in a virtual environment (Linux/macOS; on Windows use `py -m venv` and `handheld-tools\Scripts\python.exe`):
 
-```sh
+```bash
 python3 -m venv handheld-tools
 . handheld-tools/bin/activate
 python3 -m pip install esptool==5.2.0
 ```
 
-These shell commands use Linux/macOS activation. On Windows, create the
-environment with `py -m venv handheld-tools`, then use
-`handheld-tools\Scripts\python.exe` in place of `python3` below and for the pip
-installation command.
+Put the device into [download mode](#recovery-download-mode), close any browser flasher or serial monitor, replace `PORT` and `IMAGE.bin` (never use `-standalone-launcher.bin` here), and flash:
 
-Connect the device in [download mode](#recovery-download-mode). Close the web
-flasher and any serial monitor. Replace `PORT` with its serial port and
-`IMAGE.bin` with the complete file you selected, such as `tdeck-full.bin` or
-`m9-standalone.bin`. Run from the folder holding that file:
-
-```sh
+```bash
 python3 -m esptool --chip esp32s3 --port PORT --baud 115200 erase-flash
 python3 -m esptool --chip esp32s3 --port PORT --baud 115200 write-flash 0x0 IMAGE.bin
 ```
 
-Do not use `-standalone-launcher.bin` or an intermediate application binary in
-this procedure. Leave power connected until writing and verification finish.
-On M9, keep the power switch on. If no port appears, check the data cable and
-the USB-serial driver specified by the device manufacturer before retrying.
+On ThinkNode M9, leave the power switch **ON** while flashing.
 
-## bmorcelli's Launcher {#bmorcellis-launcher}
+</TabItem>
+<TabItem value="launcher" label="bmorcelli's Launcher">
 
-On T-Deck Plus, T-Pager and Cardputer Adv,
-[bmorcelli's Launcher](https://github.com/bmorcelli/Launcher) can install Ratspeak
-from the SD card or its web interface. Use the `-standalone-launcher.bin` for
-Standalone, or the `-rnode.bin` for RNode. There is no M9 Launcher image.
-Check Launcher's own device and version requirements before installing it.
+### bmorcelli's Launcher {#bmorcellis-launcher}
 
-Ratspeak stores its internal data in a separate `littlefs` partition. Back up
-that partition before using Launcher's partition manager to resize or remove
-an installation. Do not format or replace it during an update if you need its
-identity, messages and settings. Message capacity depends on the partition
-size and message contents; use an SD card for longer
-[message history](./handheld-guide.md#message-history).
+On T-Deck Plus, T-Pager, and Cardputer Adv (no M9 image), [bmorcelli's Launcher](https://github.com/bmorcelli/Launcher) can install `-standalone-launcher.bin` (Standalone) or `-rnode.bin` (RNode) from SD or web UI.
 
-To reach Launcher from Ratspeak, switch the device off and on. If Ratspeak
-started through Launcher shows **No storage partition was found**, install
-`-standalone-launcher.bin`. For a direct installation outside Launcher, the same
-error calls for the complete device image. Preserve any existing data before
-changing the installation.
+- Ratspeak stores data in a separate `littlefs` partition — back it up before resizing or deleting partitions.
+- Switch the device off and on to return to Launcher.
+- If internal storage holds another app's files, Ratspeak prompts before modifying it: **X** keeps it and restarts; **E** + **Enter** erases internal storage (the SD card is untouched).
 
-If internal storage holds another app's files or can't be read, for example
-after an older Launcher shared its storage, Ratspeak asks before changing it:
-**X** keeps it and restarts, and **E** erases it once you confirm with
-**Enter**. The SD card is not touched.
+</TabItem>
+<TabItem value="source" label="Build from source">
 
-## Backups
+### Build from source {#build-from-source}
 
-### Back up an existing handheld
+Follow the [T-Deck Plus source build tutorial](/tutorials/flashing-from-source/lilygo-tdeck) or the [ratspeak-handheld build instructions](https://github.com/ratspeak/ratspeak-handheld#build-from-source) with `DEVICE=tdeck`, `tpager`, `cardputer`, or `m9`. Packaged images are written to `dist/`.
 
-1. Switch off the device and copy its SD card to your computer, if fitted.
-2. [Set up esptool](#esptool) if needed; do not run the erase or install commands.
-3. Connect the device in [download mode](#recovery-download-mode). Close the web
-   flasher and any serial monitor. Replace `PORT` with its serial port and use a
-   new backup filename for each device and date. The example assumes
-   `handheld-backup.bin` does not already exist:
+</TabItem>
+</Tabs>
 
-```sh
+## Backups and recovery
+
+### Back up an existing handheld {#back-up-an-existing-handheld}
+
+1. Power off and copy the microSD card to your computer (if inserted).
+2. Enter [download mode](#recovery-download-mode) and dump full flash with `esptool`:
+
+```bash
 python3 -m esptool --chip esp32s3 --port PORT --after no-reset read-flash 0 ALL handheld-backup.bin
 python3 -m esptool --chip esp32s3 --port PORT --after no-reset verify-flash 0 handheld-backup.bin
 ```
 
-Both commands must succeed. Check the backup size before proceeding:
+Verify the backup file matches exact flash size before proceeding:
 
-| Device | Backup size |
-| --- | --- |
-| T-Deck Plus, T-Pager, ThinkNode M9 | 16,777,216 bytes (16 MB) |
-| Cardputer Adv | 8,388,608 bytes (8 MB) |
+| Device | Exact backup size |
+|---|---|
+| T-Deck Plus, T-Pager, ThinkNode M9 | `16,777,216` bytes (16 MB) |
+| Cardputer Adv | `8,388,608` bytes (8 MB) |
 
-Keep the backup and SD copy private: they contain identity keys and may contain
-WiFi passwords. Keep the original SD card aside during a fresh installation.
+Keep the dump and SD copy private — they contain identity keys and saved Wi-Fi credentials.
 
-### Keep an existing identity
+### Import an existing 64-byte identity from SD
 
-If you have your identity's **64-byte private key file**, T-Deck, T-Pager and M9
-can import it from an SD card:
+On T-Deck Plus (`/ratdeck/identity/import.identity`), T-Pager (`/ratpager/identity/import.identity`), and ThinkNode M9 (`/m9/identity/import.identity`), copy your 64-byte Reticulum identity file to that SD path, open **Settings → Identity → Import Identity**, select the imported slot, verify your address, and remove the file from SD. (Cardputer does not have this menu — use a full flash backup.)
 
-| Device | File path on SD |
-| --- | --- |
-| T-Deck Plus | `/ratdeck/identity/import.identity` |
-| T-Pager | `/ratpager/identity/import.identity` |
-| ThinkNode M9 | `/m9/identity/import.identity` |
+### Restore a full backup
 
-Insert the card, open **Settings → Identity → Import Identity**, then
-select the imported **Identity Slot**. The device restarts with that identity.
-Check its address and remove the key file from the card.
+Connect the **same device** in download mode:
 
-Importing an identity does not restore messages, contacts or settings. There is
-no identity-export menu, and a contact QR does not contain the private key.
-Cardputer does not have this import menu; use a full backup to recover its
-existing installation.
-
-### Return to your backup
-
-Restoring replaces the current firmware and internal data with the saved copy.
-Back up the current state too if you need it. Connect the **same device** in
-download mode and write back its full backup:
-
-```sh
+```bash
 python3 -m esptool --chip esp32s3 --port PORT --after no-reset write-flash 0 handheld-backup.bin
 python3 -m esptool --chip esp32s3 --port PORT --after no-reset verify-flash 0 handheld-backup.bin
 ```
 
-After both commands succeed, switch off, restore the matching SD copy and restart.
-Do not copy a full-device backup onto a different board or use it to run two
-devices with the same identity at once.
+Restore the matching SD card copy before rebooting. Never restore a full backup onto a second board to run duplicate identities simultaneously.
 
 ## Recovery (download mode) {#recovery-download-mode}
 
-- **T-Deck Plus:** connect USB with the main power off. Hold the trackball button,
-  switch the power on, then release the button after a few seconds.
-- **T-Pager:** connect USB, hold **BOOT**, tap **RST**, then release BOOT.
-  PWR is the separate power button. See [LilyGO's download-mode instructions](https://github.com/Xinyuan-LilyGO/LilyGoLib/blob/master/docs/lilygo-t-lora-pager.md#t-lora-pager-enter-download-mode).
-- **Cardputer Adv:** switch the side power off, hold **G0** while connecting USB,
-  then release it.
-- **ThinkNode M9:** leave the power switch on and USB connected. Esptool enters
-  download mode automatically; use `--baud 115200`.
+| Device | How to enter download mode |
+|---|---|
+| **T-Deck Plus** | Power OFF, connect USB, hold **trackball button**, switch power ON, release after a few seconds. |
+| **T-Pager** | Connect USB, hold **BOOT**, tap **RST**, release **BOOT** (reset manually after flashing). |
+| **Cardputer Adv** | Side power OFF, hold **G0** while plugging in USB, release **G0**. |
+| **ThinkNode M9** | Leave power switch **ON** and connect USB; `esptool` enters download mode automatically (`--baud 115200`). |
 
-The screen may stay black in download mode. Entering it does not erase data.
+The screen stays black in download mode; entering download mode does not erase data.
 
 ## After installation {#verifying-the-flash-worked}
 
-A Full installation opens the launcher; single-mode packages start directly.
-In Standalone, complete the name and timezone setup, check the radio settings,
-and send a message to a reachable peer.
+A Full install boots the mode launcher; single-mode builds start directly. Set your display name, timezone, and radio settings, then send a test message to a peer. If startup fails, capture a 115200-baud serial log and see [Handheld recovery](handheld-guide.md#restart-erase-and-recovery).
 
-If startup fails, note the error and collect a serial log at 115200 baud before
-reflashing. See [Handheld recovery](./handheld-guide.md#restart-erase-and-recovery)
-for interrupted resets or storage problems.
+## Dedicated RNode boards (`rnodeconf-rs` / `rnodeconf`) {#rnode-rnodeconf}
 
-## Build from source
-
-Follow the [build instructions](https://github.com/ratspeak/ratspeak-handheld#build-from-source)
-for your device. Release images are written to `dist/`.
-
-## Legacy firmware
-
-Earlier builds remain in [rsDeck](https://github.com/ratspeak/rsDeck),
-[rsPager](https://github.com/ratspeak/rsPager) and
-[rsCardputer](https://github.com/ratspeak/rsCardputer). Use their own installation
-instructions; their firmware and partition layouts differ from Ratspeak Handheld.
-
-## RNode (rnodeconf)
-
-Upstream RNode firmware has a separate installer, `rnodeconf`, included with
-Reticulum. Follow the [Heltec/rnodeconf tutorial](/tutorials/flashing-from-source/heltec-lora32)
-for tool setup, installation and verification; select your exact supported board
-and band in the installer.
-
-rsReticulum 1.5.0 includes `rnodeconf-rs`, which takes the same options without
-the Python Reticulum package. `rnodeconf-rs -a` runs the same guided installer:
-it asks for the serial port, board, and band, shows a summary to confirm,
-downloads the firmware, then flashes and provisions the board, creating a local
-signing key if you have none. It still calls the board's flasher: `python3` with
-the firmware's `esptool.py` for ESP32 boards such as the Heltec LoRa32,
-`adafruit-nrfutil` for nRF52 boards such as the RAK4631, and `avrdude` for AVR
-boards. See
-[rsReticulum](../products/rsreticulum.md#for-node-operators).
-
-For Ratspeak Handheld, use the device's **RNode** or **Full** package above.
+For standalone RNode boards (Heltec LoRa32, T-Beam, RAK4631, etc.), use `rnodeconf-rs -a` (from [rsReticulum](../developers/rsreticulum.md)) or Python `rnodeconf --autoinstall`. Follow the [Heltec `rnodeconf` tutorial](/tutorials/flashing-from-source/heltec-lora32) for step-by-step instructions.

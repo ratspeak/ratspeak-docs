@@ -23,7 +23,7 @@ These patterns can be combined. Test each segment on its own before joining it t
 
 **Offline Inbox / propagation node.** An LXMF service that accepts encrypted messages for later retrieval. The recipient must reconnect and fetch them before the node expires or removes them. Acceptance by the node is different from delivery to the recipient. Run `lxmd-rs` for this role.
 
-**Channel hub.** A live group-conversation service hosted by the desktop Ratspeak app. The hub can read and relay channel content. This has a different privacy model from end-to-end encrypted LXMF direct messages and a different role from an Offline Inbox. See [Hosting a channel hub](infrastructure-and-ops.md#hosting-a-channel-hub).
+**Channel hub.** A live group-conversation service hosted by the desktop Ratspeak app. The hub can read and relay channel content. This has a different privacy model from end-to-end encrypted LXMF direct messages and a different role from an Offline Inbox. See [Hosting a channel hub](hosting-a-channel-hub.md).
 
 **IFAC.** Interface authentication using a shared network name and/or passphrase. It limits participation on a configured interface. It does not hide radio transmissions or TCP connections, and a node connected to other interfaces can forward traffic between segments. It is not a replacement for checking identities or choosing a trustworthy channel hub.
 

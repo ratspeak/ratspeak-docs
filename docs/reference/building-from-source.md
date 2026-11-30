@@ -220,7 +220,7 @@ cargo build --release --locked
 
 These releases require Rust 1.89 or newer. The default build compiles a bundled SQLite, so it also needs a C compiler: Xcode Command Line Tools on macOS, `build-essential` and `pkg-config` on Debian, Ubuntu, and Raspberry Pi OS, or the MSVC build tools on Windows. The git tools use Unix-only APIs, so on Windows build the other tools with `cargo build --release --locked -p rns-tools`.
 
-The tools land in `target/release/`: `rnsd-rs`, `rnstatus-rs`, `rnpath-rs`, `rnid-rs`, `rnprobe-rs`, `rncp-rs`, `rnsh-rs`, `rnodeconf-rs`, `rnx-rs`, `rnir-rs`, and `rnpkg-rs`, plus `rngit-rs`, `git-remote-rns`, and `rngcs-rs` for [git over Reticulum](../products/rngit.md). The `-rs` suffix distinguishes the executable; it does not select a configuration directory.
+The tools land in `target/release/`: `rnsd-rs`, `rnstatus-rs`, `rnpath-rs`, `rnid-rs`, `rnprobe-rs`, `rncp-rs`, `rnsh-rs`, `rnodeconf-rs`, `rnx-rs`, `rnir-rs`, and `rnpkg-rs`, plus `rngit-rs`, `git-remote-rns`, and `rngcs-rs` for [git over Reticulum](../developers/rngit.md). The `-rs` suffix distinguishes the executable; it does not select a configuration directory.
 
 Print the starter configuration to inspect it:
 

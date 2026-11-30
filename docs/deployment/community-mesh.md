@@ -96,4 +96,4 @@ rnpath-rs --config ~/.rsReticulum --table
 
 Use the actual service config directory if different. For a particular destination, `rnpath-rs --config ~/.rsReticulum DESTINATION_HASH` requests or inspects its path. A path alone does not prove that an application is responding.
 
-Keep a test contact on each segment and verify messages in both directions. If using Offline Inbox delivery, test storage and later retrieval separately. For active probes, use the full destination name and hash described in [Infrastructure and ops](infrastructure-and-ops.md#monitoring-with-rnstatus-rs-rnpath-rs-rnprobe-rs).
+Keep a test contact on each segment and verify messages in both directions. If using Offline Inbox delivery, test storage and later retrieval separately. For active probes, use the full destination name and hash described in [Monitoring & upgrades](monitoring-and-upgrades.md) and [CLI tools reference](../reference/cli-tools-reference.md).

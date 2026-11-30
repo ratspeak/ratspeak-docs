@@ -1,75 +1,56 @@
 ---
-sidebar_position: 1
+sidebar_label: Buying guide & boards
+description: Compare supported Ratspeak Handheld devices, RNode transceivers, and what to check before buying LoRa radio hardware.
 ---
 
-# RNode and supported boards
+# Hardware buying guide and supported boards
 
-An RNode is a radio interface for a host running Reticulum, such as the Ratspeak
-app. The host handles the network and messages; the RNode sends and receives
-radio packets. RNode is an open system implemented on several boards, not one
-particular manufacturer's device. See the upstream
-[RNode overview](https://reticulum.network/manual/hardware.html#rnode).
+Choose hardware based on how you want to use Reticulum:
 
-RNode uses LoRa radio modulation without LoRaWAN. A LoRaWAN gateway or sensor is
-not automatically an RNode: it needs compatible hardware and RNode firmware.
+- **Dedicated RNode radio:** Adds a LoRa link to your phone, laptop, or Raspberry Pi running Ratspeak or `rnsd-rs`.
+- **Standalone handheld:** Sends and receives LXMF messages directly on the device without a phone or computer.
+- **Dual-mode handheld (`Full` package):** Boots a startup launcher letting you switch between **Standalone** and **RNode** on one piece of hardware.
 
-## Radio for a host, or standalone messenger?
+## Handheld comparison (Ratspeak Handheld v2.3.5)
 
-Choose an **RNode** if you want to add a LoRa connection to an app or computer.
-Choose a **Standalone** handheld if you want to read and send messages on the
-device itself. Ratspeak Handheld's **Full** package includes both modes and a
-launcher for switching between them.
+| Feature | [T-Deck Plus](t-deck-plus.md) | [T-Pager](t-pager.md) | [Cardputer Adv](cardputer-adv.md) | [ThinkNode M9](thinknode-m9.md) |
+|---|---|---|---|---|
+| **Released modes** | Full, Standalone, RNode | Full, Standalone, RNode | Full, Standalone, RNode | **Standalone only** |
+| **Radio** | Integrated LoRa | **SX1262** variant | Requires **Cap LoRa-1262** | Semtech **LR1110** |
+| **Display** | 320×240 touch | 480×222 non-touch | 240×135 compact | ST7789 color |
+| **Input** | QWERTY + trackball + touch | QWERTY + scroll encoder | Compact QWERTY | QWERTY keyboard |
+| **Flash** | 16 MB | 16 MB | 8 MB | 16 MB |
+| **GPS / GNSS** | Yes | Yes | No | Yes |
+| **Audio / Voice memos** | Yes | Yes | Yes | **No** |
+| **bmorcelli's Launcher** | Yes | Yes | Yes | No |
+| **Best for** | Best all-around touch + keyboard handheld | Pocketable pager with wide display & wheel | Ultra-compact modular build | Standalone QWERTY with LR1110 |
 
-The **Ratspeak Handheld v2.3.5** release provides these images:
+Download packages from [ratspeak.org/download.html](https://ratspeak.org/download.html) or [GitHub releases v2.3.5](https://github.com/ratspeak/ratspeak-handheld/releases/tag/v2.3.5). Do not flash legacy `rsDeck`, `rsPager`, or `rsCardputer` images with current unified procedures.
 
-| Device | Released modes | Hardware detail |
-| --- | --- | --- |
-| LilyGO T-Deck Plus | Full, Standalone, RNode | Use the image for T-Deck Plus. |
-| LilyGO T-Pager | Full, Standalone, RNode | The released target uses the SX1262 radio. |
-| M5Stack Cardputer Adv | Full, Standalone, RNode | LoRa requires the Cap LoRa-1262 module. |
-| ThinkNode M9 | Standalone | This release has no M9 Full or RNode image. |
+## Dedicated RNode boards & transceivers
 
-The [release downloads](https://github.com/ratspeak/ratspeak-handheld/releases/tag/v2.3.5)
-and [flashing guide](./flashing-firmware.md) identify each package. Do not use an
-image for a similarly named board or substitute an older rsDeck, rsPager or
-rsCardputer image in the current installation procedure.
+An **RNode** is an open Reticulum LoRa transceiver (raw LoRa modulation, **not** LoRaWAN). Upstream RNode firmware supports a wide range of ESP32 and nRF52 boards (LilyGO T-Beam / T3S3, Heltec LoRa32 V3/V4, RAK4631 WisBlock, LilyGO T-Echo, etc.). Verify your exact board revision with `rnodeconf-rs -a`, the upstream [RNode installer](https://github.com/markqvist/RNode_Firmware#getting-started-fast), or the **RNode** tab on the [Ratspeak advanced flasher](https://ratspeak.org/flash.html).
 
-## Other RNode boards
+| Radio chip family | Typical bands | Notes |
+|---|---|---|
+| **SX1262 / SX1268** | 868 / 915 MHz (`SX1262`), 433 MHz (`SX1268`) | Current-generation sub-GHz LoRa; lower RX power and higher link budget than SX127x. Preferred for new buys. |
+| **SX1276 / SX1278** | 868 / 915 MHz (`SX1276`), 433 MHz (`SX1278`) | Mature, widely supported on older T-Beam and LoRa32 boards. |
+| **LR1110** | Sub-GHz LoRa + GNSS | Used on ThinkNode M9; check exact firmware target support before buying as an RNode. |
+| **SX1280** | 2.4 GHz LoRa | Higher bandwidth, shorter range; not interoperable with sub-GHz 868/915/433 MHz radios. |
 
-Upstream RNode firmware has its own device support and release list. Use its
-[automated installer](https://github.com/markqvist/RNode_Firmware#getting-started-fast),
-`rnodeconf-rs -a` from [rsReticulum](../products/rsreticulum.md#for-node-operators),
-or the **RNode** tab on the
-[Ratspeak advanced flasher](https://ratspeak.org/flash.html) to check the exact
-variant. Select the board revision and hardware band; do not choose by the
-radio chip name alone.
+:::note Heltec RNode & rsNode
+For Heltec LoRa32 boards running public upstream RNode firmware (marked experimental by upstream), follow the [Heltec web flasher tutorial](/tutorials/webinstaller-flashing/heltec-lora32) or [`rnodeconf` tutorial](/tutorials/flashing-from-source/heltec-lora32). For Ratspeak's private-beta Heltec V3/V4 firmware, see [rsNode (Private Beta)](rsnode.md).
+:::
 
-For Heltec LoRa32, follow the [browser tutorial](/tutorials/webinstaller-flashing/heltec-lora32)
-or [rnodeconf tutorial](/tutorials/flashing-from-source/heltec-lora32).
-Upstream labels its Heltec firmware experimental, so a listed installer target
-should not be read as a production qualification.
+## Pre-purchase checklist
 
-Before choosing hardware, check:
+1. **Exact board revision:** Pinouts and firmware targets differ across hardware revisions (e.g., Heltec V3 vs V4, T-Pager SX1262 vs other radio variants).
+2. **Region frequency band & antenna:** Hardware band (`433`, `868`, `915`, `923` MHz) and antenna must match what is legal where you operate.
+3. **Host interface:** Confirm your phone/OS supports the connection — **iOS does not support USB serial RNodes** (use BLE or Wi-Fi RNode bridge).
+4. **Power & cable:** Budget for a real USB **data** cable (many bundled cables are charge-only) and a weatherproof enclosure if mounting outdoors.
 
-- **Exact model and revision:** firmware and pin assignments can differ between
-  revisions of the same product.
-- **Radio band and antenna:** both must cover the frequency you intend to use.
-- **Host connection:** confirm the firmware and your host platform support the
-  intended USB, Bluetooth or network connection.
-- **Power and enclosure:** include the cable, battery or supply and the physical
-  protection needed at the installation site.
+## Next steps
 
-Price and quoted maximum range do not establish whether a board will work in
-your location. See [antennas, range and power](./antennas-range-and-power.md).
-
-## Connect an RNode to Ratspeak
-
-On a host that supports USB serial, use a USB data cable for a first connection and close any flasher or serial
-monitor that has the port open. A handheld must be running **RNode** mode when
-used as the host's USB/BLE radio.
-
-Add an RNode interface in the app, select its connection and configure the radio
-for the other nodes you intend to reach. Follow
-[LoRa and RNode](../networking/lora-and-rnode.md) for the complete setup and
-matching radio parameters. A successful serial connection alone does not prove
-radio reachability; announce and exchange a message with a known peer.
+- Flash your board in [Flashing firmware](flashing-firmware.md).
+- Plan antennas, terrain, and regional limits in [Antennas, range, and power](antennas-range-and-power.md).
+- Configure an RNode in Ratspeak with [LoRa and RNode](../networking/lora-and-rnode.md).

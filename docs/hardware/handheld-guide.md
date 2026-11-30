@@ -10,8 +10,8 @@ Cardputer Adv and ThinkNode M9. Cardputer needs Cap LoRa-1262 for LoRa.
 Use Standalone mode to send encrypted messages over LoRa or WiFi without a phone.
 
 For installation and backups, see [Flashing firmware](./flashing-firmware.md).
-Device controls are covered in the [T-Deck](../products/rsdeck.md),
-[T-Pager](../products/rspager.md) and [Cardputer](../products/rscardputer.md) guides.
+Device controls are covered in the [T-Deck Plus](t-deck-plus.md),
+[T-Pager](t-pager.md), [Cardputer Adv](cardputer-adv.md), and [ThinkNode M9](thinknode-m9.md) guides.
 
 ## Sending and reading messages
 

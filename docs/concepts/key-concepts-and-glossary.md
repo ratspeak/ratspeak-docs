@@ -121,4 +121,4 @@ The core Reticulum tools most Ratspeak operators will encounter are:
 - **rncp-rs** - copies files over Reticulum resources.
 - **rnprobe-rs** - probes a destination, similar in spirit to `ping`.
 
-Other standalone tools include `rnsh-rs` and `rnx-rs` for remote shells and commands, `rnodeconf-rs` for installing and configuring RNode firmware, and `rngit-rs` for [git over Reticulum](../products/rngit.md). See [rsReticulum](../products/rsreticulum.md#for-node-operators) for the full list, and check each tool's help before using it.
+Other standalone tools include `rnsh-rs` and `rnx-rs` for remote shells and commands, `rnodeconf-rs` for installing and configuring RNode firmware, and `rngit-rs` for [git over Reticulum](../developers/rngit.md). See [CLI tools reference](../reference/cli-tools-reference.md) and [rsReticulum](../developers/rsreticulum.md#for-node-operators) for the full list, and check each tool's help before using it.

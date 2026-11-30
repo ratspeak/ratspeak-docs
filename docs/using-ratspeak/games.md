@@ -4,7 +4,7 @@ sidebar_position: 4
 
 # Games
 
-The **Games** view lets you play **Tic-Tac-Toe**, **Chess**, and **Four in a Row** with your contacts. Challenges and moves travel as LXMF messages using [LRGP](../products/lrgp.md). You do not need a separate game server.
+The **Games** view lets you play **Tic-Tac-Toe**, **Chess**, and **Four in a Row** with your contacts. Challenges and moves travel as LXMF messages using [LRGP](../developers/lrgp.md). You do not need a separate game server.
 
 Ratspeak tries live delivery first. If that fails and Offline Inbox is enabled with a reachable node, it can store the move for later pickup. Check the delivery status before assuming your opponent has received a challenge or move. **In the Offline Inbox** is not confirmation that they have received it; see [delivery states](messaging-and-contacts.md#delivery-states).
 

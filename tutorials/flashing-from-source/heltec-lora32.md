@@ -85,7 +85,7 @@ rnodeconf PORT --update
 
 ## With rnodeconf-rs
 
-`rnodeconf-rs` from [rsReticulum](/docs/products/rsreticulum#for-node-operators)
+`rnodeconf-rs` from [rsReticulum](/docs/developers/rsreticulum#for-node-operators)
 1.5.0 takes the same options, so you can run the steps above with it in place of
 `rnodeconf` and skip installing Reticulum:
 

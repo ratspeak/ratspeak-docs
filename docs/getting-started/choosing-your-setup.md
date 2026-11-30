@@ -31,7 +31,7 @@ See [IP, LAN and I2P](../networking/ip-internet-and-i2p.md) for connection detai
 
 ## Ratspeak mobile
 
-Android installs from an APK; iPhone and iPad use the [public TestFlight beta](install-and-platform-setup.md#ios).
+Android installs from an APK; iPhone and iPad use the [public TestFlight beta](install-and-platform-setup.md#platform-installation).
 
 For radio connections, Android supports USB-OTG, Bluetooth LE and RNode over TCP where the device and radio support them. On iOS, use a compatible Bluetooth RNode or a reachable RNode TCP bridge. General USB serial radios are not available through the iOS app.
 

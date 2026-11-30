@@ -23,7 +23,7 @@ Standalone Rust command-line tools ship in **`rsReticulum`** (`rns-tools` and `r
 | `rnx-rs` | `rns-tools` | Execute single commands or pseudo-shells on remote Reticulum hosts. |
 | `rnir-rs` | `rns-tools` | Reticulum interface/network inspection helper. |
 | `rnpkg-rs` | `rns-tools` | Reticulum package distribution helper. |
-| `rngit-rs` | `rns-git` | Serve and manage Git repositories over Reticulum; see [Git over Reticulum](../products/rngit.md). |
+| `rngit-rs` | `rns-git` | Serve and manage Git repositories over Reticulum; see [Git over Reticulum](../developers/rngit.md). |
 | `git-remote-rns` | `rns-git` | Git remote helper enabling `git clone rns://...` and `git push`. |
 | `rngcs-rs` | `rns-git` | Reticulum Git code-hosting/gateway server. |
 | `lxmd-rs` | `lxmf-tools` | Headless LXMF delivery daemon, Offline Inbox (propagation node), and remote propagation admin CLI. |

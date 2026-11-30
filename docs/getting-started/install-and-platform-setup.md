@@ -1,110 +1,108 @@
 ---
-sidebar_position: 2
+sidebar_label: Install & platform setup
+description: Download and install Ratspeak on macOS, Linux, Windows, Android, and iOS, plus data locations and updating.
 ---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 
 # Install and platform setup
 
-Install Ratspeak for your platform, then use [Your first session](your-first-session.md) to create or restore an identity and add a network connection. The app includes its networking runtime; it does not require a separate Reticulum daemon or Python installation.
+Install Ratspeak for your platform, then follow [Your first session](your-first-session.md) to create an identity and add a connection. Ratspeak bundles its Rust networking runtime — you do **not** need a separate Reticulum daemon or Python install.
 
 ## Download
 
-Get installers from [ratspeak.org/download.html](https://ratspeak.org/download.html) or the [Ratspeak releases page](https://github.com/ratspeak/Ratspeak/releases). Choose the package for your operating system and processor. Release notes and checksum files are attached to the release.
+Get official packages from [ratspeak.org/download.html](https://ratspeak.org/download.html) or the [Ratspeak GitHub releases](https://github.com/ratspeak/Ratspeak/releases). Checksums and release notes are attached to each release. For custom builds, see [Building from source](../reference/building-from-source.md).
 
-For source builds and platforms without a suitable installer, see [Building from source](../reference/building-from-source.md).
+## Platform installation
 
-## macOS
+<Tabs groupId="os">
+<TabItem value="macos" label="macOS" default>
 
 1. Download the `.dmg` for **Apple Silicon** (`arm64`) or **Intel** (`x64`).
 2. Open it and drag **Ratspeak.app** into **Applications**.
 3. Eject the disk image and open Ratspeak from Applications or Spotlight.
 
-If macOS cannot verify the app, first check that you downloaded it from the release links above. After trying to open it, go to **System Settings → Privacy & Security** and use **Open Anyway** for Ratspeak, then confirm the prompt. Apple's [instructions for opening downloaded apps](https://support.apple.com/en-us/102445) explain the available warnings and controls.
+If macOS Gatekeeper warns about an unidentified developer, verify you downloaded from the official release, open **System Settings → Privacy & Security**, and select **Open Anyway** ([Apple's guide](https://support.apple.com/en-us/102445)).
 
-## Linux
+</TabItem>
+<TabItem value="linux" label="Linux">
 
-The release provides an x86_64 AppImage and RPM, plus `amd64` and `arm64` Debian packages. Choose the format your distribution uses and match its processor architecture. A Linux package's availability does not mean every distribution or board has been tested.
+Releases provide an `x86_64` AppImage, `x86_64` RPM, and `amd64` / `arm64` Debian packages. Run in the folder containing your download (substitute the exact filename if multiple match):
 
-Run these examples in the folder containing your download. If several versions match a wildcard, use the exact downloaded filename instead.
-
-**AppImage (x86_64):**
+**AppImage (`x86_64`):**
 
 ```bash
 chmod +x ./Ratspeak-*-linux-x86_64.AppImage
 ./Ratspeak-*-linux-x86_64.AppImage
 ```
 
-**Debian/Ubuntu (amd64):**
+**Debian / Ubuntu (`amd64` or `arm64`):**
 
 ```bash
 sudo apt install ./Ratspeak-*-linux-amd64.deb
 ```
 
-For a supported 64-bit ARM system, use the `arm64` package and substitute `arm64` in that command.
-
-**Fedora (x86_64):**
+**Fedora / RPM (`x86_64`):**
 
 ```bash
 sudo dnf install ./Ratspeak-*-linux-x86_64.rpm
 ```
 
-Use your distribution's package manager for other RPM-based systems. Debian and RPM installations add an application-menu entry. An AppImage runs from the file you downloaded. If a package cannot start or reports missing dependencies, check [Troubleshooting](../reference/troubleshooting.md).
+`.deb` and `.rpm` packages add an application-menu entry and install the USB radio udev rule (`/usr/lib/udev/rules.d/70-ratspeak.rules`). For AppImage udev rules, FUSE, or Wayland quirks, see [Troubleshooting](../reference/troubleshooting.md#launching-and-os-warnings).
 
-## Windows
+</TabItem>
+<TabItem value="windows" label="Windows">
 
-Download the Windows x64 `.exe` or `.msi` installer and follow its prompts. If SmartScreen identifies it as an unrecognized app, check the download source before choosing **More info → Run anyway**, if that option is available. Managed-device policy may prevent an override.
+Download the Windows `x64` `.exe` or `.msi` installer and follow the prompts. If SmartScreen warns about an unrecognized app, verify the download source and choose **More info → Run anyway** (if allowed by device policy).
 
-The published `.exe` and `.msi` packages do not provide the Bluetooth Peer advertiser/peripheral role. Use a connection supported by your setup and check [Bluetooth interfaces](../networking/bluetooth-interfaces.md) for the distinction between Bluetooth Peer and a Bluetooth RNode radio.
+:::note Windows Bluetooth Peer limit
+The public `.exe` and `.msi` builds do not provide Bluetooth Peer peripheral advertising. See [Bluetooth interfaces](../networking/bluetooth-interfaces.md) for the difference between Bluetooth Peer and Bluetooth RNode radios.
+:::
 
-## iOS
+</TabItem>
+<TabItem value="android" label="Android">
 
-Install Apple's TestFlight app, then open the [Ratspeak public beta invitation](https://testflight.apple.com/join/AzzW4Jg6) on your iPhone or iPad. Follow TestFlight's prompts to install and update Ratspeak. If a build expires, check TestFlight for a newer build; beta builds have a limited testing period.
+1. Download the APK matching your device (`arm64` for most current phones; `armv7` and `x86_64` are also published).
+2. Open the APK and allow your browser or file manager to install apps if prompted.
+3. Tap **Install**, then open Ratspeak and grant Bluetooth, microphone, or USB permissions as needed.
 
-Allow **Local Network** access when using local-network discovery and the Bluetooth or microphone permissions needed by the features you enable. For LoRa, use a compatible Bluetooth RNode or an RNode TCP bridge on a reachable network. The iOS app does not expose general USB serial radio access.
+USB radios require a data-capable USB cable/OTG adapter and Android USB Host support.
 
-Mobile background limits can interrupt connectivity. Keep Ratspeak in the foreground while testing your first connection or troubleshooting delivery. Source builders should use the [iOS build instructions](../reference/building-from-source.md).
+</TabItem>
+<TabItem value="ios" label="iOS & iPadOS">
 
-## Android
+1. Install Apple's **TestFlight** app, then open the [Ratspeak public beta invitation](https://testflight.apple.com/join/AzzW4Jg6).
+2. Install and update through TestFlight (beta builds expire periodically; check TestFlight for updates).
+3. Allow **Local Network** for LAN discovery, plus Bluetooth or microphone permissions when prompted.
 
-1. Download the APK for your device from the download page or GitHub release. Most current phones use `arm64`; releases also provide `armv7` and `x86_64` packages.
-2. Open the file. If Android asks, allow your browser or file manager to install apps from that source.
-3. Select **Install**, then open Ratspeak.
+iOS does not expose general USB serial radio access — connect a LoRa radio over **Bluetooth** (BLE RNode) or **Wi-Fi** (RNode TCP bridge). Keep Ratspeak in the foreground while testing your first connection.
 
-Allow the Bluetooth, microphone or USB-device permissions needed by the connections and features you use. A USB radio also requires a data-capable cable or adapter and a device with USB host support.
+</TabItem>
+</Tabs>
 
 ## Microphone permission (voice calls)
 
-Ratspeak includes experimental voice calling through [rsLXST](../products/rslxst.md). Allow microphone access when prompted. If you previously denied it, enable access in the operating system's privacy/app settings and try the call again.
-
-Permission alone does not establish an audio route or a connection to the other caller. See [Messaging and contacts](../using-ratspeak/messaging-and-contacts.md) for calling and [Troubleshooting](../reference/troubleshooting.md) for audio problems.
-
-## First launch (security warnings)
-
-The macOS, Windows and Android sections above cover their installation prompts. Their appearance depends on the package, OS version and device policy. If a warning reports malware, a damaged file or an unexpected publisher rather than an unrecognized download, stop and check the download against the release before proceeding.
-
-After installation, follow [Your first session](your-first-session.md). A new identity still needs an enabled interface before it can reach peers.
+Experimental voice calls use [rsLXST](../developers/rslxst.md). Allow microphone access when prompted, or enable it in your OS privacy settings. See [Voice messages and calls](../using-ratspeak/voice-and-calls.md) and [Troubleshooting](../reference/troubleshooting.md#voice-calls-and-audio).
 
 ## Where your data lives
 
-Default desktop data folders are:
-
-| Platform | Path |
+| Platform | Default `.ratspeak` data folder |
 |---|---|
-| macOS | `~/Library/Application Support/org.ratspeak.desktop/.ratspeak/` |
-| Linux | `~/.local/share/org.ratspeak.desktop/.ratspeak/` |
-| Windows | `%APPDATA%\org.ratspeak.desktop\.ratspeak\` |
+| **macOS** | `~/Library/Application Support/org.ratspeak.desktop/.ratspeak/` |
+| **Linux** | `~/.local/share/org.ratspeak.desktop/.ratspeak/` |
+| **Windows** | `%APPDATA%\org.ratspeak.desktop\.ratspeak\` |
 
-These are the standard locations; platform configuration or an explicit data-directory override can change them. The folder contains private identity material, the message database and configuration. Quit Ratspeak completely before copying it for a desktop backup, and protect the copy as you would the original keys. Closing the window may leave the app running; use the app or tray **Quit** command where available.
+This folder holds your identities, SQLite message database, and per-identity Reticulum config (`identities/<identity-hash>/reticulum/config`, separate from standalone `~/.rsReticulum/` and `~/.reticulum/`). App shared-instance ports default to `37430`/`37431` (standalone uses `37428`/`37429`); `RATSPEAK_RNS_CONFIG_DIR` overrides the config path across identities.
 
-The active identity's Reticulum configuration normally lives at `identities/<identity-hash>/reticulum/config` inside that folder. An explicit `RATSPEAK_RNS_CONFIG_DIR` override changes this location. Its shared-instance ports default to `37430` and `37431`, separate from the usual standalone Reticulum ports `37428` and `37429`. Do not assume the app uses Python Reticulum's `~/.reticulum/` or rsReticulum's `~/.rsReticulum/` state.
-
-For identity export, recovery phrases and restore limits, see [Settings and identity](../using-ratspeak/settings-and-identity.md). A recovery phrase does not back up conversations. Removing the data folder can lose identity keys and messages; it is not a routine update step.
+:::warning Quit completely before backing up
+Use **Settings → Shut down** or the app/tray **Quit** command before copying `.ratspeak`. Never delete the data folder as a routine update or troubleshooting step. See [Identity, security, and backups](../using-ratspeak/identity-and-backups.md).
+:::
 
 ## Updating
 
-In **Settings → About**, choose **Check for updates** under the version. After you choose **Continue**, Ratspeak contacts GitHub and shows the available release information. **Get Update** opens the release; the app does not install it automatically. On iPhone and iPad, **Open TestFlight** takes you to TestFlight.
+Open **Settings → About → Check for updates** to check GitHub for a newer release (**Open TestFlight** on iOS). Back up your identity, read the release notes, quit Ratspeak completely, and install the newer package over the existing one — do not uninstall and wipe data.
 
-Before updating, retain your identity backup and read the release notes for compatibility or migration instructions. Quit Ratspeak completely, install the newer package using the same installation method, and reopen it. Keep the existing app data; do not uninstall and erase data as an update procedure. Confirm the version in **Settings → About** and check that your identity and conversations are present.
+## Next steps
 
-## Next
-
-Continue with [Your first session](your-first-session.md). For a custom build, use [Building from source](../reference/building-from-source.md).
+Continue with [Your first session](your-first-session.md).

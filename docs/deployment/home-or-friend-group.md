@@ -51,7 +51,7 @@ rnstatus-rs --config ~/.rsReticulum
 
 Allow inbound TCP on your chosen port through the relevant host/router firewall. On a home network, expose only the intended listener. Do not expose the daemon's local shared-instance or control ports as public services.
 
-Once the foreground test works, use [Infrastructure and ops](infrastructure-and-ops.md#raspberry-pi-systemd) to run it as a service.
+Once the foreground test works, use [VPS & public backbone](vps-and-backbone.md#3-create-the-systemd-service) or [Raspberry Pi gateway](raspberry-pi-gateway.md) to run it as a service.
 
 ## Step 2 - lock the interface with IFAC
 
@@ -88,7 +88,7 @@ For a standalone Reticulum client, the corresponding interface is:
 
 For messages to people who are offline, operate or choose an **Offline Inbox** and configure it in the clients. Test by taking a recipient offline, sending through propagation, then reconnecting and fetching the message. The transport daemon alone does not provide this storage.
 
-For live group conversation, a desktop member can [host a channel hub](infrastructure-and-ops.md#hosting-a-channel-hub). Tell participants that the hub reads and relays channel content. A private or invite-only channel controls admission; it does not turn channel content into end-to-end encrypted direct messages.
+For live group conversation, a desktop member can [host a channel hub](hosting-a-channel-hub.md). Tell participants that the hub reads and relays channel content. A private or invite-only channel controls admission; it does not turn channel content into end-to-end encrypted direct messages.
 
 ## Bringing in handhelds (rsDeck/rsCardputer)
 

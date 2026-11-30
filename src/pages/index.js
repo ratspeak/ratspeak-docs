@@ -10,43 +10,61 @@ const Arrow = () => (
   </svg>
 );
 
-const DocArt = () => (
-  <svg className="hub-art" viewBox="0 0 64 64" aria-hidden="true">
-    <rect x="12.75" y="4.75" width="38.5" height="54.5" fill="var(--art-body)" stroke="currentColor" strokeWidth="1.5" />
-    <path d="M19 13h18M19 19h26M19 24h22M19 41h26M19 46h20M19 51h24" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" opacity=".7" />
-    <rect x="18.5" y="28.5" width="27" height="8" fill="var(--cta)" stroke="var(--ink)" strokeWidth=".75" />
-    <path d="M21.5 32.5h12" stroke="var(--ink)" strokeWidth="1.2" strokeLinecap="round" />
-  </svg>
-);
-
-const Device = ({id}) => (
-  <svg className="hub-art" viewBox="0 0 64 64" aria-hidden="true">
-    <use href={`/img/devices.svg#${id}`} />
-  </svg>
-);
-
-const PATHS = [
+const ROLES = [
   {
-    to: '/docs',
-    title: 'Docs',
-    desc: 'Setup, everyday use, network configuration, and protocol references.',
-    cta: 'Browse the docs',
-    art: <DocArt />,
+    to: '/docs/getting-started/choosing-your-setup',
+    tag: 'End users',
+    title: 'App Users',
+    desc: 'Install Ratspeak on desktop or mobile, send private messages, join Channels, and back up your identity.',
+    cta: 'Start with the app',
   },
   {
-    to: '/tutorials',
-    title: 'Tutorials',
-    desc: 'Step by step: flash a T‑Deck Plus or a Heltec LoRa32, from the browser or from source.',
-    cta: 'Start a tutorial',
-    art: <><Device id="device-tdeck" /><Device id="device-board" /></>,
-    duo: true,
+    to: '/docs/hardware/rnode-and-supported-boards',
+    tag: 'LoRa & handhelds',
+    title: 'Hardware',
+    desc: 'Compare T-Deck Plus, T-Pager, Cardputer Adv, ThinkNode M9, and RNode boards — then flash and tune antennas.',
+    cta: 'Hardware & flashing',
+  },
+  {
+    to: '/docs/deployment/infrastructure-and-ops',
+    tag: 'Infrastructure',
+    title: 'Server Ops',
+    desc: 'Run VPS Backbone hubs, Offline Inboxes (lxmd-rs), Docker stacks, Raspberry Pi gateways, and anti-flood firewalls.',
+    cta: 'Run a node',
+  },
+  {
+    to: '/docs/developers/overview',
+    tag: 'Rust & protocol',
+    title: 'Developers',
+    desc: 'Build on rsReticulum, rsLXMF, LRGP, and Lite MCU crates — plus protocol concepts, CLI tools, and source builds.',
+    cta: 'Explore developer docs',
   },
 ];
 
+const QUICK = [
+  {to: '/docs/deployment/hardening-firewalls-and-anti-flood', label: 'Hardening, Firewalls & Anti-flood'},
+  {to: '/docs/hardware/flashing-firmware', label: 'Flashing & backups'},
+  {to: '/docs/reference/cli-tools-reference', label: 'CLI tools cheat sheet'},
+  {to: '/docs/reference/troubleshooting', label: 'Troubleshooting'},
+  {to: '/docs/reference/faq', label: 'FAQ'},
+  {to: '/tutorials', label: 'Flashing tutorials'},
+];
+
+const SECTIONS = [
+  {to: '/docs/getting-started/choosing-your-setup', title: 'Getting started', desc: 'Setup choices, OS installation, and your first message.'},
+  {to: '/docs/using-ratspeak/app-tour', title: 'Using Ratspeak', desc: 'Messaging, Channels, voice, Offline Inbox, identity & backups.'},
+  {to: '/docs/hardware/rnode-and-supported-boards', title: 'Hardware & handhelds', desc: 'Buying guide, flashing, supported boards, and LoRa RF.'},
+  {to: '/docs/networking/interfaces-overview-and-design', title: 'Networking', desc: 'Shared instances, LoRa, Bluetooth, Serial/KISS, IP & I2P.'},
+  {to: '/docs/deployment/infrastructure-and-ops', title: 'Running servers', desc: 'VPS, lxmd-rs, Docker, RPi gateways, hardening & firewalls.'},
+  {to: '/docs/concepts/ratspeak-ecosystem', title: 'Concepts & protocol', desc: 'Reticulum, LXMF, crypto, stamps, ingress & interoperability.'},
+  {to: '/docs/developers/overview', title: 'Developers', desc: 'Rust quickstarts, LRGP, Lite/FFI, source builds & Tauri IPC.'},
+  {to: '/docs/reference/configuration-reference', title: 'Reference', desc: 'rnsd/lxmd configs, CLI tools, troubleshooting, FAQ & licenses.'},
+];
+
 const START = [
-  {to: '/docs/getting-started/choosing-your-setup', label: 'Choose your setup', desc: 'App only, a LoRa radio, or a handheld.'},
-  {to: '/docs/getting-started/install-and-platform-setup', label: 'Install Ratspeak', desc: 'Desktop, Android, and iOS.'},
-  {to: '/docs/getting-started/your-first-session', label: 'Your first session', desc: 'Create an identity and send a message.'},
+  {to: '/docs/getting-started/choosing-your-setup', label: 'Choose your setup', desc: 'App only, a LoRa radio, or a standalone handheld.'},
+  {to: '/docs/getting-started/install-and-platform-setup', label: 'Install Ratspeak', desc: 'macOS, Linux, Windows, Android, and iOS.'},
+  {to: '/docs/getting-started/your-first-session', label: 'Your first session', desc: 'Create an identity and send your first message in 5 minutes.'},
 ];
 
 const HELP = [
@@ -57,31 +75,38 @@ const HELP = [
 
 export default function Hub() {
   return (
-    <Layout description="Guides for Ratspeak, Reticulum, LoRa radios, and handhelds.">
+    <Layout description="Guides for Ratspeak, Reticulum, LoRa radios, handhelds, servers, and Rust protocol libraries.">
       <main className="hub">
         <section className="hub-hero">
           <div className="hub-in">
             <h1 className="hub-title">Guides &amp; technical<br /><span className="hub-nowrap">documentation.</span></h1>
             <div className="hub-hero-row">
-              <p className="hub-lede">Guides for the app and handhelds, developer documentation, and running your own nodes.</p>
+              <p className="hub-lede">Guides for the app and handhelds, server hardening and operations, and Rust developer documentation.</p>
               <div className="hub-search"><SearchBar /></div>
             </div>
           </div>
         </section>
 
         <div className="hub-in">
-          <div className="hub-paths">
-            {PATHS.map(p => (
-              <Link key={p.to} className="hub-path" to={p.to}>
-                <span className={p.duo ? 'hub-path-art duo' : 'hub-path-art'}>{p.art}</span>
-                <span className="hub-path-copy">
-                  <span className="hub-path-title">{p.title}</span>
-                  <span>{p.desc}</span>
-                  <span className="hub-path-cta">{p.cta}<Arrow /></span>
-                </span>
+          <div className="hub-roles" aria-label="Start by role">
+            {ROLES.map(r => (
+              <Link key={r.to} className="hub-role" to={r.to}>
+                <span className="hub-role-tag">{r.tag}</span>
+                <span className="hub-role-title">{r.title}</span>
+                <span className="hub-role-desc">{r.desc}</span>
+                <span className="hub-path-cta">{r.cta}<Arrow /></span>
               </Link>
             ))}
           </div>
+
+          <nav className="hub-quick" aria-label="Popular destinations">
+            <span className="hub-quick-label">Quick links</span>
+            <ul>
+              {QUICK.map(q => (
+                <li key={q.to}><Link to={q.to}>{q.label}</Link></li>
+              ))}
+            </ul>
+          </nav>
 
           <nav className="hub-start" aria-labelledby="hub-start-title">
             <h2 id="hub-start-title" className="hub-h2">New here?</h2>
@@ -97,6 +122,20 @@ export default function Hub() {
               ))}
             </ol>
           </nav>
+
+          <section className="hub-sections" aria-labelledby="hub-sections-title">
+            <h2 id="hub-sections-title" className="hub-h2">Browse all sections</h2>
+            <ul>
+              {SECTIONS.map(sec => (
+                <li key={sec.to}>
+                  <Link to={sec.to}>
+                    <strong>{sec.title}</strong>
+                    <span>{sec.desc}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
 
           <section className="hub-help" aria-labelledby="hub-help-title">
             <h2 id="hub-help-title" className="hub-h2">Still stuck?</h2>
