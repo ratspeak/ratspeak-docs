@@ -76,12 +76,11 @@ html[data-rs-section='tutorials'] .rs-nav a[data-section='tutorials']{text-decor
 .navbar__items--right>[class*='colorModeToggle']{order:-1;width:auto!important;height:auto!important;display:inline-flex;align-items:center;position:relative;padding-right:14px}
 .navbar__items--right>[class*='colorModeToggle']::after{content:'';position:absolute;right:0;top:50%;width:1px;height:20px;transform:translateY(-50%);background:var(--line-band)}
 .navbar [class*='colorModeToggle'] button,
-.social-link{position:relative;display:grid;place-items:center;width:36px;height:36px;flex:none;border:0;border-radius:0;background:transparent!important;color:var(--on-band);transition:color .12s,opacity .12s}
-.navbar [class*='colorModeToggle'] button svg,
-.social-link svg{width:20px;height:20px}
-.social-link svg{fill:currentColor}
+.social-link{position:relative;display:grid;place-items:center;width:40px;height:40px;flex:none;border:0;border-radius:0;background:transparent!important;color:var(--on-band);transition:color .12s,opacity .12s}
+.navbar [class*='colorModeToggle'] button svg{width:24px;height:24px}
+.social-link svg{width:22px;height:22px;fill:currentColor}
 .navbar [class*='colorModeToggle'] button::after,
-.social-link::after{content:'';position:absolute;left:50%;bottom:3px;width:18px;height:2px;background:currentColor;transform:translateX(-50%) scaleX(0);transition:transform .14s ease}
+.social-link::after{content:'';position:absolute;left:50%;bottom:3px;width:22px;height:2px;background:currentColor;transform:translateX(-50%) scaleX(0);transition:transform .14s ease}
 .navbar [class*='colorModeToggle'] button:hover::after,
 .social-link:hover::after{transform:translateX(-50%) scaleX(1)}
 .navbar__items--right>.rs-social-item{order:1;padding:0}
