@@ -2,6 +2,7 @@
 import {readFileSync} from 'node:fs';
 import ratspeakPrism from './src/prism/ratspeak.js';
 import tutorialSteps from './src/rehype/tutorial-steps.js';
+import wrapTables from './src/rehype/wrap-tables.js';
 import {socialLinksHtml} from './src/components/socialLinks.js';
 
 const siteUrl = 'https://docs.ratspeak.org';
@@ -255,6 +256,7 @@ const config = {
           routeBasePath: '/docs',
           sidebarPath: './sidebars.js',
           editUrl: 'https://github.com/ratspeak/ratspeak-docs/edit/main/',
+          rehypePlugins: [wrapTables],
         },
         blog: false,
         theme: {
@@ -289,7 +291,7 @@ const config = {
         routeBasePath: 'tutorials',
         sidebarPath: './sidebars-tutorials.js',
         editUrl: 'https://github.com/ratspeak/ratspeak-docs/edit/main/',
-        rehypePlugins: [tutorialSteps],
+        rehypePlugins: [tutorialSteps, wrapTables],
       },
     ],
     [
