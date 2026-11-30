@@ -5,7 +5,7 @@ description: rsNode firmware overview for Heltec V3 and V4 boards (private beta 
 
 # rsNode (Private Beta)
 
-:::note Private beta
+:::note[Private beta]
 rsNode is currently in **private beta**. Beta testers install it from the **rsNode** tab of the [web flasher](https://ratspeak.org/flash.html) and read the full guide at **[ratspeak.org/rsnode.html](https://ratspeak.org/rsnode.html)** using the same beta password. To request a beta password, email [mail@ratspeak.org](mailto:mail@ratspeak.org).
 :::
 

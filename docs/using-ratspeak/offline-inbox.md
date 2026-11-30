@@ -14,7 +14,7 @@ The inbox node stores sealed, recipient-encrypted LXMF messages; it cannot read 
 - **Both online right now:** You don't need an Offline Inbox — Ratspeak delivers directly.
 - **Recipient offline (or radio powered down):** With Automatic sending enabled, Ratspeak tries live delivery first and then hands the encrypted message to your Offline Inbox if live delivery reaches a terminal failure.
 
-:::note "In the Offline Inbox" ≠ delivered to the recipient
+:::note["In the Offline Inbox" ≠ delivered to the recipient]
 The envelope mark confirms the **propagation node** accepted your encrypted message. It does not confirm the recipient has come online and fetched it.
 :::
 

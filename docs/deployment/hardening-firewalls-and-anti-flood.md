@@ -8,7 +8,7 @@ description: Triage floods and harden rnsd-rs and lxmd-rs servers with BackboneI
 
 Public Reticulum transport hubs and LXMF propagation nodes are reachable from the internet and from untrusted peers. Use this playbook to diagnose active traffic floods and layer defenses across the OS firewall, TCP/Backbone listener, Reticulum router, and `lxmd-rs` daemon.
 
-:::note Version applicability
+:::note[Version applicability]
 The controls below apply to **standalone `rsReticulum 1.5.0+` and `rsLXMF 1.5.0+`**. Keys added in **`rsReticulum 1.5.1`** (such as `client_limit`, the `blocked_ips` file, and per-interface `hop_limiter`) are marked explicitly.
 :::
 
@@ -81,7 +81,7 @@ For public internet-facing hubs on Linux, macOS, or Windows desktop, prefer **`B
     announce_rate_penalty = 7200       # extra seconds added after exceeding grace
 ```
 
-:::warning Watch the units on `fast_flapping_block_time`
+:::warning[Watch the units on `fast_flapping_block_time`]
 `fast_flapping_threshold` is in **seconds** (default `20`), whereas `fast_flapping_block_time` is in **minutes** (default `720` = 12 hours). Entering `43200` sets a 30-day block, not 12 hours.
 :::
 
@@ -138,7 +138,7 @@ sudo ufw enable
 sudo ufw status verbose
 ```
 
-:::warning Never expose shared-instance or I2P SAM ports publicly
+:::warning[Never expose shared-instance or I2P SAM ports publicly]
 Keep `rnsd-rs` shared-instance ports (`37428`/`37429` or custom `shared_instance_port`) and I2P SAM (`7656`) bound to `127.0.0.1` and blocked at the firewall. The Reticulum shared-instance RPC key grants administrative control over the daemon.
 :::
 
@@ -213,7 +213,7 @@ Use `[filter]` to drop deep-hop noise or unwanted destination aspects before the
   # drop_flagged_types = yes
 ```
 
-:::warning `hop_limiter` lives in `[filter]`, not `[reticulum]`
+:::warning[`hop_limiter` lives in `[filter]`, not `[reticulum]`]
 `rnsd-rs` reads the global `hop_limiter` **only** from `[filter]`. Placing it under `[reticulum]` has no effect and logs nothing. In `rsReticulum 1.5.1+`, you can also set a per-interface `hop_limiter` inside an interface block, and populate `known_types` / `flagged_types` files in the config directory.
 :::
 
@@ -228,7 +228,7 @@ Require lightweight proof-of-work on announces and path requests to raise the CP
   # destination_stamp_cost = 12
 ```
 
-:::note Interoperability tradeoff
+:::note[Interoperability tradeoff]
 Setting `enforce_stamps = yes` drops announces and path requests from older clients that do not generate network stamps. Test on a staging interface before enabling on a general community hub.
 :::
 

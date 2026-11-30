@@ -144,8 +144,7 @@ Wait for settings to finish saving and follow any restart prompt. Standalone
 uses LoRa and WiFi; USB/BLE radio connections use **RNode** mode on T-Deck,
 T-Pager and Cardputer. M9 has no RNode image in v2.3.5.
 
-## Storage and SD cards {#internal-flash-sd-copies-and-deletion}
-
+## Storage and SD cards \{#internal-flash-sd-copies-and-deletion}
 An SD card is optional for messaging. Identity and settings are stored in internal
 flash, so copying the SD card alone is not a complete backup. Follow the
 [backup instructions](./flashing-firmware.md#back-up-an-existing-handheld)
@@ -161,8 +160,7 @@ Wait for saves or deletions to finish before switching off or removing the card.
 If a read or deletion fails, keep the data intact and retry before considering a
 reset.
 
-### Message history {#message-history}
-
+### Message history \{#message-history}
 Internal storage keeps the newest messages. When it runs low, the oldest
 messages are removed across all conversations; messages still being sent and
 drafts are kept. The device shows a notice the first time this happens.

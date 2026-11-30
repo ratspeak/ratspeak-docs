@@ -26,8 +26,7 @@ Tap **Attach** (**File or image** on desktop; **Camera**, **Video**, **Photos**,
 
 Ratspeak defaults to a **1 MB** incoming message and attachment limit (**Settings → General → Limit incoming messages to 1 MB**). Keep files small over LoRa or Offline Inbox links — a file passing your sending check can still exceed the recipient's or propagation node's limit.
 
-## Delivery states {#delivery-states}
-
+## Delivery states \{#delivery-states}
 Every outgoing message displays a mark reporting its observable delivery state:
 
 | Mark | State | Meaning & action |
@@ -68,8 +67,7 @@ Open **Contacts** to view saved peers (**Message**, **Call**, **Rename**, **Remo
 
 Names are strictly local to your device. Identicon avatars help recognize an address visually, but are **not** cryptographic proof — always verify the **full 32-character LXMF address** through a trusted channel before sensitive conversations.
 
-## Paper messages {#paper-messages}
-
+## Paper messages \{#paper-messages}
 A **paper message** is an encrypted LXMF message encoded as a QR code or `lxm://` link for air-gapped or out-of-band handoff (no attachments). Hold **Send → Paper** to generate one; open the message's menu later for **Show QR code** or **Copy paper link**.
 
 To receive one, scan the QR or open the link (or enable **Settings → General → Paper messages** to add **Open a paper message** under **New message**). Only the intended recipient can decrypt it.

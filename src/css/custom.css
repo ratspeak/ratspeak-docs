@@ -425,8 +425,9 @@ html.docs-doc-page[data-rs-section='tutorials'] .rs-nav a[data-section='tutorial
   .drawer-search .navbar__search-input{width:100%!important;height:44px;font-size:17px}
   .drawer-search .navbar__search [class*='searchBar_'] [class*='dropdownMenu_']{left:0!important;right:0!important;width:auto!important;max-width:none!important;max-height:calc(100dvh - 140px)}
   .navbar-sidebar__brand{flex:none}
-  .navbar-sidebar__item:first-child{order:2;position:sticky;bottom:0;z-index:1;margin-top:auto;padding-block:8px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
-  .navbar-sidebar__item+.navbar-sidebar__item{order:1;border-top:0}
+  .navbar-sidebar__item:first-child{order:2;position:static;margin-top:0;padding-block:8px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
+  .navbar-sidebar__item:only-child{border-top:0}
+  .navbar-sidebar__item+.navbar-sidebar__item{order:1;border-top:0;padding-bottom:16px}
   .navbar-sidebar__item+.navbar-sidebar__item::before{content:none}
   .navbar-sidebar .rs-nav a[href$='#play']{display:none}
   .navbar-sidebar .rs-social{flex-direction:column;align-items:stretch;gap:0}

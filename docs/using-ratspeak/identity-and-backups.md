@@ -31,7 +31,7 @@ Select any identity on the Identity page for **Profile** (status), **Security an
 
 New software identities derive from a **12-word BIP-39 recovery phrase**. Write the words down in order and keep them offline.
 
-:::warning Recovery phrase scope
+:::warning[Recovery phrase scope]
 A recovery phrase restores **your identity and LXMF address only — not your message history, contacts, or app settings**. Anyone with those 12 words can impersonate your identity on the network.
 :::
 
@@ -41,7 +41,7 @@ A recovery phrase restores **your identity and LXMF address only — not your me
 
 ## PIN protection and Auto-lock
 
-:::warning What PIN protection does — and does not — encrypt
+:::warning[What PIN protection does — and does not — encrypt]
 A PIN encrypts your on-disk identity key and stored recovery phrase (Argon2id + authenticated encryption). It does **not** encrypt the SQLite message database or block someone using an already-unlocked session. Use OS full-disk encryption and screen lock to protect local history.
 :::
 
@@ -53,7 +53,7 @@ A PIN encrypts your on-disk identity key and stored recovery phrase (Argon2id + 
 
 On desktop, you can back an identity with a supported **YubiKey 5-class PIV token** via **Use a hardware key** (setup) or **Add hardware key** (Identity page). Choose **Recoverable** (derives from a 12-word phrase you write down) or **Key only** (no backup; losing the token loses the identity).
 
-:::danger YubiKey PIV reset wipes all PIV apps on the token
+:::danger[YubiKey PIV reset wipes all PIV apps on the token]
 Resetting the PIV application removes **all** PIV user keys and certificates on that token — including those used by other software — and restores default PIV credentials. Check what else uses the token before proceeding. (On supported YubiKey 5 tokens, a PIV reset does not touch FIDO/passkey or OTP apps.)
 :::
 
@@ -79,7 +79,7 @@ Choose the backup type that matches what you need to keep:
 2. Copy the entire `.ratspeak` directory from your [platform data folder](../getting-started/install-and-platform-setup.md#where-your-data-lives) (or `RATSPEAK_DATA_DIR`).
 3. Store the copy encrypted — remember an identity PIN does not encrypt `ratspeak.db`.
 
-:::warning Database upgrade is one-way from 1.0.44 to 1.1.0+
+:::warning[Database upgrade is one-way from 1.0.44 to 1.1.0+]
 Ratspeak 1.0.44 and earlier cannot open a database upgraded by 1.1.0+. Keep a pre-update backup if you may need to roll back. Never copy a single identity subdirectory by hand in place of **Import or restore**.
 :::
 

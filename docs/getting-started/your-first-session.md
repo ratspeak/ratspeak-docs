@@ -6,7 +6,7 @@ sidebar_position: 3
 
 Create an identity, connect to the network, and send a message to another Reticulum/LXMF user. You need [Ratspeak installed](install-and-platform-setup.md) and at least one reachable peer to finish the message step. A second device or a friend using an LXMF client gives you someone to test with.
 
-:::tip Fastest path: send a message in 5 minutes
+:::tip[Fastest path: send a message in 5 minutes]
 1. **Create identity** → write down your 12 recovery words → copy your 32-character LXMF address (looks like `13425ec15b621c1d928589718000d814`).
 2. Open **Network** → turn on **Internet** → choose **Join** beside **Ruby** or **Emerald** (or turn on **Local Network** for two devices on the same Wi-Fi).
 3. Open **Peers** → select a peer (or tap **New message** and paste your friend's LXMF address) → send a short test message.
@@ -28,7 +28,7 @@ For a new identity, select **Create identity**. If you are returning with an exi
 
 If you leave the display name empty, Ratspeak names the identity with a verb and an animal, like Leaping Frog, picked from its address. You can rename it later on the **Identity** page.
 
-:::warning Protect your recovery phrase
+:::warning[Protect your recovery phrase]
 Anyone with your 12-word recovery phrase can restore and use your identity. Your LXMF address is safe to share; the phrase is not. A display name is public and is not unique, so confirm someone's address rather than relying on their name alone.
 
 The recovery phrase restores **your identity only** — not your message history, contacts, or settings. You can protect a software identity and its stored phrase with **Set PIN** on the **Identity** page. See [Settings and identity](../using-ratspeak/settings-and-identity.md) for backup, restore, and protection options.

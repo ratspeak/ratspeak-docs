@@ -14,7 +14,7 @@ The M5Stack Cardputer Adv runs [Ratspeak Handheld](https://github.com/ratspeak/r
 - **Display & input:** 240×135 display, compact QWERTY keyboard
 - **Extras:** Battery, audio (voice memos), microSD slot (`/ratcom`)
 
-:::danger Attach an antenna before transmitting
+:::danger[Attach an antenna before transmitting]
 Attach a suitable LoRa antenna to the Cap LoRa-1262 before powering the radio.
 :::
 
@@ -22,7 +22,7 @@ Attach a suitable LoRa antenna to the Cap LoRa-1262 before powering the radio.
 
 Flash via the [download page](https://ratspeak.org/download.html#cardputer) or download from [v2.3.5 releases](https://github.com/ratspeak/ratspeak-handheld/releases/tag/v2.3.5): `cardputer-full.bin` (Standalone + RNode + launcher), `cardputer-standalone.bin`, `cardputer-rnode.bin`, or `cardputer-standalone-launcher.bin` for [bmorcelli's Launcher](flashing-firmware.md#bmorcellis-launcher). Source builds use `DEVICE=cardputer`.
 
-:::warning Back up 8 MB flash and SD card first
+:::warning[Back up 8 MB flash and SD card first]
 Compatible web updates preserve data; a factory `esptool` flash wipes internal storage (8 MB = `8,388,608` bytes). See [Flashing firmware](flashing-firmware.md) for backup and download-mode steps.
 :::
 

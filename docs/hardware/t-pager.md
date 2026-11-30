@@ -14,7 +14,7 @@ The LilyGO T-Pager (SX1262 variant) runs [Ratspeak Handheld](https://github.com/
 - **Display & input:** 480×222 display, QWERTY keyboard, rotary scroll encoder
 - **Extras:** GPS, audio (voice memos), optional microSD slot (`/ratpager`)
 
-:::danger Attach an antenna before transmitting
+:::danger[Attach an antenna before transmitting]
 Attach a suitable LoRa antenna matched to your region's band before powering the radio.
 :::
 
@@ -22,7 +22,7 @@ Attach a suitable LoRa antenna matched to your region's band before powering the
 
 Download from [v2.3.5 releases](https://github.com/ratspeak/ratspeak-handheld/releases/tag/v2.3.5) or flash via the [download page](https://ratspeak.org/download.html#tpager) (`pager-full.bin`, `pager-standalone.bin`, `pager-rnode.bin`, or `pager-standalone-launcher.bin` for [bmorcelli's Launcher](flashing-firmware.md#bmorcellis-launcher)).
 
-:::warning Back up first
+:::warning[Back up first]
 Compatible web flasher updates preserve identity, messages, and settings; a factory `esptool` flash wipes internal storage (16 MB = `16,777,216` bytes). [Back up first](flashing-firmware.md#back-up-an-existing-handheld).
 :::
 
@@ -36,8 +36,7 @@ Compatible web flasher updates preserve identity, messages, and settings; a fact
 - On a selected setting, press **Enter** or click to edit, turn **up** to increase / **down** to decrease, **Enter** to save, **Backspace** to cancel.
 - **In conversations:** Turn down from the composer for **Voice message** and **Send**; turn up to browse history; click to play/pause audio or open a message; **M** opens message actions.
 
-### Select a custom frequency without touch {#select-a-frequency-without-touch}
-
+### Select a custom frequency without touch \{#select-a-frequency-without-touch}
 1. Open **Settings → Device → Developer Radio Controls** and hold the encoder button to unlock custom fields.
 2. Open **Settings → LoRa → Frequency** and press **Enter** or click to edit. Use **A/D** (or `,`/`/`) to choose the highlighted digit.
 3. Turn the encoder up/down or type digits (**Alt+Q…P** enters `1…0`).

@@ -14,7 +14,7 @@ The LilyGO T-Deck Plus is supported by [Ratspeak Handheld](https://github.com/ra
 - **Display & input:** 320×240 touch display, QWERTY keyboard, trackball
 - **Extras:** Battery, built-in GPS, audio (supports voice memos), optional microSD slot
 
-:::danger Attach an antenna before transmitting
+:::danger[Attach an antenna before transmitting]
 Attach a suitable LoRa antenna before powering the radio. Transmitting without an antenna can permanently damage the RF hardware.
 :::
 
@@ -31,7 +31,7 @@ Single-mode packages (`tdeck-standalone.bin`, `tdeck-rnode.bin`) and a bmorcelli
 - **CLI (`esptool`), backups, download mode & Launcher:** [Flashing firmware](flashing-firmware.md).
 - **Build from source (`DEVICE=tdeck`):** [Build T-Deck Plus from source](/tutorials/flashing-from-source/lilygo-tdeck).
 
-:::warning Back up first
+:::warning[Back up first]
 Compatible web flasher updates preserve identity, messages, and settings; a factory `esptool` flash wipes internal storage (16 MB = `16,777,216` bytes). [Back up first](flashing-firmware.md#back-up-an-existing-handheld).
 :::
 

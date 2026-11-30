@@ -51,7 +51,7 @@ See [CLI tools reference](../reference/cli-tools-reference.md) for all flags (`-
 
 ## 3. Safe backups (SQLite & keys)
 
-:::warning Stop daemons before archiving state directories
+:::warning[Stop daemons before archiving state directories]
 `rnsd-rs` and `lxmd-rs` store live state in SQLite databases (`storage/known_destinations.db`, `storage/cache/announces.db`, `storage/lxmf/state.db`). Copying them while writing can produce a corrupted backup.
 :::
 

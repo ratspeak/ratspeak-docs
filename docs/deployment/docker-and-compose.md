@@ -63,7 +63,7 @@ services:
       - ./data/lxmf:/data/lxmf
 ```
 
-:::note Recreating `rnsd`
+:::note[Recreating `rnsd`]
 If you recreate the `rnsd` container (`docker compose up -d --force-recreate rnsd`), restart `lxmd` too so it attaches to the new network namespace.
 :::
 

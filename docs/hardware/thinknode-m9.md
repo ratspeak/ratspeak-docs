@@ -7,7 +7,7 @@ description: Elecrow ThinkNode M9 specs, flashing, keyboard controls, storage, a
 
 The Elecrow ThinkNode M9 runs [Ratspeak Handheld](https://github.com/ratspeak/ratspeak-handheld). This page describes **Ratspeak Handheld 2.3.5 beta**.
 
-:::note Standalone only in v2.3.5
+:::note[Standalone only in v2.3.5]
 ThinkNode M9 ships a **Standalone** image only (`m9-standalone.bin`) in v2.3.5. There is no Full, RNode, or bmorcelli's Launcher image for M9 in this release, and M9 has no supported audio hardware (no voice memos).
 :::
 
@@ -19,7 +19,7 @@ ThinkNode M9 ships a **Standalone** image only (`m9-standalone.bin`) in v2.3.5. 
 - **USB & extras:** CH340 USB-to-UART serial bridge, built-in GNSS, microSD slot (`/m9`)
 - **Audio:** No supported audio hardware
 
-:::danger Attach an antenna before transmitting
+:::danger[Attach an antenna before transmitting]
 Attach a suitable LoRa antenna matched to your region's band before powering the radio.
 :::
 
@@ -30,7 +30,7 @@ Use `m9-standalone.bin` from [Ratspeak Handheld v2.3.5](https://github.com/ratsp
 - **Browser (recommended):** Select **ThinkNode M9** on the [download page](https://ratspeak.org/download.html), choose **Messenger only** (Standalone), and select **Flash in browser** in Chrome or Edge — or upload `m9-standalone.bin` on the [advanced flasher](https://ratspeak.org/flash.html) **Upload** tab.
 - **CLI (`esptool`):** Follow [Flashing firmware](flashing-firmware.md#esptool) at `--baud 115200`.
 
-:::warning Leave the power switch ON while flashing
+:::warning[Leave the power switch ON while flashing]
 Compatible web updates preserve identity, messages, and settings; a factory `esptool` flash wipes internal storage (16 MB). On ThinkNode M9, keep the **main power switch ON** while connected by USB so the flasher can enter download mode. If no port appears on Windows/macOS, install the CH340 driver and verify you have a USB data cable.
 :::
 

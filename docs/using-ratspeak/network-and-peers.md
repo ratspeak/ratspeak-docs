@@ -49,8 +49,7 @@ The **Activity** tab records local events for network, messages, channels, calls
 - When automatic spam filtering drops peers, Activity displays a **Review** notice with **Clear network drops** (your manual blocks stay intact).
 - Enable **Settings → Privacy and blocking → Protect Activity identities** to mask names/addresses until revealed.
 
-## Relay for other devices {#transport-mode}
-
+## Relay for other devices \{#transport-mode}
 **Settings → Network → Relay for other devices** controls Reticulum transport forwarding:
 
 - **Off (default):** Normal client — sends, receives, and learns routes without relaying traffic for other nodes.
@@ -59,21 +58,19 @@ The **Activity** tab records local events for network, messages, channels, calls
 
 While relaying is active, Ratspeak connects to at most one public server (including public Backbone servers).
 
-## Discovered servers and radios {#discovered-servers-and-radios}
-
+## Discovered servers and radios \{#discovered-servers-and-radios}
 Turn on **Discover servers** under **Find more** in **Network** (briefly restarts the network) to browse published servers and radios (**All**, **Servers**, **Radios** filters; entries unheard for 3+ days move under **Show … not heard lately**).
 
 From a discovered entry you can **Join** a server (its operator sees your IP), **Use these radio settings**, or **Trust this publisher**. Configure automatic joining (**Off**, **1**, **3**, or **5 servers**), unknown-implementation filtering, and **Trusted publishers** under **Settings → Network → Discovery**.
 
-## Private networks {#private-networks}
-
+## Private networks \{#private-networks}
 A private network lets a group publish and discover each other's hosts privately and auto-fill their IFAC network name and passphrase.
 
 1. Open **Settings → Network → Private network** and choose **Create** or **Import** (file or QR).
 2. Share the group QR/file only with trusted members — anyone with it can discover your private hosts and read their passphrases.
 3. On a host (**Host a server** or host details), enable **Show in discovery**, **Share access in discovery**, and **Private network** together.
 
-:::warning Avoid exposing passphrases publicly
+:::warning[Avoid exposing passphrases publicly]
 If you enable **Share access in discovery** while **Private network** is **Off**, anyone who discovers the host can read its IFAC passphrase.
 :::
 
@@ -83,7 +80,7 @@ An **announce** advertises your destination so peers learn a route to you. Confi
 
 A fresh install defaults to **1 hour** (30 minutes in Ratspeak 1.1.0 and earlier). Shorter intervals speed up discovery after switching networks but spend more LoRa airtime and battery. Manual announces are always available via **Announce** in Network / desktop Home or a long-press on the phone tab bar.
 
-:::note External local Reticulum daemons
+:::note[External local Reticulum daemons]
 If you want Ratspeak to attach to a separate `rnsd-rs` or Python `rnsd` running on the same machine via **Settings → Developer**, see [Shared instances and topologies](../networking/shared-instances-and-topologies.md).
 :::
 

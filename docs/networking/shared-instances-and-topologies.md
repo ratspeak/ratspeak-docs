@@ -63,7 +63,7 @@ If `rnsd-rs` (or Python `rnsd`) already runs on your computer and owns your LoRa
 
 While attached to another instance, that daemon owns interfaces and transport forwarding; Ratspeak keeps its saved interface list for whenever you switch **Run by** back to **Ratspeak**.
 
-:::warning Protect shared-instance access configurations
+:::warning[Protect shared-instance access configurations]
 **Share with local apps → Copy access…** exports an administrative control key. Never paste that JSON or RPC key into a public support channel or issue tracker.
 :::
 

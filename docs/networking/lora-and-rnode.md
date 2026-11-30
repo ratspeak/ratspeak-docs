@@ -26,8 +26,7 @@ Under **Wi-Fi**, enter the **Radio address** as `host`, `host:port`, `tcp://host
 
 Keep RNode TCP on a trusted LAN, hotspot, or VPN unless the bridge itself adds authentication. Anyone who can open the raw radio control stream can spend your airtime and change how the attached radio behaves.
 
-## Choosing a radio preset {#the-8-firmware-presets}
-
+## Choosing a radio preset \{#the-8-firmware-presets}
 Start with **Medium Fast (default)** for a balance of speed and reach. If you are
 joining people who already use another preset, match their frequency and preset
 instead. Check that messages get through in both directions before trying a

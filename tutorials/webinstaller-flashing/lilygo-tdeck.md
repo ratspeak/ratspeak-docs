@@ -15,7 +15,7 @@ instructions.
 
 Use Chrome or Edge on a computer and a USB data cable. Close other applications using the serial port.
 
-:::warning Attach the antenna and back up first
+:::warning[Attach the antenna and back up first]
 Attach a suitable LoRa antenna before transmitting. [Back up an existing handheld](/docs/hardware/flashing-firmware#back-up-an-existing-handheld) before changing firmware: compatible web updates preserve identity, settings, and messages, but an unidentified or incompatible installation may require **Erase and install**. Cancel if the data is not backed up.
 :::
 

@@ -56,7 +56,7 @@ sudo dnf install ./Ratspeak-*-linux-x86_64.rpm
 
 Download the Windows `x64` `.exe` or `.msi` installer and follow the prompts. If SmartScreen warns about an unrecognized app, verify the download source and choose **More info → Run anyway** (if allowed by device policy).
 
-:::note Windows Bluetooth Peer limit
+:::note[Windows Bluetooth Peer limit]
 The public `.exe` and `.msi` builds do not provide Bluetooth Peer peripheral advertising. See [Bluetooth interfaces](../networking/bluetooth-interfaces.md) for the difference between Bluetooth Peer and Bluetooth RNode radios.
 :::
 
@@ -95,7 +95,7 @@ Experimental voice calls use [rsLXST](../developers/rslxst.md). Allow microphone
 
 This folder holds your identities, SQLite message database, and per-identity Reticulum config (`identities/<identity-hash>/reticulum/config`, separate from standalone `~/.rsReticulum/` and `~/.reticulum/`). App shared-instance ports default to `37430`/`37431` (standalone uses `37428`/`37429`); `RATSPEAK_RNS_CONFIG_DIR` overrides the config path across identities.
 
-:::warning Quit completely before backing up
+:::warning[Quit completely before backing up]
 Use **Settings → Shut down** or the app/tray **Quit** command before copying `.ratspeak`. Never delete the data folder as a routine update or troubleshooting step. See [Identity, security, and backups](../using-ratspeak/identity-and-backups.md).
 :::
 

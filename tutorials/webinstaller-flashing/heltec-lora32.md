@@ -19,7 +19,7 @@ and radio band against the available variants before installing.
 Use Chrome or Edge on a computer, a USB data cable, and an antenna suited to the
 board's frequency band. Close other applications using the serial port.
 
-:::warning Attach the antenna and back up first
+:::warning[Attach the antenna and back up first]
 Attach a suitable LoRa antenna before transmitting — transmitting without an antenna can damage the radio. Save any existing firmware's configuration and identity using its backup instructions. **Full Erase** deletes the device's internal contents; use it only for a deliberate fresh installation or when the installer requires it and your backup is complete.
 :::
 

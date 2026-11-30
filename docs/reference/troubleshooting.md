@@ -22,8 +22,7 @@ These checks cover **Ratspeak 1.1.0+**. Note your app version and OS before appl
 
 ---
 
-## Launching and OS warnings {#launching-and-os-warnings}
-
+## Launching and OS warnings \{#launching-and-os-warnings}
 ### macOS says "unidentified developer" on first launch
 Verify the download came from [Ratspeak releases](https://github.com/ratspeak/Ratspeak/releases) and check its checksum. After trying to open it, go to **System Settings → Privacy & Security → Open Anyway** ([Apple's guide](https://support.apple.com/en-us/102445)).
 
@@ -56,8 +55,7 @@ Let the initial startup screen complete before retrying. If it stalls repeatedly
 
 ---
 
-## Connecting and peers {#connecting-and-peers}
-
+## Connecting and peers \{#connecting-and-peers}
 ### I can't see any peers
 1. Open **Network** and confirm at least one card in **Connectivity** shows **Connected** (a fresh install enables no interfaces automatically).
 2. **Local Network (AutoInterface):** Both devices must share a LAN that allows IPv6 multicast (many guest/corporate Wi-Fi SSIDs block it).
@@ -77,8 +75,7 @@ Verify **Settings → Network → Auto-announce** is not set to **Never** and at
 
 ---
 
-## Radios and Bluetooth {#radios-and-bluetooth}
-
+## Radios and Bluetooth \{#radios-and-bluetooth}
 ### My RNode doesn't show up in "Set up a radio"
 - **Linux:** `.deb`/`.rpm` packages install `/usr/lib/udev/rules.d/70-ratspeak.rules`. For the AppImage, copy [`70-ratspeak.rules`](https://github.com/ratspeak/Ratspeak/blob/v1.1.0/src-tauri/resources/linux/70-ratspeak.rules) to `/etc/udev/rules.d/` and run `sudo udevadm control --reload && sudo udevadm trigger` (or add yourself to `dialout`/`uucp` and re-login).
 - **macOS:** Confirm `/dev/cu.usbserial-*` or `/dev/cu.usbmodem*` appears.
@@ -97,8 +94,7 @@ Update to 1.1.0+ (includes in-app RNode PIN prompt). Put the radio into pairing 
 
 ---
 
-## Messaging and delivery {#messaging-and-delivery}
-
+## Messaging and delivery \{#messaging-and-delivery}
 ### Messaging says `service_unavailable` or `lxmf_not_initialized`
 Normal briefly during startup or identity switching. Wait for setup to finish and retry.
 
@@ -112,8 +108,7 @@ Compare radio presets and test a short message over one hop first. Slower preset
 
 ---
 
-## Voice calls and audio {#voice-calls-and-audio}
-
+## Voice calls and audio \{#voice-calls-and-audio}
 ### Voice call button never appears
 Requires a build with `lxst-voice` enabled (default on public builds) and no other call already active.
 
@@ -132,12 +127,11 @@ Confirm both sides granted microphone permission, check OS default input/output 
 
 ---
 
-## Identity and database {#identity-and-database}
-
+## Identity and database \{#identity-and-database}
 ### I lost my identity
 Restore via **Restore an identity** (setup) or **Identity → Import or restore** using your 12-word recovery phrase, `.rsi` backup, or raw Reticulum key. Without a backup or phrase, a lost private key cannot be recovered.
 
-### "Ratspeak is already open" {#ratspeak-is-already-open}
+### "Ratspeak is already open" \{#ratspeak-is-already-open}
 Only one instance can open a profile directory at once. Quit any other copy (check the system tray and background processes) and relaunch.
 
 ### "Update Ratspeak"
@@ -146,14 +140,13 @@ Your profile was saved by a newer Ratspeak version (for example 1.1.0+ cannot be
 ### "Database is locked"
 Quit all other Ratspeak instances and relaunch.
 
-:::danger Do not delete `ratspeak.db-wal`
+:::danger[Do not delete `ratspeak.db-wal`]
 `ratspeak.db-wal` holds recent uncheckpointed messages and state. Deleting it can corrupt the database or lose recent messages.
 :::
 
 ---
 
-## Ratspeak Handheld {#ratspeak-handheld}
-
+## Ratspeak Handheld \{#ratspeak-handheld}
 For **Ratspeak Handheld 2.3.5 beta**, start with the [Handheld guide](../hardware/handheld-guide.md) and your board's page ([T-Deck Plus](../hardware/t-deck-plus.md), [T-Pager](../hardware/t-pager.md), [Cardputer Adv](../hardware/cardputer-adv.md), or [ThinkNode M9](../hardware/thinknode-m9.md)).
 
 - **T-Pager custom frequency:** Open **Settings → Device → Developer Radio Controls**, hold the encoder button to unlock, then edit under **Settings → LoRa → Frequency** ([step-by-step](../hardware/t-pager.md#select-a-frequency-without-touch)).
@@ -164,8 +157,7 @@ For **Ratspeak Handheld 2.3.5 beta**, start with the [Handheld guide](../hardwar
 
 ---
 
-## Collecting diagnostic logs {#still-stuck}
-
+## Collecting diagnostic logs \{#still-stuck}
 Before filing an issue at [github.com/ratspeak/Ratspeak/issues](https://github.com/ratspeak/Ratspeak/issues), include your Ratspeak version, OS, device/radio model, connection type, and exact error. **Never include recovery phrases, private keys, PINs, or shared-instance control keys.**
 
 Enable desktop diagnostic logs for one session:

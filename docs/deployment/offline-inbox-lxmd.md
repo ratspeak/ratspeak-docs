@@ -67,7 +67,7 @@ Test by pinning that hash in Ratspeak (**Settings → Offline Inbox → Manual**
 
 ## 4. Production `systemd` unit (with `rnsd-rs` readiness check)
 
-:::danger Always wait for `rnsd-rs` before starting `lxmd-rs`
+:::danger[Always wait for `rnsd-rs` before starting `lxmd-rs`]
 If `rnsd-rs` is not listening yet, `lxmd-rs` (or `lxmd-rs --status`) will start its own shared instance and claim the interfaces — causing a later `rnsd-rs` to attach as a client instead. Use `rnstatus-rs` in `ExecStartPre`: it never starts an instance and exits non-zero until `rnsd-rs` is ready.
 :::
 

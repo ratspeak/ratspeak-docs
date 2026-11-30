@@ -23,8 +23,7 @@ Choose a device to run Ratspeak and a connection to other Reticulum users. A pho
 
 The [first-session guide](your-first-session.md) walks through connecting and sending a message. Installing a separate Reticulum daemon is optional; the app includes its own networking runtime.
 
-## Ratspeak desktop + a TCP server {#ratspeak-desktop--a-tcp-hub}
-
+## Ratspeak desktop + a TCP server \{#ratspeak-desktop--a-tcp-hub}
 In **Network**, turn on **Internet** and choose **Join** beside a listed server, or choose **Add your own server** and enter its address and port. You can use an existing public server or one you operate yourself. The server provides a connection to the Reticulum destinations it can reach; it does not make every user reachable.
 
 See [IP, LAN and I2P](../networking/ip-internet-and-i2p.md) for connection details and [Infrastructure and ops](../deployment/infrastructure-and-ops.md) for hosting.
@@ -43,8 +42,7 @@ An RNode supplies the LoRa radio while Ratspeak on your phone or computer provid
 
 T-Deck Plus, T-Pager and Cardputer Adv can also run the RNode mode supplied with Ratspeak Handheld. They must be in that mode when another app controls their radio. See [LoRa and RNode](../networking/lora-and-rnode.md) for configuration and [supported boards](../hardware/rnode-and-supported-boards.md) for hardware details.
 
-## Standalone handhelds {#just-an-rsdeck-or-rscardputer}
-
+## Standalone handhelds \{#just-an-rsdeck-or-rscardputer}
 Ratspeak Handheld is the shared firmware for these devices:
 
 | Device | Available modes |

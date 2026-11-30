@@ -7,7 +7,7 @@ description: Enable, configure, and moderate a Ratspeak Channel Hub from the des
 
 Channel hosting runs inside the **desktop Ratspeak app** (not `rnsd-rs`). Keep the host awake and connected over an interface participants can reach.
 
-:::warning Hub trust boundary
+:::warning[Hub trust boundary]
 A channel hub terminates participants' links and **can read every message it relays**. Tell participants who operates the hub and what moderation rules apply. Private channels, invitations, and join keys restrict admission — they do not provide end-to-end encryption between participants.
 :::
 

@@ -10,12 +10,11 @@ import TabItem from '@theme/TabItem';
 
 Install **Ratspeak Handheld v2.3.5 beta** on [T-Deck Plus](t-deck-plus.md), [T-Pager](t-pager.md) (SX1262), [Cardputer Adv](cardputer-adv.md) (requires Cap LoRa-1262), or [ThinkNode M9](thinknode-m9.md), or flash upstream RNode firmware onto a dedicated LoRa board.
 
-:::danger Attach an antenna before transmitting
+:::danger[Attach an antenna before transmitting]
 Attach a suitable LoRa antenna before powering the radio. Transmitting without an antenna can permanently damage the RF stage.
 :::
 
-## Before flashing {#before-flashing}
-
+## Before flashing \{#before-flashing}
 **Back up an existing handheld first.** Compatible web flasher updates preserve identity, messages, and settings; if an installation cannot be updated safely, the flasher prompts for **Erase and install** or **Cancel**.
 
 | Package | Download page label | Included modes | Available devices |
@@ -31,8 +30,7 @@ Complete `.bin` filenames: `tdeck-full.bin`, `pager-standalone.bin`, `cardputer-
 <Tabs groupId="flash-method">
 <TabItem value="web" label="Web flasher (recommended)" default>
 
-### Web flasher {#web-flasher}
-
+### Web flasher \{#web-flasher}
 Use **Chrome or Edge** on desktop with a USB data cable.
 
 1. Open [ratspeak.org/download.html](https://ratspeak.org/download.html), select your device, choose its package under **Firmware**, and click **Flash in browser**.
@@ -49,9 +47,8 @@ To flash a local `.bin`, open the [advanced flasher](https://ratspeak.org/flash.
 </TabItem>
 <TabItem value="esptool" label="esptool (CLI)">
 
-### esptool {#esptool}
-
-:::danger Factory installation erases internal data
+### esptool \{#esptool}
+:::danger[Factory installation erases internal data]
 Running `erase-flash` wipes all internal data, including identity, messages, and settings. [Back up first](#back-up-an-existing-handheld). Use the web flasher to preserve compatible installations.
 :::
 
@@ -75,8 +72,7 @@ On ThinkNode M9, leave the power switch **ON** while flashing.
 </TabItem>
 <TabItem value="launcher" label="bmorcelli's Launcher">
 
-### bmorcelli's Launcher {#bmorcellis-launcher}
-
+### bmorcelli's Launcher \{#bmorcellis-launcher}
 On T-Deck Plus, T-Pager, and Cardputer Adv (no M9 image), [bmorcelli's Launcher](https://github.com/bmorcelli/Launcher) can install `-standalone-launcher.bin` (Standalone) or `-rnode.bin` (RNode) from SD or web UI.
 
 - Ratspeak stores data in a separate `littlefs` partition — back it up before resizing or deleting partitions.
@@ -86,8 +82,7 @@ On T-Deck Plus, T-Pager, and Cardputer Adv (no M9 image), [bmorcelli's Launcher]
 </TabItem>
 <TabItem value="source" label="Build from source">
 
-### Build from source {#build-from-source}
-
+### Build from source \{#build-from-source}
 Follow the [T-Deck Plus source build tutorial](/tutorials/flashing-from-source/lilygo-tdeck) or the [ratspeak-handheld build instructions](https://github.com/ratspeak/ratspeak-handheld#build-from-source) with `DEVICE=tdeck`, `tpager`, `cardputer`, or `m9`. Packaged images are written to `dist/`.
 
 </TabItem>
@@ -95,8 +90,7 @@ Follow the [T-Deck Plus source build tutorial](/tutorials/flashing-from-source/l
 
 ## Backups and recovery
 
-### Back up an existing handheld {#back-up-an-existing-handheld}
-
+### Back up an existing handheld \{#back-up-an-existing-handheld}
 1. Power off and copy the microSD card to your computer (if inserted).
 2. Enter [download mode](#recovery-download-mode) and dump full flash with `esptool`:
 
@@ -129,8 +123,7 @@ python3 -m esptool --chip esp32s3 --port PORT --after no-reset verify-flash 0 ha
 
 Restore the matching SD card copy before rebooting. Never restore a full backup onto a second board to run duplicate identities simultaneously.
 
-## Recovery (download mode) {#recovery-download-mode}
-
+## Recovery (download mode) \{#recovery-download-mode}
 | Device | How to enter download mode |
 |---|---|
 | **T-Deck Plus** | Power OFF, connect USB, hold **trackball button**, switch power ON, release after a few seconds. |
@@ -140,10 +133,8 @@ Restore the matching SD card copy before rebooting. Never restore a full backup 
 
 The screen stays black in download mode; entering download mode does not erase data.
 
-## After installation {#verifying-the-flash-worked}
-
+## After installation \{#verifying-the-flash-worked}
 A Full install boots the mode launcher; single-mode builds start directly. Set your display name, timezone, and radio settings, then send a test message to a peer. If startup fails, capture a 115200-baud serial log and see [Handheld recovery](handheld-guide.md#restart-erase-and-recovery).
 
-## Dedicated RNode boards (`rnodeconf-rs` / `rnodeconf`) {#rnode-rnodeconf}
-
+## Dedicated RNode boards (`rnodeconf-rs` / `rnodeconf`) \{#rnode-rnodeconf}
 For standalone RNode boards (Heltec LoRa32, T-Beam, RAK4631, etc.), use `rnodeconf-rs -a` (from [rsReticulum](../developers/rsreticulum.md)) or Python `rnodeconf --autoinstall`. Follow the [Heltec `rnodeconf` tutorial](/tutorials/flashing-from-source/heltec-lora32) for step-by-step instructions.

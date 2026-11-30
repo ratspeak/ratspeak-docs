@@ -166,7 +166,7 @@ rnsh-rs --listen -a <allowed_identity_hash>
 rnsh-rs <server_dest_hash>
 ```
 
-:::warning Protect admin identities
+:::warning[Protect admin identities]
 Never run `rnx-rs --listen`, `rnsh-rs --listen`, or `rncp-rs --listen` with open/unrestricted access on public networks. Always restrict with `-a <allowed_identity_hash>` (or a dedicated allowed-identities file) and protect the admin private key with `0600` permissions.
 :::
 
@@ -192,6 +192,6 @@ lxmd-rs --remote <remote_pn_hash> --identity ~/.rsReticulum/admin_id --peers
 lxmd-rs --send <recipient_lxmf_hash> --title "Host Alert" --message "Disk usage > 90%"
 ```
 
-:::tip Shared-instance RPC permissions
+:::tip[Shared-instance RPC permissions]
 When CLI tools talk to a local `rnsd-rs` shared instance, they derive the RPC key from `storage/transport_identity` inside the `rnsd-rs` config directory. Run CLI tools as the same user (or a dedicated group with read access to that key) and keep `storage/transport_identity` mode `0600`.
 :::

@@ -58,7 +58,7 @@ Changing Discovery, Private network, Network stamps, or Link MTU briefly restart
 - **Clear routes** and **Clear peers** only clear caches — routes and peers repopulate as announces arrive.
 - **Delete all messages**, **Delete all contacts**, **Delete messages and contacts**, and **Reset Ratspeak** are permanent on this device.
 
-:::danger Back up before Reset Ratspeak
+:::danger[Back up before Reset Ratspeak]
 **Reset Ratspeak** deletes all identities, messages, contacts, and settings on this device. Export your identity or confirm your 12-word recovery phrase first; see [Identity, security, and backups](identity-and-backups.md).
 :::
 

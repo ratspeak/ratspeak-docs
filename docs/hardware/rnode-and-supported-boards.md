@@ -38,7 +38,7 @@ An **RNode** is an open Reticulum LoRa transceiver (raw LoRa modulation, **not**
 | **LR1110** | Sub-GHz LoRa + GNSS | Used on ThinkNode M9; check exact firmware target support before buying as an RNode. |
 | **SX1280** | 2.4 GHz LoRa | Higher bandwidth, shorter range; not interoperable with sub-GHz 868/915/433 MHz radios. |
 
-:::note Heltec RNode & rsNode
+:::note[Heltec RNode & rsNode]
 For Heltec LoRa32 boards running public upstream RNode firmware (marked experimental by upstream), follow the [Heltec web flasher tutorial](/tutorials/webinstaller-flashing/heltec-lora32) or [`rnodeconf` tutorial](/tutorials/flashing-from-source/heltec-lora32). For Ratspeak's private-beta Heltec V3/V4 firmware, see [rsNode (Private Beta)](rsnode.md).
 :::
 

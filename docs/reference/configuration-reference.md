@@ -69,14 +69,13 @@ Reticulum 1.6.x adds proof-of-work stamps to announces, path requests, and link 
 | `allowed_types` | *(none)* | Aspect names kept when `required_only = yes`. |
 | `hop_limiter` | `128` | Drop packets arriving with this many hops or more (`0`–`128`). |
 
-:::warning `hop_limiter` is read only from `[filter]`
+:::warning[`hop_limiter` is read only from `[filter]`]
 Uncommenting `# hop_limiter = 16` under `[reticulum]` has **no effect** and logs nothing. Always put global `hop_limiter` under `[filter]` (in `rsReticulum 1.5.1+`, you can also set a per-interface `hop_limiter` inside an interface block, and populate `known_types` / `flagged_types` files in the config directory).
 :::
 
 ## `[interfaces]` block
 
-### Common interface keys {#common-interface-keys}
-
+### Common interface keys \{#common-interface-keys}
 | Key | Description |
 |---|---|
 | `type` | Driver (`BackboneInterface`, `TCPClientInterface`, `TCPServerInterface`, `AutoInterface`, `UDPInterface`, `I2PInterface`, `RNodeInterface`, `RNodeMultiInterface`, `SerialInterface`, `KISSInterface`, `AX25KISSInterface`, `PipeInterface`). |
@@ -90,7 +89,7 @@ Uncommenting `# hop_limiter = 16` under `[reticulum]` has **no effect** and logs
 | `destination_cost`, `pr_cost`, `hop_limiter` *(1.5.1+)* | Per-interface stamp cost and hop-limit overrides. |
 | `bitrate` | Link bitrate in bps for airtime accounting. |
 
-:::warning Upgrading `ifac_size` from `rsReticulum 1.3`
+:::warning[Upgrading `ifac_size` from `rsReticulum 1.3`]
 `ifac_size` changed from **bytes** (1.3) to **bits** (1.5+, matching Python Reticulum). Convert explicit sizes with:
 ```bash
 rnsd-rs --config ~/.rsReticulum config ifac-units --interface "Friend group" --source-units bytes --write
@@ -110,8 +109,7 @@ rnsd-rs --config ~/.rsReticulum config ifac-units --interface "Friend group" --s
 | **`SerialInterface` / `KISSInterface` / `AX25KISSInterface`** | `port`, `speed` (`9600`), `databits` (`8`), `parity` (`none`), `stopbits` (`1`); KISS adds `preamble`, `txtail`, `persistence`, `slottime`, `id_interval`, `id_callsign`; AX.25 adds `callsign`, `ssid`. |
 | **`PipeInterface`** | `command` (executable + args, no shell expansion), `respawn_delay` (`5` s). |
 
-### Discovery keys {#discovery-keys}
-
+### Discovery keys \{#discovery-keys}
 | Key | Description |
 |---|---|
 | `discoverable` | `yes` announces this listener or radio for network discovery. |

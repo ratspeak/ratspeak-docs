@@ -18,7 +18,7 @@ Ratspeak supports two distinct audio workflows:
 
 Ratspeak picks standard audio (up to **5 minutes**) or compact audio (up to **15 seconds**) based on what the recipient announced. Keep clips short on LoRa links.
 
-:::note Drafts & recording limits
+:::note[Drafts & recording limits]
 Finish or discard a recording before switching conversations or leaving the app — unsent recordings are not saved as drafts. Recording is disabled while a live voice call is active.
 :::
 

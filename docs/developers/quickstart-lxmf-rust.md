@@ -7,7 +7,7 @@ description: Construct, sign, pack, and unpack LXMF messages in Rust using the c
 
 For LXMF message construction, signing, serialization, and unpacking, start with **`lxmf_core::message_api`** (MSRV **Rust 1.89+**).
 
-:::note Facade scope
+:::note[Facade scope]
 `lxmf_core::message_api` is the canonical message codec boundary. Higher-level router, propagation, and delivery orchestration APIs in `lxmf-core` remain provisional and module-qualified — pin exact release tags when depending on them.
 :::
 

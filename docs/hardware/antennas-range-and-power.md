@@ -7,7 +7,7 @@ description: Practical guide to LoRa antennas, realistic range factors, transmit
 
 A reliable LoRa link depends on matched radio settings, antenna tuning, line-of-sight placement, and local regulatory limits. Advertised "50 km" marketing claims reflect unobstructed hilltop-to-hilltop tests — always test on your real route.
 
-:::danger Never transmit without an antenna
+:::danger[Never transmit without an antenna]
 Always attach a matched antenna before powering on a LoRa radio. Transmitting into an open or damaged SMA/u.FL connector can permanently damage the transmitter.
 :::
 
@@ -53,7 +53,7 @@ More power cannot fix a mismatched antenna, wrong frequency/preset, or obstructe
 
 ## Regional LoRa bands quick reference
 
-:::caution Verify local radio regulations before transmitting
+:::caution[Verify local radio regulations before transmitting]
 The table below summarizes common license-free ISM sub-bands for orientation only and is **not legal advice**. Antenna gain counts toward ERP/EIRP ceilings, and sub-band rules change by country. Always check your national telecom regulator.
 :::
 

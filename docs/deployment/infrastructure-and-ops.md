@@ -17,6 +17,6 @@ Choose the focused runbook that matches what you are operating:
 | [Monitoring & upgrades](monitoring-and-upgrades.md) | Administer remote nodes over Reticulum, script JSON health checks, back up SQLite safely, and upgrade cleanly. |
 | [Hosting a channel hub](hosting-a-channel-hub.md) | Run and moderate a shared Channel Hub from the desktop Ratspeak app. |
 
-:::note Standalone daemons vs. the Ratspeak app
+:::note[Standalone daemons vs. the Ratspeak app]
 Headless servers run **`rnsd-rs`** (`~/.rsReticulum`, ports `37428`/`37429`) and **`lxmd-rs`** (`~/.rsLXMF`). Desktop and mobile users run the **Ratspeak** app (which embeds its own runtime at `.ratspeak/identities/<hash>/reticulum/`, ports `37430`/`37431`). See [Shared instances and topologies](../networking/shared-instances-and-topologies.md) for how they interact.
 :::

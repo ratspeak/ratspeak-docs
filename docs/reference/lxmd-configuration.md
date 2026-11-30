@@ -57,8 +57,7 @@ INI configuration read by `lxmd-rs` from `<config directory>/config` (defaults t
 |---|---|---|
 | `loglevel` | `4` (starter file) / `3` (unset) | Verbosity `0`–`8`. |
 
-## Keys only `lxmd-rs` reads {#keys-only-lxmd-rs-reads}
-
+## Keys only `lxmd-rs` reads \{#keys-only-lxmd-rs-reads}
 Python `lxmd` ignores these `lxmd-rs` extensions:
 
 | Key | Description |

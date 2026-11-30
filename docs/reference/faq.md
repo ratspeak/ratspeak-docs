@@ -26,7 +26,7 @@ Reticulum provides cryptographic identities, mesh routing, and encrypted links a
 ### How is it encrypted? Who can read my messages?
 Private LXMF messages are end-to-end encrypted for the recipient — transport nodes and Offline Inboxes forward or store sealed blobs without plaintext access (though they can observe timing, sizes, and connection metadata).
 
-:::warning Channels are not end-to-end encrypted
+:::warning[Channels are not end-to-end encrypted]
 In **Channels**, the hub operator can read and relay messages. Never use a channel when you need private end-to-end encryption.
 :::
 

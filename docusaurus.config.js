@@ -53,7 +53,7 @@ const config = {
   },
 
   markdown: {
-    format: 'detect',
+    format: 'mdx',
     mermaid: true,
   },
 

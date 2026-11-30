@@ -20,7 +20,7 @@ its name is similar. For a browser installation, use the
 
 Use a USB data cable.
 
-:::warning Attach the antenna and back up first
+:::warning[Attach the antenna and back up first]
 Attach the correct LoRa antenna before transmitting. Save any existing firmware's configuration and identity using its own backup instructions before replacing it — installation can erase that data.
 :::
 

@@ -34,6 +34,7 @@ const FORBIDDEN_PATTERNS = [
   {name: 'private rsNode staged path', re: /rsNode\/docs\/ratspeak-docs/},
   {name: 'placeholder route link', re: /networking\/placeholder/},
   {name: 'retired products/ link', re: /\]\([^)]*products\/[^)]+\)/},
+  {name: 'legacy space-separated admonition title (use :::type[Title])', re: /^:::(?:note|tip|info|warning|caution|danger) [^\[\n]/m},
 ];
 
 const WARN_PATTERNS = [

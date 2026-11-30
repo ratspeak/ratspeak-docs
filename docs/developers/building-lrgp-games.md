@@ -53,7 +53,7 @@ fn main() {
 }
 ```
 
-:::warning Embedding with `lxmf-core`
+:::warning[Embedding with `lxmf-core`]
 Install values returned by `pack_lxmf_fields` using `set_msgpack_field` (not `set_field`), so `0xFB` and `0xFD` remain native MessagePack rather than binary blobs.
 :::
 
