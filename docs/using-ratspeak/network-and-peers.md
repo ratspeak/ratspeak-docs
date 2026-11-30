@@ -145,6 +145,6 @@ Network counters and activity update while Ratspeak is running. A connection can
 
 An **announce** advertises your destination and public identity information so other nodes can learn a path back to you. You announce manually any time, and you can also have Ratspeak announce on a schedule.
 
-In **Settings → Network → Auto-announce**, choose how often: **Never**, **15 minutes**, **30 minutes**, **1 hour**, or **Custom…**, between 1 and 48 hours. A fresh install defaults to **30 minutes**; choose **Never** if you'd rather only announce manually. Manual announces are always available regardless of the setting: **Announce** in the Network view or on the desktop Home, or a long press on the phone's tab bar.
+In **Settings → Network → Auto-announce**, choose how often: **Never**, **15 minutes**, **30 minutes**, **1 hour**, or **Custom…**, between 1 and 48 hours. A fresh install defaults to **1 hour** (30 minutes in Ratspeak 1.1.0 and earlier); choose **Never** if you'd rather only announce manually. Manual announces are always available regardless of the setting: **Announce** in the Network view or on the desktop Home, or a long press on the phone's tab bar.
 
 More frequent announces make you easier to find but spend more airtime; on a busy LoRa channel that matters. Choose an interval appropriate for your network's capacity. After changing networks, a manual announce can help peers learn your new route.

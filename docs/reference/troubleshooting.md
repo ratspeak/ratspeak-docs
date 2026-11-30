@@ -111,7 +111,7 @@ Walk through these in order:
 
 ## My RNode doesn't show up in "Set up a radio"
 
-- **macOS / Linux**: serial devices need user permissions. On macOS, check for a serial device such as `/dev/cu.usbserial-*` or `/dev/cu.usbmodem*`; the name depends on its USB interface. On Linux, the `.deb` and `.rpm` packages install a udev rule, `/usr/lib/udev/rules.d/70-ratspeak.rules`, that gives the user signed in at the computer access to common USB-serial radios. With the AppImage, copy [`70-ratspeak.rules`](https://github.com/ratspeak/Ratspeak/blob/v1.0.40/src-tauri/resources/linux/70-ratspeak.rules) to `/etc/udev/rules.d/`, then run `sudo udevadm control --reload && sudo udevadm trigger`. If you installed an older rule yourself, compare it with the current rule before changing your udev setup. Without the rule, add yourself to the group that owns serial ports, `dialout` on most distributions or `uucp` on Arch (`sudo usermod -aG dialout $USER`), then log out and back in.
+- **macOS / Linux**: serial devices need user permissions. On macOS, check for a serial device such as `/dev/cu.usbserial-*` or `/dev/cu.usbmodem*`; the name depends on its USB interface. On Linux, the `.deb` and `.rpm` packages install a udev rule, `/usr/lib/udev/rules.d/70-ratspeak.rules`, that gives the user signed in at the computer access to common USB-serial radios. With the AppImage, copy [`70-ratspeak.rules`](https://github.com/ratspeak/Ratspeak/blob/v1.1.0/src-tauri/resources/linux/70-ratspeak.rules) to `/etc/udev/rules.d/`, then run `sudo udevadm control --reload && sudo udevadm trigger`. If you installed an older rule yourself, compare it with the current rule before changing your udev setup. Without the rule, add yourself to the group that owns serial ports, `dialout` on most distributions or `uucp` on Arch (`sudo usermod -aG dialout $USER`), then log out and back in.
 - **Windows**: install the CP210x or CH340 driver matching your RNode's USB chip. Check Device Manager for an unknown COM device.
 - **iOS**: USB radios are not supported. Turn on **Radio** in **Network** and choose **Bluetooth** for a BLE-equipped RNode, or **Wi-Fi** if your RNode stream is exposed on a reachable local endpoint. Follow the pairing prompt shown for that connection.
 - Bad cables look identical to good ones. If nothing else works, try a different USB cable — many shipped with devices are charge-only.
@@ -190,7 +190,13 @@ The data was saved by a newer version of Ratspeak, for example before an older b
 
 ## "Database is locked"
 
-Only one copy of Ratspeak can use its data at a time; a second copy stops at the ["Ratspeak is already open"](#ratspeak-is-already-open) screen. Quit any other copies (check the system tray and any leftover processes), then relaunch. Don't delete `ratspeak.db-wal`: it can hold recent messages that are not yet in `ratspeak.db`. If the error persists after a clean restart, collect logs as described in [Still stuck](#still-stuck).
+Only one copy of Ratspeak can use its data at a time; a second copy stops at the ["Ratspeak is already open"](#ratspeak-is-already-open) screen. Quit any other copies (check the system tray and any leftover processes), then relaunch.
+
+:::danger Do not delete `ratspeak.db-wal`
+`ratspeak.db-wal` can hold recent messages and state that have not been checkpointed into `ratspeak.db` yet. Deleting it can corrupt or lose data.
+:::
+
+If the error persists after a clean restart, collect logs as described in [Still stuck](#still-stuck).
 
 ## Peers or Network views are laggy with many nodes
 

@@ -2,5 +2,23 @@
   "theme.SearchBar.label": {
     "message": "Search docs",
     "description": "The ARIA label and placeholder for search button"
+  },
+  "theme.admonition.note": {
+    "message": "Note"
+  },
+  "theme.admonition.tip": {
+    "message": "Tip"
+  },
+  "theme.admonition.info": {
+    "message": "Info"
+  },
+  "theme.admonition.warning": {
+    "message": "Warning"
+  },
+  "theme.admonition.caution": {
+    "message": "Warning"
+  },
+  "theme.admonition.danger": {
+    "message": "Danger"
   }
 }

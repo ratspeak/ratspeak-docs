@@ -67,7 +67,13 @@ a{text-underline-offset:4px}
 @media(max-width:1100px){:root{--ifm-navbar-height:72px}.rs-nav{gap:20px}}
 .rs-nav a{color:var(--on-band);padding:12px 0;text-decoration:none}
 .rs-nav a:hover{color:var(--on-band);text-decoration:underline}
-.rs-nav a[aria-current='page']{text-decoration:underline;text-decoration-thickness:2px}
+.rs-nav a[aria-current='page'],
+html[data-rs-section='docs'] .rs-nav a[data-section='docs'],
+html[data-rs-section='hub'] .rs-nav a[data-section='docs'],
+html[data-rs-section='tutorials'] .rs-nav a[data-section='tutorials']{text-decoration:underline;text-decoration-thickness:2px}
+/* Light/dark toggle on the portal cobalt band */
+.navbar [class*='colorModeToggle'] button{width:40px;height:40px;border:1.5px solid var(--line-band);border-radius:50%;color:var(--on-band)}
+.navbar [class*='colorModeToggle'] button:hover{background:rgb(255 255 255 / .12)}
 .navbar__items--right{gap:16px}
 .navbar__items--right>.rs-download-item{padding:0}
 /* Telegram and Discord, sized and spaced like ratspeak.org's header */
@@ -149,7 +155,11 @@ html.docs-doc-page :focus-visible{outline:2px solid var(--focus);outline-offset:
 .docs-doc-page .navbar__brand,.docs-doc-page .navbar__brand:hover,.docs-doc-page .navbar__title{color:var(--heading)}
 .docs-doc-page .rs-nav a{color:var(--nav-text)}
 .docs-doc-page .rs-nav a:hover{color:var(--nav-text);text-decoration-thickness:1px}
-.docs-doc-page .rs-nav a[aria-current='page']{color:var(--nav-text);text-decoration-color:var(--link);text-underline-offset:6px}
+.docs-doc-page .rs-nav a[aria-current='page'],
+html.docs-doc-page[data-rs-section='docs'] .rs-nav a[data-section='docs'],
+html.docs-doc-page[data-rs-section='tutorials'] .rs-nav a[data-section='tutorials']{color:var(--nav-text);text-decoration-color:var(--link);text-underline-offset:6px}
+.docs-doc-page .navbar [class*='colorModeToggle'] button{border-color:var(--line);color:var(--nav-text)}
+.docs-doc-page .navbar [class*='colorModeToggle'] button:hover{background:var(--tint)}
 .docs-doc-page .social-link,.docs-doc-page .social-link:hover{border-color:var(--line);color:var(--nav-text)}
 .docs-doc-page .header-download,[data-theme='dark'] .docs-doc-page .header-download{box-shadow:3px 3px 0 var(--lane)}
 .docs-doc-page .header-download:hover,[data-theme='dark'] .docs-doc-page .header-download:hover{box-shadow:1px 1px 0 var(--lane)}
@@ -428,5 +438,30 @@ html.docs-doc-page :focus-visible{outline:2px solid var(--focus);outline-offset:
   .navbar-sidebar .rs-nav a{display:flex;align-items:center;gap:12px;border-bottom:0}
   .navbar-sidebar .rs-nav a::before{content:'';flex:none;width:20px;height:20px;background:currentColor;-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat}
   .navbar-sidebar .rs-nav a[href$='map.html']{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M2.5 5 7.5 3l5 2 5-2v12l-5 2-5-2-5 2z'/%3E%3Cpath d='M7.5 3v12M12.5 5v12'/%3E%3C/svg%3E")}
-  .navbar-sidebar .rs-nav a[href='/']{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M5 2.5h7l3.5 3.5v11.5H5z'/%3E%3Cpath d='M12 2.5V6h3.5M7.5 10.5h5M7.5 13.5h5'/%3E%3C/svg%3E")}
+  .navbar-sidebar .rs-nav a[href='/'],
+  .navbar-sidebar .rs-nav a[href='/docs']{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M5 2.5h7l3.5 3.5v11.5H5z'/%3E%3Cpath d='M12 2.5V6h3.5M7.5 10.5h5M7.5 13.5h5'/%3E%3C/svg%3E")}
+  .navbar-sidebar .rs-nav a[href='/tutorials']{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M3.5 5.5 10 3l6.5 2.5L10 8z'/%3E%3Cpath d='M5.5 7v5.5c0 1.2 2 2.5 4.5 2.5s4.5-1.3 4.5-2.5V7'/%3E%3C/svg%3E")}
+  .navbar-sidebar__brand [class*='colorModeToggle'] button{border-color:var(--line-band);color:var(--on-band)}
+  .docs-doc-page .navbar-sidebar__brand [class*='colorModeToggle'] button{border-color:var(--line);color:var(--heading)}
 }
+
+/* ── Tutorials WIP banner ── */
+.tutorials-wip-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:720px;margin:0 0 20px;padding:10px 14px;background:var(--a-info-bg);box-shadow:inset 2px 0 0 var(--a-info);color:var(--text);font-size:14px;line-height:20px}
+.tutorials-wip-banner p{margin:0}
+.tutorials-wip-banner a{color:var(--link);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.tutorials-wip-banner__close{flex:none;display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;background:transparent;color:var(--muted);font-size:20px;line-height:1;cursor:pointer}
+.tutorials-wip-banner__close:hover{background:var(--tint);color:var(--text)}
+
+/* ── Tabs (OS / flashing methods) ── */
+.docs-doc-page .tabs-container{margin:20px 0 24px}
+.docs-doc-page .tabs{border-bottom:1px solid var(--line);gap:4px}
+.docs-doc-page .tabs__item{padding:8px 14px;border-radius:0;border-bottom:2px solid transparent;font-size:15px;font-weight:700;color:var(--muted)}
+.docs-doc-page .tabs__item:hover{background:var(--tint);color:var(--text)}
+.docs-doc-page .tabs__item--active{border-bottom-color:var(--link);color:var(--link)}
+
+/* ── Mermaid diagrams ── */
+.docs-doc-page .docusaurus-mermaid-container{margin:24px 0;padding:16px;border:1px solid var(--hairline);background:var(--surface);overflow-x:auto}
+.docs-doc-page .docusaurus-mermaid-container svg{max-width:100%;height:auto;display:block;margin:0 auto}
+
+/* ── Search highlight on target page ── */
+mark[class*='search-result-highlight']{background:var(--cta);color:var(--on-cta);padding:0 2px}

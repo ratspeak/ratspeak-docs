@@ -22,9 +22,11 @@ For a new identity, select **Create identity**. If you are returning with an exi
 
 If you leave the display name empty, Ratspeak names the identity with a verb and an animal, like Leaping Frog, picked from its address. You can rename it later on the **Identity** page.
 
-Anyone with your recovery phrase can restore and use your identity. The address is safe to share; the phrase is not. A display name is public and is not unique, so confirm someone's address rather than relying on their name alone.
+:::warning Protect your recovery phrase
+Anyone with your 12-word recovery phrase can restore and use your identity. Your LXMF address is safe to share; the phrase is not. A display name is public and is not unique, so confirm someone's address rather than relying on their name alone.
 
-The recovery phrase restores the identity, not your message history. You can protect a software identity and its stored phrase with **Set PIN** on the **Identity** page. See [Settings and identity](../using-ratspeak/settings-and-identity.md) for backup, restore and protection options.
+The recovery phrase restores **your identity only** — not your message history, contacts, or settings. You can protect a software identity and its stored phrase with **Set PIN** on the **Identity** page. See [Settings and identity](../using-ratspeak/settings-and-identity.md) for backup, restore, and protection options.
+:::
 
 ## Add your first interface
 

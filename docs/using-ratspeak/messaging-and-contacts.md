@@ -104,7 +104,11 @@ An identicon is a visual aid, not proof of identity. Different addresses can pro
 
 ## Channels
 
-Channels are shared text conversations hosted by a hub. **The hub can read and relay channel messages.** The private-message encryption described above does not protect messages from the hub operator or other channel participants. A private channel's access key restricts joining; it does not make the conversation end-to-end encrypted.
+Channels are shared text conversations hosted by a hub.
+
+:::warning Hubs can read channel messages
+**The hub operator can read and relay every message sent in a channel.** Private LXMF end-to-end encryption does not protect channel messages from the hub or other participants. A private channel's access key restricts joining — it does not make the channel end-to-end encrypted.
+:::
 
 ### Connect and join
 

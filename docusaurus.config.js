@@ -31,10 +31,10 @@ const footerMarkup = `
       <p>Built on <a href="/docs/concepts/what-is-reticulum">Reticulum</a></p>
     </div>
     <nav class="foot-cols" aria-label="Footer">
-      <div><h2>Product</h2><ul><li><a href="${site}/download.html">Download</a></li><li><a href="/" aria-current="page">Docs</a></li><li><a href="${site}/map.html">Map</a></li><li><a href="${site}/portal.html">Holder portal</a></li></ul></div>
+      <div><h2>Product</h2><ul><li><a href="${site}/download.html">Download</a></li><li><a href="/docs">Docs</a></li><li><a href="/tutorials">Tutorials</a></li><li><a href="${site}/map.html">Map</a></li><li><a href="${site}/portal.html">Holder portal</a></li></ul></div>
       <div><h2>Source</h2><ul><li><a href="https://github.com/ratspeak">GitHub${ext}</a></li><li><a href="https://github.com/ratspeak/Ratspeak">Ratspeak app${ext}</a></li><li><a href="https://github.com/ratspeak/ratspeak-handheld">Handheld firmware${ext}</a></li><li><a href="https://github.com/ratspeak/ratspeak-docs">These docs${ext}</a></li></ul></div>
       <div><h2>Community</h2><ul><li><a href="${site}/discord">Discord${ext}</a></li><li><a href="${site}/telegram">Telegram${ext}</a></li><li><a href="${site}/community-guidelines.html">Guidelines</a></li><li><a href="${site}/community.html">Community token</a></li></ul></div>
-      <div><h2>Help &amp; legal</h2><ul><li><a href="${site}/support.html">Support</a></li><li><a href="${site}/privacy.html">Privacy</a></li><li><a href="${site}/terms.html">Terms</a></li></ul></div>
+      <div><h2>Help &amp; legal</h2><ul><li><a href="${site}/support.html">Support</a></li><li><a href="/docs/reference/licenses">Licenses</a></li><li><a href="${site}/privacy.html">Privacy</a></li><li><a href="${site}/terms.html">Terms</a></li></ul></div>
     </nav>
   </div>
   <div class="foot-bar">
@@ -54,12 +54,14 @@ const config = {
 
   markdown: {
     format: 'detect',
+    mermaid: true,
   },
 
   url: siteUrl,
   baseUrl: '/',
 
   onBrokenLinks: 'throw',
+  onBrokenAnchors: 'throw',
 
   // Highlights Docs in the custom HTML navbar based on the current path, since
   // the navbar markup is static and shared.
@@ -251,6 +253,7 @@ const config = {
         docs: {
           routeBasePath: '/docs',
           sidebarPath: './sidebars.js',
+          editUrl: 'https://github.com/ratspeak/ratspeak-docs/edit/main/',
         },
         blog: false,
         theme: {
@@ -268,12 +271,26 @@ const config = {
         path: 'tutorials',
         routeBasePath: 'tutorials',
         sidebarPath: './sidebars-tutorials.js',
+        editUrl: 'https://github.com/ratspeak/ratspeak-docs/edit/main/',
+        exclude: ['**/networking/placeholder.md'],
         rehypePlugins: [tutorialSteps],
+      },
+    ],
+    [
+      '@docusaurus/plugin-client-redirects',
+      {
+        redirects: [
+          {
+            from: '/tutorials/networking/placeholder',
+            to: '/docs/networking/interfaces-overview-and-design',
+          },
+        ],
       },
     ],
   ],
 
   themes: [
+    '@docusaurus/theme-mermaid',
     [
       '@easyops-cn/docusaurus-search-local',
       /** @type {import('@easyops-cn/docusaurus-search-local').PluginOptions} */
@@ -285,7 +302,7 @@ const config = {
         docsRouteBasePath: ['docs', 'tutorials'],
         // Hash input only; must list every indexed docs source dir.
         docsDir: ['docs', 'tutorials'],
-        highlightSearchTermsOnTargetPage: false,
+        highlightSearchTermsOnTargetPage: true,
         searchBarShortcutKeymap: 'mod+k',
       }),
     ],
@@ -296,8 +313,14 @@ const config = {
     ({
       colorMode: {
         defaultMode: 'dark',
-        disableSwitch: true,
+        disableSwitch: false,
         respectPrefersColorScheme: false,
+      },
+      mermaid: {
+        theme: {
+          light: 'neutral',
+          dark: 'dark',
+        },
       },
       image: docsImage,
       metadata: [
@@ -317,7 +340,7 @@ const config = {
           {
             type: 'html',
             position: 'left',
-            value: `<nav class="rs-nav" aria-label="Main navigation"><a href="${site}/map.html">Map</a><a href="/" aria-current="page">Docs</a><a href="${site}/#play">How it works</a></nav>`,
+            value: `<nav class="rs-nav" aria-label="Main navigation"><a href="${site}/map.html">Map</a><a href="/docs" data-section="docs">Docs</a><a href="/tutorials" data-section="tutorials">Tutorials</a><a href="${site}/#play">How it works</a></nav>`,
           },
           {type: 'html', position: 'right', className: 'rs-social-item', value: `<div class="rs-social">${socialLinksHtml}</div>`},
           {type: 'html', position: 'right', className: 'rs-download-item', value: `<a class="header-download" href="${site}/download.html">Download</a>`},
@@ -330,7 +353,17 @@ const config = {
       prism: {
         theme: ratspeakPrism,
         darkTheme: ratspeakPrism,
-        additionalLanguages: ['bash'],
+        additionalLanguages: [
+          'bash',
+          'ini',
+          'toml',
+          'rust',
+          'powershell',
+          'yaml',
+          'docker',
+          'python',
+          'json',
+        ],
       },
     }),
 };

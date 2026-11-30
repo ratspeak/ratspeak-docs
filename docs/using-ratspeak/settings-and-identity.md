@@ -72,13 +72,19 @@ New software identities are derived from a 12-word BIP-39 recovery phrase, shown
 
 To restore an identity on a new device (or after a reinstall), choose **Restore an identity** on first setup, or **Import or restore** on the Identity page, then **Recovery phrase**, and enter the 12 words. This works on every platform, including mobile, and produces the exact same identity and address. On desktop, the same phrase can also restore a recoverable identity onto a YubiKey.
 
-A recovery phrase restores **your identity, not your message history, contacts, or app settings**. Those are stored separately on the device. Restoring the same address does not reconstruct a lost conversation database; see [Backing up and migrating](#backing-up-and-migrating).
+:::warning Recovery phrase scope
+A recovery phrase restores **your identity and address only — not your message history, contacts, or app settings**. Those are stored separately on the device. Restoring the same address does not reconstruct a lost conversation database; see [Backing up and migrating](#backing-up-and-migrating).
+:::
 
 Identities created before the recovery-phrase system have random keys with no phrase; they keep working, but Ratspeak cannot retroactively invent a phrase for them. Back those up with a PIN-encrypted `.rsi` export, a raw Reticulum identity export, or a full data-directory backup.
 
 ## PIN protection
 
-You can protect a software identity's stored key with a **PIN**. Ratspeak encrypts the on-disk key with a key derived from your PIN (Argon2id + authenticated encryption). This protects the key and stored recovery phrase at rest. It does **not** encrypt the message database or prevent someone using an already-unlocked session. Use your device's storage encryption and screen lock to protect local conversations and backups. Set it on the Identity page under **Security and backup**: choose **Set PIN** beside **PIN**. **Change PIN** changes it, and its dialog has **Remove PIN**. A new software identity can also be PIN-protected at creation with **Protect with a PIN**.
+:::warning What PIN protection does — and does not — encrypt
+A PIN encrypts your on-disk identity key and stored recovery phrase (Argon2id + authenticated encryption). It does **not** encrypt the SQLite message database or stop someone using an already-unlocked session. Use your operating system's full-disk encryption and screen lock to protect local conversations and backups.
+:::
+
+Set a PIN on the Identity page under **Security and backup**: choose **Set PIN** beside **PIN**. **Change PIN** changes it, and its dialog has **Remove PIN**. A new software identity can also be PIN-protected at creation with **Protect with a PIN**.
 
 The PIN is required when Ratspeak loads the protected identity: at launch, and again after you switch to another identity and back. It is not asked for per message, when its screen reopens, or when Ratspeak restarts the same identity's network. On Android, the runtime can remain unlocked in the background after the task is removed; reopening its screen resumes that same session. **Auto-lock** can lock it again once a set time has passed since you unlocked it.
 
@@ -91,10 +97,10 @@ An announce tells the network you exist and how to reach you. Reticulum needs to
 Pick an interval in **Settings → Network → Auto-announce**:
 
 - **Never** — announce only when you choose
-- **15 minutes**, **30 minutes** (default), **1 hour**
+- **15 minutes**, **30 minutes**, **1 hour** (default in 1.1.1; 30 minutes in 1.1.0 and earlier)
 - **Custom…** — any value from 1 to 48 hours
 
-The default is 30 minutes. Shorter intervals make you reachable faster after a network change but use more bandwidth and battery; longer intervals are friendlier on constrained links like LoRa.
+The default is **1 hour** (30 minutes in Ratspeak 1.1.0 and earlier). Shorter intervals make you reachable faster after a network change but use more bandwidth and battery; longer intervals are friendlier on constrained links like LoRa.
 
 A manual announce is always available, regardless of the auto-announce setting: **Announce** in the Network view or on the desktop Home, or a long press on the phone's tab bar. Use it after plugging in a new radio, switching networks, or when someone says they can't reach you.
 
@@ -158,7 +164,11 @@ On **desktop**, you can back an identity with a YubiKey 5-class PIV token instea
 
 **Auto-lock** shows on the Identity page when an identity has a PIN, on a hardware key or as a passcode, and applies to all of them. It locks the identity once the set time (**5 minutes** to **1 hour**) has passed since you unlocked it, counting time the device slept, so a lock that fell due during sleep happens within seconds of waking; using the app does not reset it. It locks even when the network is stopped or could not start. While it is locked, its messages and contacts stay hidden until you unlock it again. Changes apply on the next unlock. Setting or changing the open identity's PIN starts the time over, and removing the PIN ends Auto-lock for it. **Off** disables the timeout; switching identities or restarting Ratspeak still locks the identity.
 
-Hardware keys are **desktop-only** for now (the token transport relies on the desktop PC/SC stack). On **mobile**, use a software identity and bring it across with your recovery phrase — hardware-key setup is not available there. Re-provisioning or resetting a token overwrites its Ratspeak PIV keys, so Ratspeak warns before it would destroy an identity already on the key. Resetting the PIV application removes its user keys and certificates, including those used by other software, and restores the default PIV credentials. Check what else uses that token before proceeding. On supported YubiKey 5 tokens, this reset does not target the separate FIDO/passkey or OTP applications.
+:::danger YubiKey PIV reset wipes all PIV apps on the token
+Re-provisioning or resetting a token overwrites its Ratspeak PIV keys. Resetting the PIV application removes **all** PIV user keys and certificates on that token — including those used by other software — and restores default PIV credentials. Check what else uses that token before proceeding. (On supported YubiKey 5 tokens, a PIV reset does not touch separate FIDO/passkey or OTP applications.)
+:::
+
+Hardware keys are **desktop-only** for now (the token transport relies on the desktop PC/SC stack). On **mobile**, use a software identity and bring it across with your recovery phrase — hardware-key setup is not available there.
 
 Hardware-key private keys cannot be exported as a Reticulum identity file or Base32 key. If you chose Recoverable, use the 12-word phrase to restore. If you chose Key only, the token is the only copy.
 
@@ -178,6 +188,8 @@ On the destination device, use **Restore an identity** during setup, or **Import
 
 For a full local backup, quit Ratspeak completely before copying its `.ratspeak` folder. It is under the app's platform-specific data directory; a custom `RATSPEAK_DATA_DIR` changes the parent location. Preserve the whole folder, including the database, identity subdirectories, and files. Keep the copy encrypted: a PIN on an identity does not encrypt the conversation database.
 
-Ratspeak 1.0.44 and earlier can't open data used by 1.1.0, so keep a backup from before the update if you may need to go back.
+:::warning Database upgrade is one-way from 1.0.44 to 1.1.0+
+Ratspeak 1.0.44 and earlier cannot open data upgraded by 1.1.0 or newer. Keep a backup taken before updating if you may need to roll back.
+:::
 
 Do not overwrite a destination profile that contains data you need. Keep both originals and verify a restored copy before retiring the old device. File paths and access to app storage differ across operating systems, especially on mobile; use identity import when you only need the identity, and obtain platform-specific migration guidance before moving a complete profile between systems. Copying an identity subdirectory alone is not a supported substitute for importing it and does not bring its database history or contacts.

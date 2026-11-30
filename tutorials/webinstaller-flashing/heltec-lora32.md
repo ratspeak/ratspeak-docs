@@ -14,19 +14,16 @@ is a private beta and has its own access and installation instructions.
 Upstream marks its Heltec firmware experimental. Check your exact board revision
 and radio band against the available variants before installing.
 
-## Preparation
+## 1. Preparation
 
 Use Chrome or Edge on a computer, a USB data cable, and an antenna suited to the
-board's frequency band. Attach the antenna before transmitting. Close other
-applications using the serial port.
+board's frequency band. Close other applications using the serial port.
 
-Save any existing firmware's configuration and identity using its backup
-instructions. **Full Erase** deletes the device's internal contents. Do not
-turn it on simply because you are following this tutorial; use it only for a
-deliberate fresh installation or when the installer requires it and your backup
-is complete.
+:::warning Attach the antenna and back up first
+Attach a suitable LoRa antenna before transmitting — transmitting without an antenna can damage the radio. Save any existing firmware's configuration and identity using its backup instructions. **Full Erase** deletes the device's internal contents; use it only for a deliberate fresh installation or when the installer requires it and your backup is complete.
+:::
 
-## Choose the firmware
+## 2. Choose the firmware
 
 1. Open the [Ratspeak advanced flasher](https://ratspeak.org/flash.html). From
    the download page, select **Open the advanced flasher**.
@@ -49,7 +46,7 @@ signed device identity, use the [rnodeconf procedure](/tutorials/flashing-from-s
 with `rnodeconf` or `rnodeconf-rs`.
 This device identity is separate from your Ratspeak messaging identity.
 
-## Flash and finish setup
+## 3. Flash and finish setup
 
 1. Select **Install firmware**. Review any erase notice before continuing.
    Keep the USB cable connected and the tab open.
@@ -69,12 +66,12 @@ hold **USER/PRG**, press and release **RST**, then release USER/PRG. The port ma
 change. Use the board labels or its manual rather than assuming which button is
 on the left or right.
 
-## Connect to Ratspeak
+## 4. Connect to Ratspeak
 
 Close the flasher so it releases the serial port. Add an RNode interface in
 Ratspeak, match the radio settings to a known peer, announce and exchange a
 message. Follow [LoRa and RNode](/docs/networking/lora-and-rnode) for those steps.
 
-For help, include the board revision, chosen firmware, connection method and
-error text in the **#documentation** channel on
-[Discord](https://ratspeak.org/discord). Do not include identity keys or passwords.
+For help, include the board revision, chosen firmware, connection method, and
+error text in the [community Discord](https://ratspeak.org/discord) or check the
+[support page](https://ratspeak.org/support.html). Do not include identity keys or passwords.

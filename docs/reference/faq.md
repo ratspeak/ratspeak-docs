@@ -50,7 +50,7 @@ Ratspeak stores app settings, contacts, and message history in its local SQLite 
 
 ## What is auto-announce, and what is the default?
 
-An announce advertises your destination and public identity information so other nodes can learn a route to you. Auto-announce defaults to **30 minutes**. Change it under **Settings → Network → Auto-announce**, or choose **Never** and announce manually. Offline Inbox retrieval is a separate operation: your app asks the inbox node for waiting messages.
+An announce advertises your destination and public identity information so other nodes can learn a route to you. Auto-announce defaults to **1 hour** (30 minutes in Ratspeak 1.1.0 and earlier). Change it under **Settings → Network → Auto-announce**, or choose **Never** and announce manually. Offline Inbox retrieval is a separate operation: your app asks the inbox node for waiting messages.
 
 ## Can I run Ratspeak on a server or headless?
 

@@ -17,8 +17,9 @@ installation cannot be identified or updated safely, the flasher offers
 **Erase and install** or **Cancel**. Erasing removes all internal data; see
 [backup instructions](#back-up-an-existing-handheld) if you need to keep it.
 
-Attach a suitable LoRa antenna before powering the radio. Transmitting without
-one can damage it.
+:::danger Attach an antenna before transmitting
+Attach a suitable LoRa antenna before powering the radio. Transmitting without an antenna can permanently damage the RF stage.
+:::
 
 ## Choose a package
 
@@ -62,9 +63,9 @@ tab, and select **Install firmware**.
 
 ## esptool {#esptool}
 
-This procedure is a **factory installation**. It erases all internal data,
-including the identity, messages and settings. [Back up first](#back-up-an-existing-handheld).
-To preserve an existing compatible installation, use the [web flasher](#web-flasher).
+:::danger Factory installation erases internal data
+Running `erase-flash` wipes all internal data, including your identity, messages, and settings. [Back up first](#back-up-an-existing-handheld). To preserve an existing compatible installation, use the [web flasher](#web-flasher) instead.
+:::
 
 Download the complete image for the exact device and mode. Install
 [esptool](https://docs.espressif.com/projects/esptool/en/latest/esp32s3/esptool/basic-commands.html)

@@ -11,17 +11,15 @@ Current firmware comes from the unified
 The older rsDeck releases have different layouts and their own recovery
 instructions.
 
-## Before you start
+## 1. Before you start
 
-Use Chrome or Edge on a computer and a USB data cable. Attach a suitable LoRa
-antenna before transmitting. Close other applications using the serial port.
+Use Chrome or Edge on a computer and a USB data cable. Close other applications using the serial port.
 
-[Back up an existing handheld](/docs/hardware/flashing-firmware#back-up-an-existing-handheld)
-before changing firmware. Compatible web updates preserve identity, settings
-and messages, but an unidentified or incompatible installation may require
-**Erase and install**. Cancel if the data is not backed up.
+:::warning Attach the antenna and back up first
+Attach a suitable LoRa antenna before transmitting. [Back up an existing handheld](/docs/hardware/flashing-firmware#back-up-an-existing-handheld) before changing firmware: compatible web updates preserve identity, settings, and messages, but an unidentified or incompatible installation may require **Erase and install**. Cancel if the data is not backed up.
+:::
 
-## Install with the browser
+## 2. Install with the browser
 
 1. Open the [Ratspeak download page](https://ratspeak.org/download.html#tdeck)
    with **T-Deck Plus** selected. Under **Firmware**, choose a package, then
@@ -55,7 +53,7 @@ The upload action is labelled **Install firmware**. The `tdeck-standalone-launch
 [bmorcelli's Launcher](/docs/hardware/flashing-firmware#bmorcellis-launcher),
 not this procedure.
 
-## Check the installation
+## 3. Check the installation
 
 In Standalone, check the name, timezone and radio settings. Announce and exchange
 a message with a known peer. In RNode mode, connect the host and configure its
