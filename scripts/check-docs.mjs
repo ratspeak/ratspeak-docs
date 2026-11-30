@@ -1,26 +1,40 @@
 #!/usr/bin/env node
 import {readdirSync, readFileSync, statSync} from 'node:fs';
 import path from 'node:path';
+import {fileURLToPath} from 'node:url';
 
-const ROOT = process.cwd();
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CONFIG_PATH = path.join(ROOT, 'docusaurus.config.js');
 const configText = readFileSync(CONFIG_PATH, 'utf8');
 
-// Languages bundled by prism-react-renderer by default plus explicit additionalLanguages.
+// Languages bundled by prism-react-renderer by default plus non-Prism plain fences.
 const BUILTIN_PRISM = new Set([
   'markup', 'html', 'xml', 'svg', 'mathml', 'ssml', 'atom', 'rss',
   'css', 'clike', 'javascript', 'js', 'jsx', 'tsx', 'typescript', 'ts',
   'c', 'cpp', 'go', 'graphql', 'json', 'markdown', 'md', 'objectivec',
   'ocaml', 'python', 'py', 'reason', 'sass', 'scss', 'sql', 'stylus', 'wasm', 'yaml', 'yml',
   // Non-Prism / plain fences
-  'mermaid', 'text', 'txt', 'plaintext', 'sh', 'shell', 'console', 'dockerfile', '',
+  'mermaid', 'text', 'txt', 'plaintext', '',
 ]);
+
+// Prism component aliases automatically registered when their parent language is loaded.
+const PRISM_ALIASES = {
+  bash: ['sh', 'shell'],
+  docker: ['dockerfile'],
+  powershell: ['ps1'],
+  python: ['py'],
+  yaml: ['yml'],
+};
 
 const addLangMatch = configText.match(/additionalLanguages:\s*\[([^\]]*)\]/s);
 const configuredLangs = new Set(BUILTIN_PRISM);
 if (addLangMatch) {
   for (const m of addLangMatch[1].matchAll(/['"]([^'"]+)['"]/g)) {
-    configuredLangs.add(m[1].toLowerCase());
+    const lang = m[1].toLowerCase();
+    configuredLangs.add(lang);
+    for (const alias of PRISM_ALIASES[lang] ?? []) {
+      configuredLangs.add(alias);
+    }
   }
 }
 
@@ -30,14 +44,21 @@ const EXCLUDED_FILES = new Set(['tutorials/networking/placeholder.md']);
 const FORBIDDEN_PATTERNS = [
   {name: 'CLAUDE.md reference', re: /\bCLAUDE\.md\b/},
   {name: 'AGENTS.md reference', re: /\bAGENTS\.md\b/},
+  {name: 'CODEX guidance reference', re: /\bCODEX[A-Za-z0-9._-]*\.md\b/},
+  {name: 'internal agent backup path', re: /internal-ai-agent-backups/},
+  {name: 'internal fix-registry reference', re: /\bfix-registry\.md\b/},
+  {name: 'internal main/docs path', re: /\bmain\/docs\//},
   {name: 'private tests repo URL', re: /github\.com\/ratspeak\/tests\b/},
   {name: 'private rsNode staged path', re: /rsNode\/docs\/ratspeak-docs/},
+  {name: 'private split/internal repo reference', re: /\b(?:ratspeak-messenger|ratspeak-tui|portal-bridge|ratnest)\b/},
+  {name: 'stale #documentation Discord channel reference', re: /#documentation\b/},
   {name: 'placeholder route link', re: /networking\/placeholder/},
   {name: 'retired products/ link', re: /\]\([^)]*products\/[^)]+\)/},
   {name: 'legacy space-separated admonition title (use :::type[Title])', re: /^:::(?:note|tip|info|warning|caution|danger) [^\[\n]/m},
 ];
 
-const WARN_PATTERNS = [
+// Hard-error version pins everywhere outside historical troubleshooting release notes.
+const STALE_VERSION_PATTERNS = [
   {name: 'stale Ratspeak 1.0.40 pin', re: /Ratspeak 1\.0\.40\b|blob\/v1\.0\.40\b|tree\/v1\.0\.40\b/},
 ];
 
@@ -63,19 +84,18 @@ const files = [
 ];
 
 const errors = [];
-const warnings = [];
 let mermaidCount = 0;
 let admonitionCount = 0;
 
 for (const {full, rel} of files) {
   const txt = readFileSync(full, 'utf8');
 
-  // Check sidebar_label length
+  // Check sidebar_label length (keep concise to avoid 3-line sidebar wrapping)
   const labelMatch = txt.match(/^sidebar_label:\s*['"]?([^'"\n]+)['"]?/m);
   if (labelMatch) {
     const label = labelMatch[1].trim();
-    if (label.length > 36) {
-      errors.push(`${rel}: sidebar_label too long (${label.length} chars > 36): "${label}"`);
+    if (label.length > 32) {
+      errors.push(`${rel}: sidebar_label too long (${label.length} chars > 32): "${label}"`);
     }
   }
 
@@ -86,44 +106,70 @@ for (const {full, rel} of files) {
     }
   }
 
-  // Check warning patterns (exclude troubleshooting historical release fix notes)
+  // Check stale version pins (exclude troubleshooting historical release fix notes)
   if (!rel.endsWith('troubleshooting.md')) {
-    for (const {name, re} of WARN_PATTERNS) {
+    for (const {name, re} of STALE_VERSION_PATTERNS) {
       if (re.test(txt)) {
-        warnings.push(`${rel}: ${name}`);
+        errors.push(`${rel}: ${name}`);
       }
     }
   }
 
-  // Check fenced code block languages
-  let inFence = false;
-  for (const line of txt.split('\n')) {
-    const m = line.match(/^\s*```([^\s`]*)/);
-    if (m) {
-      if (!inFence) {
-        inFence = true;
-        const lang = (m[1] || '').trim().toLowerCase();
+  // Check fenced code block languages and balanced fences
+  let fenceDelim = null;
+  let fenceStartLine = 0;
+  const lines = txt.split('\n');
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (!fenceDelim) {
+      const m = line.match(/^\s*(`{3,})([^\s`]*)/);
+      if (m) {
+        fenceDelim = m[1];
+        fenceStartLine = i + 1;
+        const lang = (m[2] || '').trim().toLowerCase();
         if (lang === 'mermaid') mermaidCount++;
         if (!configuredLangs.has(lang)) {
-          errors.push(`${rel}: unconfigured Prism language \`${lang}\``);
+          errors.push(`${rel}:${fenceStartLine}: unconfigured Prism language \`${lang}\``);
         }
-      } else {
-        inFence = false;
+      } else if (/^:::(note|tip|info|warning|caution|danger)\b/.test(line)) {
+        admonitionCount++;
       }
-    }
-    if (!inFence && /^:::(note|tip|info|warning|caution|danger)\b/.test(line)) {
-      admonitionCount++;
+    } else if (new RegExp(`^\\s*${fenceDelim}\\s*$`).test(line)) {
+      fenceDelim = null;
     }
   }
+  if (fenceDelim) {
+    errors.push(`${rel}:${fenceStartLine}: unclosed fenced code block`);
+  }
+}
+
+// Verify every excluded legacy docs/products/*.md and placeholder route has a redirect.
+const redirectFroms = new Set(
+  Array.from(configText.matchAll(/from:\s*['"]([^'"]+)['"]/g), (m) => m[1]),
+);
+const productsDir = path.join(ROOT, 'docs', 'products');
+for (const entry of readdirSync(productsDir)) {
+  if (!/\.(md|mdx)$/.test(entry)) continue;
+  const slug = entry.replace(/\.(md|mdx)$/, '');
+  const expected = `/docs/products/${slug}`;
+  if (!redirectFroms.has(expected)) {
+    errors.push(`docusaurus.config.js: missing redirect for excluded legacy route ${expected}`);
+  }
+}
+if (!redirectFroms.has('/tutorials/networking/placeholder')) {
+  errors.push('docusaurus.config.js: missing redirect for /tutorials/networking/placeholder');
+}
+
+// Verify strict link & anchor build checks remain enabled.
+if (!/onBrokenLinks:\s*['"]throw['"]/.test(configText)) {
+  errors.push("docusaurus.config.js: onBrokenLinks must stay 'throw'");
+}
+if (!/onBrokenAnchors:\s*['"]throw['"]/.test(configText)) {
+  errors.push("docusaurus.config.js: onBrokenAnchors must stay 'throw'");
 }
 
 console.log(`Checked ${files.length} active doc/tutorial files.`);
 console.log(`Mermaid diagrams: ${mermaidCount}, Admonitions: ${admonitionCount}`);
-
-if (warnings.length > 0) {
-  console.warn('\nWarnings:');
-  for (const w of warnings) console.warn(`  - ${w}`);
-}
 
 if (errors.length > 0) {
   console.error('\nErrors:');

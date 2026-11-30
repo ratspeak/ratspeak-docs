@@ -43,7 +43,7 @@ This reference covers standalone **`rsReticulum 1.5.0+`** (with `1.5.1` addition
 | `autoconnect_unverified_implementations` | `No` | Allow auto-connecting discovered hubs outside Python RNS 1.5.7+ / rsReticulum 1.5.0+. |
 | `publish_blackhole` | `No` | Publish this node's blackhole list for peer transport hubs to fetch. |
 | `blackhole_sources` | *(none)* | Comma-separated trusted transport hashes to pull blackhole lists from. |
-| `blackhole_update_interval` | *(default)* | Seconds between blackhole list refreshes from `blackhole_sources`. |
+| `blackhole_update_interval` | `60` min | Minutes between blackhole list refreshes from `blackhole_sources` (minimum `2`). |
 | `panic_on_interface_error` | `No` | Exit the daemon if a running interface fails. |
 
 ## `[stamps]`
@@ -52,13 +52,14 @@ Reticulum 1.6.x adds proof-of-work stamps to announces, path requests, and link 
 
 | Key | Default | Description |
 |---|---|---|
-| `stamp_destinations` / `stamp_prs` | `No` / `No` | Stamp outgoing destination announces / path requests. |
+| `stamp_destinations` / `stamp_prs` | `Yes` / `Yes` *(1.5.1+)* | Stamp outgoing destination announces / path requests (opt-in `No` in `1.5.0` / Reticulum `1.6.0`). |
 | `enforce_stamps` | `No` | Drop announces, PRs, and link requests below required costs (drops pre-1.6 clients). |
 | `always_stamp_lrs` | `No` | Stamp link requests at `lr_cost` even when the destination announced no cost. |
 | `destination_cost` / `destination_value` | `23.5` / `25.0` | Required inbound / target outbound announce stamp cost (fractional, max `100`). |
 | `pr_cost` / `pr_value` | `15.8` / `15.8` | Required inbound / target outbound path-request stamp cost. |
 | `lr_cost` | `12.5` | Fallback link-request stamp cost (max `40`). |
 | `lr_stamp_timeout` / `pr_stamp_timeout` | `15` / `15` | Seconds spent generating a link-request or path-request stamp (min `0.02`). |
+| `stamp_workers` | *(auto)* | Worker threads used for network stamp generation. |
 
 ## `[filter]`
 

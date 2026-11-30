@@ -1,6 +1,6 @@
 ---
 sidebar_position: 6
-sidebar_label: Hardening, Firewalls & Anti-flood
+sidebar_label: Hardening & anti-flood
 description: Triage floods and harden rnsd-rs and lxmd-rs servers with BackboneInterface limits, OS firewalls, ingress control, filters, stamps, and blackholes.
 ---
 
@@ -209,27 +209,33 @@ Use `[filter]` to drop deep-hop noise or unwanted destination aspects before the
 ```ini
 [filter]
   hop_limiter = 16
-  # drop_unknown_types = yes
-  # drop_flagged_types = yes
+  # ignored_types = nomadnetwork.node
+  # required_only = yes
+  # allowed_types = lxmf.delivery, lxmf.propagation
 ```
 
 :::warning[`hop_limiter` lives in `[filter]`, not `[reticulum]`]
-`rnsd-rs` reads the global `hop_limiter` **only** from `[filter]`. Placing it under `[reticulum]` has no effect and logs nothing. In `rsReticulum 1.5.1+`, you can also set a per-interface `hop_limiter` inside an interface block, and populate `known_types` / `flagged_types` files in the config directory.
+`rnsd-rs` reads the global `hop_limiter` **only** from `[filter]`. Placing it under `[reticulum]` has no effect and logs nothing. In `rsReticulum 1.5.1+`, you can also set a per-interface `hop_limiter` inside an interface block, and place destination aspect lists in `known_types` / `flagged_types` files inside your config directory (one aspect per line).
 :::
 
 ### Network stamps (`[stamps]`)
 
-Require lightweight proof-of-work on announces and path requests to raise the CPU cost of mass announce/PR floods:
+Require lightweight proof-of-work on announces, path requests, and link requests to raise the CPU cost of mass floods. In `rsReticulum 1.5.1+` (Reticulum `1.6.1`), `stamp_destinations` and `stamp_prs` are enabled by default; `enforce_stamps` remains opt-in until you choose to require stamps from inbound peers:
 
 ```ini
 [stamps]
-  generate_stamps = yes
+  stamp_destinations = yes
+  stamp_prs = yes
   enforce_stamps = yes
-  # destination_stamp_cost = 12
+  # Optional fractional cost tuning (defaults shown):
+  # destination_cost = 23.5
+  # destination_value = 25.0
+  # pr_cost = 15.8
+  # lr_cost = 12.5
 ```
 
 :::note[Interoperability tradeoff]
-Setting `enforce_stamps = yes` drops announces and path requests from older clients that do not generate network stamps. Test on a staging interface before enabling on a general community hub.
+Setting `enforce_stamps = yes` drops announces, path requests, and link requests from pre-1.6 clients that do not attach network stamps. Test on a staging interface before enabling on a general community hub.
 :::
 
 ### Private/group access control (IFAC)
@@ -269,7 +275,7 @@ rnpath-rs -p <remote_transport_id_hash>
 
   # Subscribe to blackhole lists published by transport identities you trust
   blackhole_sources = <trusted_transport_hash_1>, <trusted_transport_hash_2>
-  blackhole_update_interval = 3600
+  blackhole_update_interval = 60     # MINUTES (default 60 = 1 hour, minimum 2)
 ```
 
 Only add transport hashes to `blackhole_sources` whose operators you trust — a subscribed source can cause your node to drop traffic for any identity it lists.

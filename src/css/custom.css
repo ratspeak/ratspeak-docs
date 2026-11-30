@@ -103,6 +103,7 @@ html[data-rs-section='tutorials'] .rs-nav a[data-section='tutorials']{text-decor
   .navbar-sidebar__brand{background:var(--band);height:var(--ifm-navbar-height);padding:0 16px;box-shadow:none;gap:10px}
   .navbar-sidebar__brand .navbar__brand{flex:1 1 auto;min-width:0}
   .navbar-sidebar__close{color:var(--on-band);width:40px;height:40px;display:grid;place-items:center;margin-left:8px}
+  .navbar-sidebar__close svg g{stroke:currentColor}
   .navbar-sidebar__items{flex-direction:column;height:calc(100% - 64px);overflow-y:auto;transform:none!important;width:var(--ifm-navbar-sidebar-width)}
   .navbar-sidebar__item{flex:0 0 auto;height:auto;overflow:visible;padding:16px;width:100%}
   .navbar-sidebar__item+.navbar-sidebar__item{border-top:1px solid var(--line)}

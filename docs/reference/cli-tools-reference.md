@@ -189,7 +189,10 @@ lxmd-rs --remote <remote_pn_hash> --identity ~/.rsReticulum/admin_id --status
 lxmd-rs --remote <remote_pn_hash> --identity ~/.rsReticulum/admin_id --peers
 
 # Send a quick LXMF message (useful for operator health-check alerts)
-lxmd-rs --send <recipient_lxmf_hash> --title "Host Alert" --message "Disk usage > 90%"
+lxmd-rs --send <recipient_lxmf_hash> "Host Alert: Disk usage > 90%"
+
+# Send from a UTF-8 file with explicit direct delivery
+lxmd-rs --send <recipient_lxmf_hash> --send-file /tmp/alert.txt --send-method direct
 ```
 
 :::tip[Shared-instance RPC permissions]

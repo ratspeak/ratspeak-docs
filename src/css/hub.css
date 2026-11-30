@@ -16,6 +16,8 @@
 .hub-search .navbar__search .navbar__search-input:focus{border-color:var(--on-band);box-shadow:inset 0 0 0 1px var(--on-band)}
 .hub-search .navbar__search .navbar__search-input:focus-visible{outline-color:#edff9c}
 .hub-search [class*='searchIcon_']{left:18px;width:20px;height:20px;color:var(--on-band-muted)}
+.hub-search [class*='searchClearButton_']{color:var(--on-band-muted)}
+.hub-search [class*='searchClearButton_']:hover{color:var(--on-band)}
 .hub-search [class*='searchHintContainer_']{right:14px}
 .hub-search [class*='searchHint_']{color:var(--on-band-muted)}
 
