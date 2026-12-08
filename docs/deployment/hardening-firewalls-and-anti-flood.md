@@ -214,9 +214,7 @@ Use `[filter]` to drop deep-hop noise or unwanted destination aspects before the
   # allowed_types = lxmf.delivery, lxmf.propagation
 ```
 
-:::warning[`hop_limiter` lives in `[filter]`, not `[reticulum]`]
-`rnsd-rs` reads the global `hop_limiter` **only** from `[filter]`. Placing it under `[reticulum]` has no effect and logs nothing. In `rsReticulum 1.5.1+`, you can also set a per-interface `hop_limiter` inside an interface block, and place destination aspect lists in `known_types` / `flagged_types` files inside your config directory (one aspect per line).
-:::
+`hop_limiter` in `[filter]` drops packets that have travelled that many hops or more. In `rsReticulum 1.5.1+`, an interface block can also set its own `hop_limiter`, and destination aspect lists can live in `known_types` / `flagged_types` files in your config directory, one aspect per line.
 
 ### Network stamps (`[stamps]`)
 
