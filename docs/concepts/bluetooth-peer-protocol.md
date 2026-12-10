@@ -82,8 +82,6 @@ A packet goes as a single unframed frame when both of these are true:
 - it fits in one write;
 - its first byte is not `0x01`, `0x02`, or `0x03`.
 
-Ratspeak sends unframed packets up to the write capacity minus 3 bytes. A sender may use the full capacity.
-
 A Reticulum packet's first byte is its flags byte, and most packets have flags outside `0x01`–`0x03`, so most small packets go unframed. A packet whose first byte is `0x01`–`0x03` always gets a fragment header, even when it is short. Examples are a plain announce (`0x01`) and a Link request (`0x02`). The header keeps the packet from being read as a fragment.
 
 ### Fragment header
@@ -116,16 +114,14 @@ A set always has at least two fragments, starting with START and ending with END
 
 ### Receiving
 
-For each frame:
+Ratspeak keeps one packet in progress for each connected device and each direction. Frames a device writes to RX are never joined with notifications received from that same device. For each frame:
 
 1. **Ignore** an empty frame or a frame that is the single byte `0x00`.
-2. **A whole packet:** a frame with no valid header (see the table above) is one complete packet. That includes any frame shorter than 5 bytes, and any frame whose first byte isn't `0x01`–`0x03`.
-3. **START** opens a set for its `total`, replacing any unfinished set with the same `total`.
-4. **CONTINUE or END** fills its slot in the open set with the same `total`. If no such set is open, Ratspeak treats the frame as a whole packet, so a sender must never rely on a missing START.
-5. **Completion:** a set is complete when its END arrives and every slot is filled. The payloads, joined in `seq` order, are the packet.
-6. **Timeout:** an unfinished set is dropped 30 seconds after its START.
-
-Ratspeak keeps separate sets for each connected device and each direction. Frames a device writes to RX are never joined with notifications received from that same device.
+2. **A whole packet:** a frame with no valid header (see the table above) is one complete packet, and it ends any packet in progress. That includes any frame shorter than 5 bytes, and any frame whose first byte isn't `0x01`–`0x03`.
+3. **START** always begins a new packet, dropping any packet in progress.
+4. **CONTINUE or END** must continue the packet in progress: the same `total`, and the next `seq`. Anything else drops the packet in progress, and Ratspeak treats the frame as a whole packet, so a sender must never rely on a missing START.
+5. **Completion:** the packet is complete when its END arrives in order. The payloads, joined in order, are the packet.
+6. **Limits:** a packet in progress is dropped 30 seconds after its START, or once it passes 1,000 bytes (twice the interface MTU).
 
 ### Examples
 
