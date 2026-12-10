@@ -92,6 +92,7 @@ const sidebars = {
         'concepts/cryptography-and-protection',
         'concepts/stamps-ingress-and-blackholes',
         'concepts/protocol-interoperability',
+        'concepts/bluetooth-peer-protocol',
       ],
     },
     {

@@ -36,7 +36,7 @@ Continuous cross-platform interoperability results between Rust and Python nodes
 
 - **`ifac_size` units (`rsReticulum 1.5.0+`):** `ifac_size` in INI configs is now in **bits** (matching Python Reticulum; e.g. `128` = 16 bytes). Earlier `rsReticulum 1.3.x` configs used bytes — convert them with `rnsd-rs config ifac-units`.
 - **SQLite state stores (`1.5.0+`):** `rsReticulum` (`storage/known_destinations.db`, `storage/cache/announces.db`) and `rsLXMF` (`storage/lxmf/state.db`) use the same SQLite persistence formats as Python Reticulum 1.6.x and LXMF 1.3.x.
-- **Bluetooth Peer UUID (`Ratspeak 1.1.0+`):** The BLE Peer GATT service UUID changed in Ratspeak `1.1.0` (`13370001-c7cb-4de2-98de-5d87fa06443d`). Both devices must run `1.1.0+` to discover each other over Bluetooth Peer.
+- **Bluetooth Peer UUID (`Ratspeak 1.1.0+`):** The BLE Peer GATT service UUID changed in Ratspeak `1.1.0` (`13370001-c7cb-4de2-98de-5d87fa06443d`). Both devices must run `1.1.0+` to discover each other over Bluetooth Peer. The wire protocol is in [Bluetooth Peer protocol](bluetooth-peer-protocol.md).
 - **LXMF MessagePack fields (`set_msgpack_field`):** Structured fields (`0xFB`/`0xFD` for LRGP, `FIELD_TICKET`, `FIELD_REACTION`, `FIELD_RESULTS`) must be encoded as native MessagePack types rather than binary byte blobs to interoperate with Python LXMF.
 
 ## Intentional operational differences
