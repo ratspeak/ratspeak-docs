@@ -61,6 +61,52 @@ The interface can carry announces, links, resources and LXMF traffic. When a des
 
 **Linux:** BlueZ must be running, the user must be allowed to access it, and the adapter must support LE advertising and a local GATT server. Some BlueZ configurations need experimental features for the server path. Use your distribution's guidance and the exact reported error before changing service configuration. Scanning success alone does not establish advertising support.
 
+### Without the app: `rnsd-rs`
+
+rsReticulum 1.5.3 and later can run Bluetooth Peer from the config file, so a Raspberry Pi or a server joins nearby phones' Bluetooth mesh with no app. Use a release archive (each is built with Bluetooth), or build with `cargo build --release --locked -p rns-tools --features ble`.
+
+```ini
+[interfaces]
+  [[Bluetooth Peer]]
+    type = BLEPeerInterface
+    enabled = yes
+```
+
+The defaults are those of the app: Gateway mode, both roles, at most seven outgoing links. Only one `BLEPeerInterface` can be enabled per process. [Configuration reference](../reference/configuration-reference.md#interface-specific-keys) lists the keys. `rnstatus-rs` shows it as `BLEPeerInterface[Bluetooth Peer]` with its peer count, and the log shows connects, disconnects and Bluetooth state at the default log level. Peers learn each other's identities from signed announces, as in the app.
+
+A build without Bluetooth refuses to start with an enabled `BLEPeerInterface`, rather than skipping it.
+
+**Linux.** The archives need `libdbus-1` installed (`apt install libdbus-1-3`; most desktop and Raspberry Pi OS images already have it). Debian 12, Ubuntu 24.04 and Raspberry Pi OS (bookworm) ship BlueZ 5.66 to 5.72 with a D-Bus policy that lets any local user use BlueZ, so a service account needs no `bluetooth` group membership. If the radio is off when `rnsd-rs` starts, it switches it on; if someone switches the radio off while it runs, it reports **Bluetooth is off** and waits for it to come back on. A radio blocked with `rfkill` cannot be switched on this way. On a machine with more than one adapter, `adapter = hci1` picks one; otherwise `hci0` is used.
+
+Use the systemd unit from [VPS & public backbone](../deployment/vps-and-backbone.md#3-create-the-systemd-service), with Bluetooth added to its `[Unit]` section so the daemon starts after BlueZ:
+
+```ini
+[Unit]
+Description=Reticulum Transport Daemon (rnsd-rs)
+After=network-online.target bluetooth.service
+Wants=network-online.target bluetooth.service
+```
+
+**macOS.** CoreBluetooth asks for permission the first time Bluetooth Peer starts. Run from Terminal, the prompt names the terminal app; run by launchd, it names `rnsd-rs`, whose usage text is built into the binary. A launch agent in `~/Library/LaunchAgents/org.example.rnsd-rs.plist` keeps it running in your login session:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>org.example.rnsd-rs</string>
+  <key>ProgramArguments</key>
+  <array><string>/usr/local/bin/rnsd-rs</string><string>--service</string></array>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><dict><key>SuccessfulExit</key><false/></dict>
+</dict></plist>
+```
+
+Load it with `launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/org.example.rnsd-rs.plist`.
+
+**Windows.** `rnsd-rs` is not a packaged app, so it connects out to devices that advertise and reports once that it can't advertise itself.
+
+**Ratspeak Core.** When Core's Reticulum config has a `BLEPeerInterface` section, the **Bluetooth Peer** switch turns that section on and off, with its settings, instead of starting its own interface. Core never starts the section by itself at launch.
+
 ### Use cases vs. LoRa
 
 Use Bluetooth Peer for nearby devices without a shared LAN. Use an RNode when the radio path is needed to reach beyond those devices. Both can be enabled, but test the actual route and failure behavior before depending on a mixed network.
@@ -75,6 +121,6 @@ A radio's TCP endpoint must be reachable from the phone and should be protected 
 
 Range, throughput, latency and battery use depend on the adapters, placement, interference, OS and foreground/background state. Test with the devices close together first, then test the intended location. A connection can be slower or less reliable than its nominal BLE data rate suggests.
 
-The bundled Bluetooth Peer implementation caps its peer set at **seven**. That is a software limit, not a promise that a phone can sustain seven useful simultaneous connections. Scanning, advertising and active traffic also consume power.
+Bluetooth Peer connects out to at most **seven** devices by default (`max_peers` changes it for a configured interface); devices that connect to it count separately. That is a software limit, not a promise that a phone can sustain seven useful simultaneous connections. Scanning, advertising and active traffic also consume power.
 
 Use the Bluetooth Peer status in **Network** and its events in **Activity** to narrow a failure. Its card says **Bluetooth is off**, **Bluetooth permission needed**, **Not available on this device**, or **On · others can’t find this device** when one of those applies. **Nobody found yet** can mean no discovered peer, a missing permission, an unavailable advertising role, a peer on an incompatible version or another connection problem. Include those states and the exact error in a report; do not assume every scan failure is a stale bond.

@@ -10,7 +10,7 @@ The current release is [**1.5.0**](https://github.com/ratspeak/rsReticulum/relea
 
 ## For node operators
 
-The release provides macOS, Linux x86-64, and Windows x86-64 archives of the eight core tools, from `rnsd-rs` to `rnodeconf-rs`. The other tools in the table come from a [source build](../reference/building-from-source.md#build-rsreticulum). Follow [Infrastructure and ops](../deployment/infrastructure-and-ops.md) for a running transport node. A listening socket alone does not enable forwarding.
+The release provides macOS, Linux x86-64, and Windows x86-64 archives (from 1.5.3, also Linux arm64, and all with Bluetooth) of the eight core tools, from `rnsd-rs` to `rnodeconf-rs`. The other tools in the table come from a [source build](../reference/building-from-source.md#build-rsreticulum). Follow [Infrastructure and ops](../deployment/infrastructure-and-ops.md) for a running transport node. A listening socket alone does not enable forwarding.
 
 | Tool | Purpose |
 |---|---|
@@ -69,7 +69,9 @@ An embedded runtime can own interfaces itself or join a shared instance. Shared-
 
 ## Interfaces and platform limits
 
-Available families include TCP client/server, UDP, AutoInterface, Backbone, I2P/SAM, serial/HDLC, KISS, AX.25 KISS, Pipe, RNode, and local sharing. BLE and Android USB paths have feature and target requirements. A driver existing in the library does not establish that every binary or app exposes it.
+Available families include TCP client/server, UDP, AutoInterface, Backbone, I2P/SAM, serial/HDLC, KISS, AX.25 KISS, Pipe, RNode, Bluetooth Peer, and local sharing. BLE and Android USB paths have feature and target requirements (the `ble` feature on `rns-runtime`, `rns-interface` and `rns-tools`). A driver existing in the library does not establish that every binary or app exposes it.
+
+From 1.5.3 a `BLEPeerInterface` section runs Bluetooth Peer from the config. An embedder that wants its events sets `reticulum::set_ble_peer_runtime_options` before `init`, and can switch the configured interface with `ReticulumHandle::set_ble_peer_enabled`. On macOS, CoreBluetooth calls back on the main run loop: a command-line program runs its work through `rns_interface::main_thread::run_beside_main_loop`, as `rnsd-rs` does, and needs a Bluetooth usage description in its binary or bundle.
 
 See [Network interfaces](../networking/interfaces-overview-and-design.md) for setup boundaries, platform roles, and configuration examples. Capacity and radio performance depend on the deployment; Backbone has no fixed connection-count promise here.
 

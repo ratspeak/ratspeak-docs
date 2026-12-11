@@ -109,6 +109,7 @@ rnsd-rs --config ~/.rsReticulum config ifac-units --interface "Friend group" --s
 | **`RNodeInterface` / `RNodeMultiInterface`** | `port` (serial path or `tcp://host:port`), `frequency`, `bandwidth`, `txpower`, `spreadingfactor`, `codingrate`, `airtime_limit_short`, `airtime_limit_long` (`vport` and `flow_control` per sub-interface on `RNodeMultiInterface`). |
 | **`SerialInterface` / `KISSInterface` / `AX25KISSInterface`** | `port`, `speed` (`9600`), `databits` (`8`), `parity` (`none`), `stopbits` (`1`); KISS adds `preamble`, `txtail`, `persistence`, `slottime`, `id_interval`, `id_callsign`; AX.25 adds `callsign`, `ssid`. |
 | **`PipeInterface`** | `command` (executable + args, no shell expansion), `respawn_delay` (`5` s). |
+| **`BLEPeerInterface`** *(rsReticulum only, 1.5.3+, builds with Bluetooth)* | `advertise` (`yes`: run the GATT server), `connect` (`yes`: scan and connect out; not both off), `max_peers` (`7`, 1–64 outgoing links), `min_rssi` (dBm, −127 to 0; unset: −85 on phones and Macs, none on Linux and Windows), `adapter` (Linux, e.g. `hci1`). Mode defaults to `gateway`. One per process. See [Bluetooth interfaces](../networking/bluetooth-interfaces.md#without-the-app-rnsd-rs). |
 
 ### Discovery keys \{#discovery-keys}
 | Key | Description |
