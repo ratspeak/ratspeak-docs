@@ -5,7 +5,7 @@ sidebar_label: Handheld use and recovery
 
 # Handheld use and recovery
 
-This guide covers **Ratspeak Handheld v2.3.5 beta** on T-Deck Plus, T-Pager (SX1262),
+This guide covers **Ratspeak Handheld v2.4.0 beta** on T-Deck Plus, T-Pager (SX1262),
 Cardputer Adv and ThinkNode M9. Cardputer needs Cap LoRa-1262 for LoRa.
 Use Standalone mode to send encrypted messages over LoRa or WiFi without a phone.
 
@@ -22,13 +22,20 @@ trying again.
 | Status | Meaning |
 | --- | --- |
 | `queued` / `sending` | Waiting to send, or sending is in progress. |
+| `stamping` | The device is making a stamp the recipient or Offline Inbox asks for. |
 | `sent` | Transmission has started; receipt is not yet confirmed. |
 | `delivered` | The recipient confirmed delivery. This is not a read receipt. |
 | `unconfirmed` | No delivery confirmation arrived in time. The recipient may still have received it. |
 | `failed` | The send could not complete. Check the connection and any displayed error before resending. |
+| `not sent` | You stopped the send with **Stop sending**. **Retry delivery** sends it again. |
+| `in inbox` | An Offline Inbox accepted the message. The recipient collects it later. |
 
-A brief failure to refresh a delivery status keeps its last known label. If the
-problem persists, a separate retry action appears outside the message bubble.
+The chat list shows the same statuses in capitals, such as **IN INBOX**.
+
+**Retry delivery** in a message's actions sends a text or voice message again
+after it failed, stayed unconfirmed, or was stopped. A brief failure to refresh a
+delivery status keeps its last known label. If the problem persists, a separate
+retry action appears outside the message bubble.
 
 Use the chat list's navigation arrows to move through conversations. Previews
 update automatically; recently opened conversations reuse their loaded history.
@@ -73,25 +80,45 @@ the app uses Opus, which these handhelds cannot play. Existing recordings retain
 their original format. ThinkNode M9 has no supported audio hardware. Live
 handheld calls and Hub/channel access are unavailable in this release.
 
-## Propagation
+## Offline Inbox
 
-**Settings → Propagation** enables delivery through propagation nodes and
-retrieval of messages stored while you were offline.
+An Offline Inbox holds messages while the recipient is away, until they collect
+them. In **Settings → Offline Inbox**, turn **Offline Inbox** on to send through
+one and to collect messages held for you. It is off by default.
 
-- **AUTO** node selection chooses an available candidate from discovered nodes.
-- **MANUAL** lets you enter an address or choose a discovered node. The selected
-  address stays fixed even if that node becomes unreachable; replace or clear it
-  in the same settings.
-- **AUTO: direct first** tries direct delivery before using propagation when
-  appropriate. **ALWAYS: relay only** requires a propagation node and does not
-  silently fall back to direct delivery if it is unavailable.
+- **Inbox pick AUTO** chooses a usable discovered inbox, preferring WiFi/TCP
+  when available.
+- **Inbox pick MANUAL** offers address entry or a list of discovered inboxes. The
+  chosen address stays pinned while it is offline, and is kept through AUTO, OFF,
+  and restarts. Use **Choose / replace inbox** or **Clear manual inbox** to change it.
+- **Delivery AUTO: direct first** tries direct delivery first and uses the inbox after a
+  network failure. **ALWAYS: Offline Inbox only** (**ALWAYS: inbox only** on
+  Cardputer) sends every message through the selected inbox. If that inbox can't
+  be reached, the message shows **INBOX UNAVAILABLE**.
+- **Sync now** collects your messages. Automatic checks run about every five
+  minutes on WiFi/TCP and every thirty minutes on LoRa.
 
-**Selected** identifies the automatic candidate, not a confirmed connection.
-Use **Sync now** to check the selected node for incoming messages. A node accepting
-an outgoing message is not confirmation that its recipient has received it.
-If a send is unconfirmed, it may have reached the node; check its status before
-retrying. Connection availability, node policy, and proof-of-work requirements
-can affect how quickly propagation completes.
+**IN INBOX** means the Offline Inbox accepted the message; it does not mean the
+recipient has received it. A message keeps the delivery choice it was created
+with, even if settings change. Turning Offline Inbox off pauses pending inbox
+work. Downloaded messages are saved on the device before the inbox is asked to
+delete them. An inbox reply that is too large for the device, or compressed,
+shows **REPLY UNSUPPORTED** and leaves the messages in the inbox.
+
+### Stamps for the inbox
+
+Each Offline Inbox asks senders for a [stamp](../concepts/stamps-ingress-and-blackholes.md#how-stamps-work)
+at a cost it sets, 22.5 by default. Before a message goes to an
+inbox, the handheld makes that stamp and the message shows **stamping**. At
+22.5 this takes about a minute on average, and each step up in cost doubles the
+work.
+
+- **Message actions** shows how long the stamp has been working, such as
+  **Stamping for the Offline Inbox · 0:42 so far**.
+- **Stop sending** ends the work and keeps the message as **NOT SENT**.
+  **Retry delivery** sends it again.
+- Each stamp has a time limit that grows with the cost, from 10 to 30 minutes.
+  A stamp that isn't found in time shows **STAMP FAILED**; Retry delivery starts again.
 
 ## Message dates
 
@@ -140,9 +167,22 @@ access. WiFi client and hotspot modes are alternatives.
 **Auto Announce** can be set to **OFF**, or 30–360 minutes in five-minute steps.
 Manual **Announce** remains available when automatic announcements are off.
 
+Announces, path requests, and links carry the [stamps](../concepts/stamps-ingress-and-blackholes.md#how-stamps-work)
+that Reticulum 1.6.2 networks ask for. The device makes its announce stamp once
+and keeps it. Installing or updating with the
+[web flasher](https://ratspeak.org/download.html) makes it in your browser,
+usually in a few seconds, so the first announce goes out right away; your private
+key stays on the device. Installed another way, such as with esptool or
+Launcher, the device makes the stamp itself and holds its first announce until
+it is ready, which takes several minutes. **Settings → Identity → Stamps** shows **Finding** or
+**Ready**.
+
+Link keys are made so a device can't be recognized from them. Keys and
+encryption draw on a strong source of randomness, even with WiFi off.
+
 Wait for settings to finish saving and follow any restart prompt. Standalone
 uses LoRa and WiFi; USB/BLE radio connections use **RNode** mode on T-Deck,
-T-Pager and Cardputer. M9 has no RNode image in v2.3.5.
+T-Pager and Cardputer. M9 has no RNode image in v2.4.0.
 
 ## Storage and SD cards \{#internal-flash-sd-copies-and-deletion}
 An SD card is optional for messaging. Identity and settings are stored in internal
@@ -151,10 +191,13 @@ flash, so copying the SD card alone is not a complete backup. Follow the
 before replacing firmware or erasing a device.
 
 In **Settings → Storage**, **Initialize & Restart** prepares Ratspeak's files
-on the card. The SD erase action removes Ratspeak's data under `/ratdeck` on
-T-Deck, `/ratpager` on T-Pager, `/ratcom` on Cardputer and `/m9` on M9. Check the
-confirmation before proceeding. Internal data remains and may be copied back
-to the card later. To remove a conversation, delete it from Chats.
+on the card. Ratspeak keeps its SD data in one folder per board: `/ratdeck` on
+T-Deck, `/ratpager` on T-Pager, `/ratcom` on Cardputer, and `/m9` on M9. The SD
+erase action removes that folder. Deleting the folder, on the device or from a
+computer, clears the messages and voice clips stored on the card. The identity,
+settings, and contacts live in the device, not on the card, so they stay. Check
+the confirmation before proceeding. Internal data remains and may be copied
+back to the card later. To remove a conversation, delete it from Chats.
 
 Wait for saves or deletions to finish before switching off or removing the card.
 If a read or deletion fails, keep the data intact and retry before considering a
@@ -181,9 +224,12 @@ the card or rolling.
 Use the device's restart or shutdown controls when available so pending saves can
 finish. Turning off the screen on Cardputer does not shut it down.
 
-**Erase Device / Factory Reset** deletes internal data and Ratspeak's SD files
-if the card is included in the reset. Check the confirmation screen and keep
-power connected until it finishes.
+**Erase Device / Factory Reset** deletes Ratspeak's data from the device, and
+Ratspeak's SD folder if a card is inserted. It clears only Ratspeak's own data:
+on a device set up with bmorcelli's Launcher, Launcher's settings, saved WiFi,
+and other apps' data stay. On 2.3.x under Launcher, a factory reset also clears
+Launcher's settings, so delete the board's SD folder instead, or update to 2.4.0
+first. Check the confirmation screen and keep power connected until it finishes.
 
 If power is lost during a reset, the device opens **Reset recovery**:
 

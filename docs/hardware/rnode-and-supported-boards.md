@@ -11,7 +11,7 @@ Choose hardware based on how you want to use Reticulum:
 - **Standalone handheld:** Sends and receives LXMF messages directly on the device without a phone or computer.
 - **Dual-mode handheld (`Full` package):** Boots a startup launcher letting you switch between **Standalone** and **RNode** on one piece of hardware.
 
-## Handheld comparison (Ratspeak Handheld v2.3.5)
+## Handheld comparison (Ratspeak Handheld v2.4.0)
 
 | Feature | [T-Deck Plus](t-deck-plus.md) | [T-Pager](t-pager.md) | [Cardputer Adv](cardputer-adv.md) | [ThinkNode M9](thinknode-m9.md) |
 |---|---|---|---|---|
@@ -21,11 +21,11 @@ Choose hardware based on how you want to use Reticulum:
 | **Input** | QWERTY + trackball + touch | QWERTY + scroll encoder | Compact QWERTY | QWERTY keyboard |
 | **Flash** | 16 MB | 16 MB | 8 MB | 16 MB |
 | **GPS / GNSS** | Yes | Yes | No | Yes |
-| **Audio / Voice memos** | Yes | Yes | Yes | **No** |
+| **Audio / Voice messages** | Yes | Yes | Yes | **No** |
 | **bmorcelli's Launcher** | Yes | Yes | Yes | No |
 | **Best for** | Best all-around touch + keyboard handheld | Pocketable pager with wide display & wheel | Ultra-compact modular build | Standalone QWERTY with LR1110 |
 
-Download packages from [ratspeak.org/download.html](https://ratspeak.org/download.html) or [GitHub releases v2.3.5](https://github.com/ratspeak/ratspeak-handheld/releases/tag/v2.3.5). Do not flash legacy `rsDeck`, `rsPager`, or `rsCardputer` images with current unified procedures.
+Download packages from [ratspeak.org/download.html](https://ratspeak.org/download.html) or [GitHub releases v2.4.0](https://github.com/ratspeak/ratspeak-handheld/releases/tag/v2.4.0). Do not flash legacy `rsDeck`, `rsPager`, or `rsCardputer` images with current unified procedures.
 
 ## Dedicated RNode boards & transceivers
 

@@ -40,6 +40,9 @@ Attach a suitable LoRa antenna before transmitting. [Back up an existing handhel
 4. Choose **Select USB device** and select the board's serial port.
 5. Select **Install Ratspeak**. Read the device check and any installation notice.
    Keep the cable connected and tab open until the flasher reports completion.
+   After writing, the flasher restarts the T-Deck and shows **Finding stamps…**
+   while your browser makes its announce stamp, usually in a few seconds. If the
+   board comes back on a new port, choose **Finish stamps** and pick it again.
 
    ![Flash complete: 100% written and verified, ready to restart the T-Deck](./img/td_complete.png)
 
@@ -55,8 +58,9 @@ not this procedure.
 
 ## 3. Check the installation
 
-In Standalone, check the name, timezone and radio settings. Announce and exchange
-a message with a known peer. In RNode mode, connect the host and configure its
+In Standalone, check the name, timezone and radio settings. **Settings →
+Identity → Stamps** should read **Ready**. Announce and exchange a message with a
+known peer. In RNode mode, connect the host and configure its
 [RNode interface](/docs/networking/lora-and-rnode); the host supplies the radio
 settings.
 

@@ -1,14 +1,14 @@
 ---
 sidebar_label: ThinkNode M9
-description: Elecrow ThinkNode M9 specs, flashing, keyboard controls, storage, and Standalone-only scope for Ratspeak Handheld v2.3.5.
+description: Elecrow ThinkNode M9 specs, flashing, keyboard controls, storage, and Standalone-only scope for Ratspeak Handheld v2.4.0.
 ---
 
 # Ratspeak for ThinkNode M9
 
-The Elecrow ThinkNode M9 runs [Ratspeak Handheld](https://github.com/ratspeak/ratspeak-handheld). This page describes **Ratspeak Handheld 2.3.5 beta**.
+The Elecrow ThinkNode M9 runs [Ratspeak Handheld](https://github.com/ratspeak/ratspeak-handheld). This page describes **Ratspeak Handheld 2.4.0 beta**.
 
-:::note[Standalone only in v2.3.5]
-ThinkNode M9 ships a **Standalone** image only (`m9-standalone.bin`) in v2.3.5. There is no Full, RNode, or bmorcelli's Launcher image for M9 in this release, and M9 has no supported audio hardware (no voice memos).
+:::note[Standalone only in v2.4.0]
+ThinkNode M9 ships a **Standalone** image only (`m9-standalone.bin`) in v2.4.0. There is no Full, RNode, or bmorcelli's Launcher image for M9 in this release, and M9 has no supported audio hardware (no voice messages).
 :::
 
 ## Hardware
@@ -25,7 +25,7 @@ Attach a suitable LoRa antenna matched to your region's band before powering the
 
 ## Install
 
-Use `m9-standalone.bin` from [Ratspeak Handheld v2.3.5](https://github.com/ratspeak/ratspeak-handheld/releases/tag/v2.3.5):
+Use `m9-standalone.bin` from [Ratspeak Handheld v2.4.0](https://github.com/ratspeak/ratspeak-handheld/releases/tag/v2.4.0):
 
 - **Browser (recommended):** Select **ThinkNode M9** on the [download page](https://ratspeak.org/download.html), choose **Messenger only** (Standalone), and select **Flash in browser** in Chrome or Edge — or upload `m9-standalone.bin` on the [advanced flasher](https://ratspeak.org/flash.html) **Upload** tab.
 - **CLI (`esptool`):** Follow [Flashing firmware](flashing-firmware.md#esptool) at `--baud 115200`.
@@ -37,15 +37,15 @@ Compatible web updates preserve identity, messages, and settings; a factory `esp
 ## Controls & storage
 
 - Navigate conversations with the keyboard; use **up/down** to select messages and **Enter** to open details/actions. Scrolling past the top or bottom loads the next chunk of history.
-- Internal flash stores recent messages on `littlefs`; insert a microSD card for full history and backups under `/m9`:
+- Internal flash stores the identity, settings, contacts, and recent messages. Insert a microSD card for full message history under `/m9`:
 
 | SD path | Purpose |
 |---|---|
-| `/m9/config/user.json` | User configuration |
 | `/m9/messages` | Stored message history |
-| `/m9/contacts` | Saved contacts |
-| `/m9/identity/identity.key` | Active identity key |
+| `/m9/contacts` | Copies of saved contacts |
 | `/m9/identity/import.identity` | Place a 64-byte Reticulum identity file here to import |
+
+Deleting `/m9` clears the messages stored on the card; the identity, settings, and contacts stay on the device. The card is not a complete backup.
 
 See the [Handheld guide](handheld-guide.md) for delivery states, radio presets (**Medium Fast**, EU868 `868.000 MHz`), Wi-Fi bridging, and recovery.
 

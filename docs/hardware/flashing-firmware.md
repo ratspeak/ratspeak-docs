@@ -1,6 +1,6 @@
 ---
 sidebar_label: Flashing & backups
-description: Flash Ratspeak Handheld v2.3.5 or RNode firmware via browser, esptool, bmorcelli's Launcher, or source, and back up/restore flash safely.
+description: Flash Ratspeak Handheld v2.4.0 or RNode firmware via browser, esptool, bmorcelli's Launcher, or source, and back up/restore flash safely.
 ---
 
 import Tabs from '@theme/Tabs';
@@ -8,7 +8,7 @@ import TabItem from '@theme/TabItem';
 
 # Flashing firmware and backups
 
-Install **Ratspeak Handheld v2.3.5 beta** on [T-Deck Plus](t-deck-plus.md), [T-Pager](t-pager.md) (SX1262), [Cardputer Adv](cardputer-adv.md) (requires Cap LoRa-1262), or [ThinkNode M9](thinknode-m9.md), or flash upstream RNode firmware onto a dedicated LoRa board.
+Install **Ratspeak Handheld v2.4.0 beta** on [T-Deck Plus](t-deck-plus.md), [T-Pager](t-pager.md) (SX1262), [Cardputer Adv](cardputer-adv.md) (requires Cap LoRa-1262), or [ThinkNode M9](thinknode-m9.md), or flash upstream RNode firmware onto a dedicated LoRa board.
 
 :::danger[Attach an antenna before transmitting]
 Attach a suitable LoRa antenna before powering the radio. Transmitting without an antenna can permanently damage the RF stage.
@@ -23,7 +23,7 @@ Attach a suitable LoRa antenna before powering the radio. Transmitting without a
 | **Standalone** | Messenger only | On-device LXMF messenger (LoRa/Wi-Fi) | All four (T-Deck, T-Pager, Cardputer, M9) |
 | **RNode** | Radio for your phone or computer | USB/BLE RNode for a host app | T-Deck Plus, T-Pager, Cardputer Adv |
 
-Complete `.bin` filenames: `tdeck-full.bin`, `pager-standalone.bin`, `cardputer-rnode.bin`, `m9-standalone.bin` (from [v2.3.5 releases](https://github.com/ratspeak/ratspeak-handheld/releases/tag/v2.3.5)).
+Complete `.bin` filenames: `tdeck-full.bin`, `pager-standalone.bin`, `cardputer-rnode.bin`, `m9-standalone.bin` (from [v2.4.0 releases](https://github.com/ratspeak/ratspeak-handheld/releases/tag/v2.4.0)).
 
 ## Choose an installation method
 
@@ -37,6 +37,8 @@ Use **Chrome or Edge** on desktop with a USB data cable.
 2. Confirm the version and package (M9 supports Standalone only).
 3. Connect USB and click **Select USB device** (enter [download mode](#recovery-download-mode) if it does not connect).
 4. Click **Install Ratspeak** and keep the tab open until verification completes.
+
+After installing, the flasher restarts the device and shows **Finding stamps…** while your browser makes the device's announce stamp, usually in a few seconds; some computers take up to a minute. Your private key stays on the device. If the board comes back on a new port, choose **Finish stamps** and pick it again. A device installed another way makes its stamp itself, which takes several minutes; see [stamps](handheld-guide.md#network-and-radio-settings).
 
 To flash a local `.bin`, open the [advanced flasher](https://ratspeak.org/flash.html) **Upload** tab and click **Install firmware**.
 
@@ -77,6 +79,7 @@ On T-Deck Plus, T-Pager, and Cardputer Adv (no M9 image), [bmorcelli's Launcher]
 
 - Ratspeak stores data in a separate `littlefs` partition — back it up before resizing or deleting partitions.
 - Switch the device off and on to return to Launcher.
+- A Ratspeak factory reset clears only Ratspeak's data; Launcher's settings, saved Wi-Fi, and other apps' data stay. On 2.3.x, delete the board's SD folder instead of resetting; see [Restart, erase and recovery](handheld-guide.md#restart-erase-and-recovery).
 - If internal storage holds another app's files, Ratspeak prompts before modifying it: **X** keeps it and restarts; **E** + **Enter** erases internal storage (the SD card is untouched).
 
 </TabItem>

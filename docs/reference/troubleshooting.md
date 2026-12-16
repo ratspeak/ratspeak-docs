@@ -147,11 +147,13 @@ Quit all other Ratspeak instances and relaunch.
 ---
 
 ## Ratspeak Handheld \{#ratspeak-handheld}
-For **Ratspeak Handheld 2.3.5 beta**, start with the [Handheld guide](../hardware/handheld-guide.md) and your board's page ([T-Deck Plus](../hardware/t-deck-plus.md), [T-Pager](../hardware/t-pager.md), [Cardputer Adv](../hardware/cardputer-adv.md), or [ThinkNode M9](../hardware/thinknode-m9.md)).
+For **Ratspeak Handheld 2.4.0 beta**, start with the [Handheld guide](../hardware/handheld-guide.md) and your board's page ([T-Deck Plus](../hardware/t-deck-plus.md), [T-Pager](../hardware/t-pager.md), [Cardputer Adv](../hardware/cardputer-adv.md), or [ThinkNode M9](../hardware/thinknode-m9.md)).
 
 - **T-Pager custom frequency:** Open **Settings → Device → Developer Radio Controls**, hold the encoder button to unlock, then edit under **Settings → LoRa → Frequency** ([step-by-step](../hardware/t-pager.md#select-a-frequency-without-touch)).
 - **Cardputer has no LoRa:** Requires the **Cap LoRa-1262** module and matched antenna.
 - **Sent vs. Delivered:** `sent` means transmission started; only a verified proof marks `delivered`.
+- **Not heard after a new install:** Check **Settings → Identity → Stamps**. **Finding** means the device is still making its announce stamp and holds its first announce until it is ready. Installing with the [web flasher](../hardware/flashing-firmware.md#web-flasher) makes the stamp in seconds.
+- **Message stays on `stamping`:** The device is making the stamp an Offline Inbox or recipient asks for. **Message actions** shows how long it has been working; **Stop sending** keeps it as `not sent`, and **Retry delivery** sends it again. See [Offline Inbox](../hardware/handheld-guide.md#offline-inbox).
 - **Save retry / storage warning:** Let pending operations finish and inspect the SD card — do not format just to clear a warning.
 - **Reset recovery at boot:** An interrupted reset paused identity loading; follow [Handheld recovery](../hardware/handheld-guide.md#restart-erase-and-recovery).
 

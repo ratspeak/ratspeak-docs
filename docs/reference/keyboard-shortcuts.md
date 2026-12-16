@@ -24,7 +24,7 @@ description: Consolidated desktop keyboard shortcuts, touch gestures, and Ratspe
 
 ---
 
-## Ratspeak Handheld v2.3.5 controls
+## Ratspeak Handheld v2.4.0 controls
 
 ### LilyGO T-Deck Plus
 - **Navigation:** Touch screen or trackball across the 5 bottom tabs (Home, Chats, Contacts, Peers, Settings).
