@@ -8,7 +8,7 @@ description: Join, read, moderate, and understand the trust model of hub-hosted 
 Channels are shared text conversations hosted by a hub. Unlike private LXMF chats, Channels work like live rooms where multiple participants talk through one hub node.
 
 :::warning[Hubs can read channel messages]
-**The hub operator can read and relay every message sent in a channel.** Private LXMF end-to-end encryption does **not** protect channel messages from the hub or other participants. A private channel's access key restricts joining — it does not make the conversation end-to-end encrypted.
+**The hub operator can read and forward every message sent in a channel.** Private LXMF end-to-end encryption does **not** protect channel messages from the hub or other participants. A private channel's access key restricts joining — it does not make the conversation end-to-end encrypted.
 :::
 
 ## Private LXMF vs. Channels
@@ -34,7 +34,7 @@ flowchart TB
     classDef rsWarn stroke-width:1.5px
 
     A2["<b>Alice</b> — Sends channel message"]
-    H2["<b>Channel Hub</b><br/>Reads &amp; relays room plaintext"]:::rsWarn
+    H2["<b>Channel Hub</b><br/>Reads &amp; forwards room plaintext"]:::rsWarn
     B2["<b>Bob</b>"]
     C2["<b>Carol</b>"]
 

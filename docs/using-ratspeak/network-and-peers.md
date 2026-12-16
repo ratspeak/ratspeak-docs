@@ -5,7 +5,7 @@ description: Inspect peers, manage Connectivity cards, read Activity logs, confi
 
 # Network and peers
 
-Use **Peers** to inspect discovered people and routes. Use **Network** to manage your connections, view live traffic, and inspect **Activity**. For store-and-forward propagation nodes, see [Offline Inbox](offline-inbox.md).
+Use **Peers** to inspect discovered people and routes. Use **Network** to manage your connections, view live traffic, and inspect **Activity**. For messages held while someone is offline, see [Offline Inbox](offline-inbox.md).
 
 ## The Peers view
 

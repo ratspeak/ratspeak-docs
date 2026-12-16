@@ -33,7 +33,7 @@ description: Overview of the nine Ratspeak Settings sections covering messages, 
 ## Network policy
 
 - **Auto-announce & Relay for other devices:** See [Network and peers](network-and-peers.md#transport-mode) (Auto-announce defaults to **1 hour** in 1.1.1; 30 minutes in 1.1.0 and earlier).
-- **Network stamps (both off by default):** **Stamp my announces and path requests** helps nodes requiring stamps forward your traffic (uses a small amount of CPU/battery); **Require stamps from others** drops unstamped traffic from older clients.
+- **Network stamps:** Ratspeak stamps its own announces and path requests, so nodes that require [stamps](../concepts/stamps-ingress-and-blackholes.md#how-stamps-work) forward your traffic. **Require stamps from others** (off by default) drops traffic without stamps; older software doesn't stamp, so it won't be heard.
 - **Links → Link MTU discovery (on by default):** Negotiates larger packet sizes on fast links for quicker transfers.
 - **Reconnect radios (Android):** Reconnects Bluetooth radios automatically when available.
 

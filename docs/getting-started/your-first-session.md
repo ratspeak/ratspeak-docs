@@ -68,7 +68,7 @@ Peer details show the LXMF address and the route: **Direct**, or **Relayed** wit
 3. Enter a short message and send it.
 4. Check its delivery status and ask your test peer to reply.
 
-**Delivered** confirms receipt by the destination. Sending or transmission alone does not. A message **In the Offline Inbox** has been accepted by a propagation node for later pickup; that is not confirmation that the recipient has received it. A message that can't go yet waits and Ratspeak keeps trying for up to 24 hours. See the [delivery states](../using-ratspeak/messaging-and-contacts.md#delivery-states) for retries, failures and offline delivery.
+**Delivered** confirms receipt by the destination. Sending or transmission alone does not. A message **In the Offline Inbox** has been accepted by an Offline Inbox for later pickup; that is not confirmation that the recipient has received it. A message that can't go yet waits and Ratspeak keeps trying for up to 24 hours. See the [delivery states](../using-ratspeak/messaging-and-contacts.md#delivery-states) for retries, failures and offline delivery.
 
 If delivery fails, keep the failed message and check the connection and destination before retrying. Creating another identity is not a network troubleshooting step.
 

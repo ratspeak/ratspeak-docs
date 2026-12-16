@@ -15,7 +15,7 @@ Choose a device to run Ratspeak and a connection to other Reticulum users. A pho
 | Reach peers through the internet | Ratspeak with an Internet/TCP connection |
 | Add LoRa to a phone or computer | Ratspeak and compatible RNode hardware |
 | Carry a self-contained LoRa messenger | Ratspeak Handheld on a supported device |
-| Run a transport or propagation service | `rnsd-rs`, with `lxmd-rs` for LXMF propagation |
+| Run a transport node or an Offline Inbox | `rnsd-rs`, with `lxmd-rs` for an Offline Inbox |
 
 ## Just the Ratspeak desktop app
 
@@ -64,6 +64,6 @@ These services are useful for network operators and are not prerequisites for us
 
 ## What you actually need
 
-For messaging, you need an identity, a working interface and a route to the recipient or an applicable propagation node. Local-network and radio connections can work without internet access. Internet TCP servers require an internet connection. Ratspeak messaging does not require a central account or a public IP address.
+For messaging, you need an identity, a working interface and a route to the recipient or to an Offline Inbox. Local-network and radio connections can work without internet access. Internet TCP servers require an internet connection. Ratspeak messaging does not require a central account or a public IP address.
 
 Continue with [Install and platform setup](install-and-platform-setup.md) or [Your first session](your-first-session.md).

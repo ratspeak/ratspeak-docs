@@ -24,7 +24,7 @@ Use **Messages** for private end-to-end encrypted LXMF conversations and **Conta
 
 Tap **Attach** (**File or image** on desktop; **Camera**, **Video**, **Photos**, or **File** on Android; system picker on iOS). For supported photos, the **Photo size** dialog lets you shrink images before sending over slow links.
 
-Ratspeak defaults to a **1 MB** incoming message and attachment limit (**Settings → General → Limit incoming messages to 1 MB**). Keep files small over LoRa or Offline Inbox links — a file passing your sending check can still exceed the recipient's or propagation node's limit.
+Ratspeak defaults to a **1 MB** incoming message and attachment limit (**Settings → General → Limit incoming messages to 1 MB**). Keep files small over LoRa or Offline Inbox links — a file passing your sending check can still exceed the recipient's or the Offline Inbox's limit.
 
 ## Delivery states \{#delivery-states}
 Every outgoing message displays a mark reporting its observable delivery state:
@@ -34,7 +34,7 @@ Every outgoing message displays a mark reporting its observable delivery state:
 | Clock | **Sending** | Preparing, routing, or transmitting. |
 | One check | **Sent** | Left your node; awaiting delivery proof. |
 | Two checks | **Delivered** | Authenticated delivery proof received from the recipient's destination. |
-| Envelope | **In the Offline Inbox** | Accepted by a propagation node for later pickup (not proof the recipient fetched it yet). |
+| Envelope | **In the Offline Inbox** | Accepted by an Offline Inbox for later pickup (not proof the recipient fetched it yet). |
 | Hourglass | **Waiting to send** | Network unavailable; retries automatically for up to 24 hours (**Try now** / **Stop trying**). |
 | Cross | **Sending cancelled** | Local delivery work stopped (cannot recall packets already transmitted). |
 | — | **Rejected** | The recipient rejected the message. |
@@ -48,7 +48,7 @@ To pick a mode for one message, hold **Send**:
 
 - **Direct:** Encrypted live link with confirmation (best for online peers or larger messages).
 - **Opportunistic:** Single-packet send without link setup (lightweight on slow radios; bounded single-packet size including stamps/fields).
-- **Offline Inbox:** Hand directly to your propagation node for store-and-forward.
+- **Offline Inbox:** Hand directly to your Offline Inbox, which holds it until the recipient collects it.
 - **Paper:** Generate a QR code / `lxm://` link for manual handoff.
 
 With **Keep trying to send** on (**Settings → General**, default on), messages waiting on the network queue in order per recipient for up to 24 hours.

@@ -86,9 +86,9 @@ For a standalone Reticulum client, the corresponding interface is:
 
 ## Add offline delivery or group conversation
 
-For messages to people who are offline, operate or choose an **Offline Inbox** and configure it in the clients. Test by taking a recipient offline, sending through propagation, then reconnecting and fetching the message. The transport daemon alone does not provide this storage.
+For messages to people who are offline, operate or choose an **Offline Inbox** and configure it in the clients. Test by taking a recipient offline, sending through the inbox, then reconnecting and fetching the message. The transport daemon alone does not provide this storage.
 
-For live group conversation, a desktop member can [host a channel hub](hosting-a-channel-hub.md). Tell participants that the hub reads and relays channel content. A private or invite-only channel controls admission; it does not turn channel content into end-to-end encrypted direct messages.
+For live group conversation, a desktop member can [host a channel hub](hosting-a-channel-hub.md). Tell participants that the hub reads and forwards channel content. A private or invite-only channel controls admission; it does not turn channel content into end-to-end encrypted direct messages.
 
 ## Bringing in handhelds (rsDeck/rsCardputer)
 

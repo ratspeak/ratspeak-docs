@@ -26,7 +26,7 @@ For a Ratspeak user, that means a laptop, phone, standalone handheld or server c
 
 **Routing is learned from announces.** There is no DNS zone, DHCP server, certificate authority, central directory, or required account provider. Reachability emerges from announces and transport nodes.
 
-**Private LXMF conversations protect content from transport nodes.** Messages travel encrypted to the recipient, directly or through an Offline Inbox node. Ratspeak Channels are different: each participant connects to a hub that can read room messages. Reticulum also supports unencrypted Plain destinations for local public traffic. See [Cryptography & Protection](cryptography-and-protection.md) for these boundaries.
+**Private LXMF conversations protect content from transport nodes.** Messages travel encrypted to the recipient, directly or through an Offline Inbox. Ratspeak Channels are different: each participant connects to a hub that can read room messages. Reticulum also supports unencrypted Plain destinations for local public traffic. See [Cryptography & Protection](cryptography-and-protection.md) for these boundaries.
 
 **It is designed for scarce links.** Reticulum assumes bandwidth can be tiny, latency can be high, and links can be intermittent. The default packet MTU is 500 bytes. Small packets help on narrow links, but application usability still depends on airtime, loss and the amount of data you send.
 

@@ -6,7 +6,7 @@ sidebar_position: 5
 
 Reticulum is built around cryptographic identities instead of accounts, servers, or certificate authorities. For Ratspeak users, the practical result is that private messages are encrypted to the recipient before they leave the sender, and intermediate transport nodes forward ciphertext.
 
-Ratspeak Channels use encrypted participant-to-hub links, but the hub can read and relay room messages. A private room, password or invite controls access; it does not make the room end-to-end encrypted between participants. See [Messaging & Contacts](../using-ratspeak/messaging-and-contacts.md).
+Ratspeak Channels use encrypted participant-to-hub links, but the hub can read and forward room messages. A private room, password or invite controls access; it does not make the room end-to-end encrypted between participants. See [Messaging & Contacts](../using-ratspeak/messaging-and-contacts.md).
 
 Reticulum also supports **Plain** destinations for direct local public broadcast. Plain destinations are intentionally unencrypted and are not transported over multiple hops. They are not used for private Ratspeak or LXMF messages.
 

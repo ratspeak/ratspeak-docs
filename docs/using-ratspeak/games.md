@@ -30,7 +30,7 @@ On a narrow screen, select a game to open its board. Use the back button to retu
 
 When your contact receives the challenge, they can open it and choose **Accept** or **Decline**. Until they answer, you can choose **Cancel challenge** to withdraw it. Challenges expire after about a day without a response.
 
-Both peers hold their own copy of the game state locally. Each client applies moves to its own board. Transport or Offline Inbox nodes can carry the messages, but do not run the game.
+Both peers hold their own copy of the game state locally. Each client applies moves to its own board. Transport nodes and Offline Inboxes can carry the messages, but do not run the game.
 
 ## Tic-Tac-Toe
 

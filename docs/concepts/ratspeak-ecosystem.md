@@ -6,7 +6,7 @@ sidebar_position: 1
 
 Ratspeak includes the desktop/mobile app, Rust networking and messaging libraries, and handheld firmware. Choose the app or device you want to use first; you do not need to install every layer separately.
 
-For messaging, start with [Choosing Your Setup](../getting-started/choosing-your-setup.md). For an always-on transport or Offline Inbox node, use [Infrastructure & Ops](../deployment/infrastructure-and-ops.md).
+For messaging, start with [Choosing Your Setup](../getting-started/choosing-your-setup.md). For an always-on transport node or Offline Inbox, use [Infrastructure & Ops](../deployment/infrastructure-and-ops.md).
 
 ## How the pieces stack
 
@@ -42,7 +42,7 @@ The table lists current releases; the app builds on the same protocol releases.
 | [rsReticulum](../developers/rsreticulum.md) | Rust networking stack and node tools; release 1.5.0 | [Infrastructure & Ops](../deployment/infrastructure-and-ops.md) |
 | [rsLXMF](../developers/rslxmf.md) | Rust messaging library and `lxmd-rs`; release 1.5.0 | [Offline Inbox (`lxmd-rs`)](../deployment/offline-inbox-lxmd.md) |
 | [rsLXST](../developers/rslxst.md) | Experimental voice component; release 0.4.0 | [Voice & calls](../using-ratspeak/voice-and-calls.md) |
-| [Ratspeak Handheld](../hardware/handheld-guide.md) | Beta firmware 2.3.5; supported modes depend on board | [Flashing firmware](../hardware/flashing-firmware.md) |
+| [Ratspeak Handheld](../hardware/handheld-guide.md) | Beta firmware 2.4.0; supported modes depend on board | [Flashing firmware](../hardware/flashing-firmware.md) |
 | [LRGP](../developers/lrgp.md) | Standalone Rust/Python game protocol implementations | [Games](../using-ratspeak/games.md) |
 | [LXMFace](../developers/lxmface.md) | Avatar library for application developers | [Developers overview](../developers/overview.md) |
 | [Ratkey](../developers/ratkey.md) | Experimental hardware identity work and the desktop PIV integration | [Identity & backups](../using-ratspeak/identity-and-backups.md) |
@@ -51,13 +51,13 @@ Ratspeak 1.1.0 bundles rsReticulum 1.5.0, rsLXMF 1.5.0, and rsLXST 0.4.0, follow
 
 ## For users
 
-The app manages its network and identity through its own UI. A standalone handheld can message without a phone; RNode mode instead makes supported hardware a radio for a host app. M9 has a Standalone image only in handheld 2.3.5.
+The app manages its network and identity through its own UI. A standalone handheld can message without a phone; RNode mode instead makes supported hardware a radio for a host app. M9 has a Standalone image only in handheld 2.4.0.
 
 Ratspeak can exchange LXMF messages with other Reticulum clients such as Sideband and NomadNet when there is a path and both applications support the content being sent. App-specific games, voice or Channels are separate capabilities.
 
 ## For operators
 
-Run `rnsd-rs` with transport enabled to forward for other nodes. Add `lxmd-rs` with propagation enabled to store recipient-encrypted messages for later pickup. A Channels hub is another role: it reads and relays room messages, so do not treat it as an opaque Offline Inbox node.
+Run `rnsd-rs` with transport enabled to forward for other nodes. Add `lxmd-rs` with propagation enabled to store recipient-encrypted messages for later pickup. A Channels hub is another role: it reads and forwards room messages, unlike an Offline Inbox, which can't read what it holds.
 
 ## For developers
 

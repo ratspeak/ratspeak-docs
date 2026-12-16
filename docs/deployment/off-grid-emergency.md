@@ -10,7 +10,7 @@ A local LoRa network can carry short messages where internet or cellular service
 
 Use this pattern for field exercises, remote worksites, expeditions or local preparedness. Keep traffic short: status, meeting points and concise instructions. A radio path that carries text may be unsuitable for attachments, games or live voice.
 
-Agree in advance on who should receive a message, how they acknowledge it and when the sender should use another method. A sent indicator, a discovered peer or a propagation-node receipt is not proof that a person has read the message.
+Agree in advance on who should receive a message, how they acknowledge it and when the sender should use another method. A sent indicator, a discovered peer or an Offline Inbox's acceptance is not proof that a person has read the message.
 
 ## Hardware
 
