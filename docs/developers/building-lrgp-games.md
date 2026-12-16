@@ -5,7 +5,7 @@ description: End-to-end Rust (lrgp-rs) and Python (lrgp-py) tutorial for buildin
 
 # Building games with LRGP
 
-**LRGP** (Lightweight Reticulum Gaming Protocol) carries peer-to-peer turn-based games inside ordinary LXMF messages — no central game server required. Built-in games are **Tic-Tac-Toe**, **Chess**, and **Four in a Row**. Both `lrgp-rs` (Rust, MSRV `1.87+`) and `lrgp-py` (Python `3.8+`) are MIT-licensed and wire-compatible under marker `lrgp.v1`.
+**LRGP** (Lightweight Reticulum Gaming Protocol) carries peer-to-peer turn-based games inside ordinary LXMF messages — no central game server required. Built-in games are **Tic-Tac-Toe**, **Chess**, and **Four in a Row**. Both `lrgp-rs` (Rust, MSRV `1.89+`) and `lrgp-py` (Python `3.8+`) are MIT-licensed and wire-compatible under marker `lrgp.v1`.
 
 ## 1. Session lifecycle & wire contract
 
@@ -44,11 +44,11 @@ Every LRGP action rides inside standard LXMF fields plus a human-readable fallba
 
 ## 2. Rust tutorial (`lrgp-rs`)
 
-Add `lrgp` (tag `v0.4.1`) to `Cargo.toml`:
+Add `lrgp` (tag `v0.4.3`) to `Cargo.toml`:
 
 ```toml
 [dependencies]
-lrgp = { git = "https://github.com/ratspeak/lrgp-rs.git", tag = "v0.4.1" }
+lrgp = { git = "https://github.com/ratspeak/lrgp-rs.git", tag = "v0.4.3" }
 rmpv = "1"
 ```
 

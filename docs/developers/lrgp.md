@@ -6,7 +6,7 @@ sidebar_position: 7
 
 LRGP, the Lightweight Reticulum Gaming Protocol, carries game actions in LXMF messages. Its built-in games are **Tic-Tac-Toe, Chess and Four in a Row**. If you want to play in Ratspeak, use the [Games guide](../using-ratspeak/games.md); the details below are for application and game developers.
 
-The standalone Rust release is [**lrgp-rs 0.4.1**](https://github.com/ratspeak/lrgp-rs/releases/tag/v0.4.1). The Python source package identifies itself as **0.4.0** at the [documented revision](https://github.com/ratspeak/lrgp-py/tree/6b9938342832be6b98eab940ac38679588e02b5e). Package versions are separate from the wire marker, which remains `lrgp.v1`. Ratspeak 1.1.0 pins its own Rust source commit in the app dependency manifest (`release/dependency-set.json`).
+The standalone Rust release is [**lrgp-rs 0.4.3**](https://github.com/ratspeak/lrgp-rs/releases/tag/v0.4.3). The Python source package identifies itself as **0.4.0** at the [documented revision](https://github.com/ratspeak/lrgp-py/tree/6b9938342832be6b98eab940ac38679588e02b5e). Package versions are separate from the wire marker, which remains `lrgp.v1`. Ratspeak 1.1.0 pins its own Rust source commit in the app dependency manifest (`release/dependency-set.json`).
 
 ## Wire format and delivery
 
@@ -22,7 +22,7 @@ The envelope uses five compact keys: game/version (`a`), action (`c`), session (
 
 That is an envelope budget, not a guarantee that the complete signed LXMF message fits one opportunistic packet. Fallback text, fields and other message overhead also count. A host application chooses delivery according to its capabilities and policy. Ratspeak's Auto game actions start with Direct delivery; an eligible terminal failure can use Offline Inbox when configured. The small wire representation still matters on slow links.
 
-For exact encodings and validation, use the [Rust release specification](https://github.com/ratspeak/lrgp-rs/blob/v0.4.1/SPEC.md) and the corresponding implementation's tests.
+For exact encodings and validation, use the [Rust release specification](https://github.com/ratspeak/lrgp-rs/blob/v0.4.3/SPEC.md) and the corresponding implementation's tests.
 
 ## Sessions and validation
 
@@ -44,17 +44,17 @@ A non-LRGP LXMF client can display fallback text such as a move notice, but that
 
 ## Embedding or adding a game
 
-For Rust envelope construction, validation and LXMF embedding, start with **`lrgp::protocol`** and the [API guide](https://github.com/ratspeak/lrgp-rs/blob/v0.4.1/api/README.md). Router, game, session and store APIs remain provisional and module-qualified.
+For Rust envelope construction, validation and LXMF embedding, start with **`lrgp::protocol`** and the [API guide](https://github.com/ratspeak/lrgp-rs/blob/v0.4.3/api/README.md). Router, game, session and store APIs remain provisional and module-qualified.
 
 Implement `GameApp` in Rust or `GameBase` in Python, declare the game's manifest, validate incoming actions and render fallback text. Register the game with the router. A game included in the Rust package's built-in set also belongs in `apps::builtin_games()`.
 
-Use the existing [Rust examples](https://github.com/ratspeak/lrgp-rs/tree/v0.4.1/examples) or [Python examples](https://github.com/ratspeak/lrgp-py/tree/6b9938342832be6b98eab940ac38679588e02b5e/examples) as a starting point. Keep action validation deterministic, stay within the envelope budget and handle retransmission without applying the same move twice.
+Use the existing [Rust examples](https://github.com/ratspeak/lrgp-rs/tree/v0.4.3/examples) or [Python examples](https://github.com/ratspeak/lrgp-py/tree/6b9938342832be6b98eab940ac38679588e02b5e/examples) as a starting point. Keep action validation deterministic, stay within the envelope budget and handle retransmission without applying the same move twice.
 
 For LXMF integration, `pack_lxmf_fields` supplies native MessagePack values. If using the pre-encoded-field helper with `lxmf-core`, install each value with `set_msgpack_field`; `set_field` would encode it as binary data and change the wire representation.
 
 ## Build and license
 
-The Rust crate requires **Rust 1.87+**. From a checkout of standalone v0.4.1:
+The Rust crate requires **Rust 1.89+**. From a checkout of standalone v0.4.3:
 
 ```bash
 cargo test
