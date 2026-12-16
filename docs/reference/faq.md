@@ -27,7 +27,7 @@ Reticulum provides cryptographic identities, mesh routing, and encrypted links a
 Private LXMF messages are end-to-end encrypted for the recipient — transport nodes and Offline Inboxes forward or store sealed blobs without plaintext access (though they can observe timing, sizes, and connection metadata).
 
 :::warning[Channels are not end-to-end encrypted]
-In **Channels**, the hub operator can read and relay messages. Never use a channel when you need private end-to-end encryption.
+In **Channels**, the hub operator can read and forward messages. Never use a channel when you need private end-to-end encryption.
 :::
 
 ### Is Ratspeak anonymous?
@@ -53,8 +53,11 @@ Your identity is a cryptographic keypair deriving your LXMF address. New softwar
 ### What happens if the recipient is offline?
 Automatic delivery tries live delivery first; if that fails and an [Offline Inbox](../using-ratspeak/offline-inbox.md) is configured and reachable, Ratspeak stores the encrypted message there. Otherwise **Keep trying to send** queues retries for up to 24 hours.
 
+### What are stamps?
+A stamp is a small proof of work that a device attaches to announces, path requests, links, and messages to an Offline Inbox. It keeps spam and floods expensive. Ratspeak makes stamps for you: an Offline Inbox asks a stamp cost, and your device makes that stamp before handing a message over. No coins are mined, and stamps are not a currency. See [How stamps work](../concepts/stamps-ingress-and-blackholes.md#how-stamps-work).
+
 ### What is the maximum attachment size?
-Ratspeak's **Limit incoming messages to 1 MB** receiver cap is on by default. Propagation nodes and slow LoRa links impose tighter practical limits — keep radio attachments small and use the photo-resize dialog.
+Ratspeak's **Limit incoming messages to 1 MB** receiver cap is on by default. Offline Inboxes and slow LoRa links impose tighter practical limits — keep radio attachments small and use the photo-resize dialog.
 
 ### Where are my settings stored?
 Preferences, contacts, and message history live in your local SQLite database inside `.ratspeak/`; per-identity Reticulum interface configs live alongside it. See [Where your data lives](../getting-started/install-and-platform-setup.md#where-your-data-lives).

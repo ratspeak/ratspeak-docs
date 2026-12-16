@@ -1,11 +1,32 @@
 ---
 sidebar_label: Stamps, ingress & blackholes
-description: How Reticulum 1.6.x and LXMF 1.3.x resist floods and spam with proof-of-work stamps, ingress control, packet filters, and opt-in blackhole lists.
+description: How stamps work, and how Reticulum 1.6.2 and LXMF 1.3.2 resist floods and spam with proof-of-work stamps, ingress control, packet filters, and opt-in blackhole lists.
 ---
 
 # Stamps, ingress control, and blackholes
 
-Open Reticulum meshes have no central account authority or global gatekeeper. Instead, Reticulum (`1.6.x` / `rsReticulum 1.5.x`) and LXMF (`1.3.x` / `rsLXMF 1.5.x`) layer independent, local defenses so every operator can resist traffic floods and spam without sacrificing decentralization.
+Open Reticulum meshes have no central account authority or global gatekeeper. Instead, Reticulum (`1.6.2` / `rsReticulum 1.6.0`) and LXMF (`1.3.2` / `rsLXMF 1.6.0`) layer independent, local defenses so every operator can resist traffic floods and spam without sacrificing decentralization.
+
+## How stamps work \{#how-stamps-work}
+
+A **stamp** is a small proof of work. To make one, a device hashes the thing it stamps together with a guess, over and over, until a result meets the required **cost**. Checking a stamp takes a single hash. The sender does the work and everyone else checks it cheaply, so spam and floods become expensive while ordinary use stays light.
+
+**Every step up in cost doubles the work.** A cost of 20 takes about 32 times the work of a cost of 15. Costs can be fractional, such as 22.5.
+
+| What is stamped | Cost | When it is made |
+|---|---|---|
+| Announces | Each address announces with a stamp worth 25; nodes ask for at least 23.5 | Once per address, then saved and reused |
+| Path requests | 15.8 | Each time a device asks for a route |
+| Link requests | The cost the destination announces, or 12.5; messaging links ask 3.25 | Each time a link opens |
+| Messages to an [Offline Inbox](../using-ratspeak/offline-inbox.md) | Set by each inbox; 22.5 by default | For each message handed to the inbox |
+| Peering between Offline Inboxes | 23.2 by default; an inbox spends up to 31.5 to peer with another | Once per peer |
+| Messages to a person | Only if the recipient asks; LXMF asks none by default | For each message, unless the sender holds a ticket |
+
+On a phone or computer, stamps are background work you rarely notice. Most take a fraction of a second, and the announce stamp is made once, in seconds, when the address is created.
+
+A microcontroller has a few megabytes of memory and a far slower processor, so the same stamps are real work. Ratspeak's [handhelds](../hardware/handheld-guide.md#offline-inbox) make them on the ESP32-S3's built-in SHA-256 engine. A path-request stamp takes under a second on average, and a stamp for an Offline Inbox at 22.5 about a minute. The [web flasher](../hardware/flashing-firmware.md#web-flasher) makes a handheld's announce stamp in your browser when you install it.
+
+Stamps are not mining. No coins are made, nothing is written to a ledger, and a stamp only fits the announce, request, or message it was made for. Stamps are not a currency and can't be traded.
 
 ## Defense-in-depth pipeline
 
@@ -30,9 +51,9 @@ flowchart TB
 
 A **stamp** is a lightweight Hashcash-style proof-of-work value attached to an announce, path request, link request, or LXMF message. Generating a stamp requires bounded CPU time on the sender; verifying it is a single cheap hash check on every router or recipient.
 
-### Reticulum 1.6.x network stamps (`[stamps]`)
+### Reticulum 1.6.2 network stamps (`[stamps]`)
 
-Network stamps protect transport routers against mass announce floods, path-request storms, and link-request floods. Both costs and values use **fractional floating-point numbers** (`f64` in `rsReticulum 1.5.x`):
+Network stamps protect transport routers against mass announce floods, path-request storms, and link-request floods. Both costs and values use **fractional floating-point numbers** (`f64` in rsReticulum):
 
 | Stamp type | Default inbound cost (`*_cost`) | Default outbound target (`*_value`) | Purpose |
 |---|---:|---:|---|
@@ -40,12 +61,12 @@ Network stamps protect transport routers against mass announce floods, path-requ
 | **Path requests (PR)** | `15.8` | `15.8` | Raises cost of path-request amplification storms |
 | **Link requests (LR)** | `12.5` | *(per destination)* | Protects link responders from handshake floods (`lr_cost`, max `40`) |
 
-Reticulum rolls network stamps out in phases: `1.6.0` (`rsReticulum 1.5.0`) validates stamps and stamps link requests when a destination advertises a cost; `1.6.1` (`rsReticulum 1.5.1`) turns on `stamp_destinations = yes` and `stamp_prs = yes` by default; `enforce_stamps` remains opt-in until `1.6.2` so operators can avoid dropping pre-1.6 peers prematurely.
+Reticulum `1.6.2` (`rsReticulum 1.6.0`) stamps announces and path requests, always stamps link requests, and enforces all three by default: traffic without a stamp that meets its cost is dropped. Announces wait until their stamp is ready. As in Python, the `[stamps]` switches only turn these behaviors on; see [`[stamps]`](../reference/configuration-reference.md#stamps).
 
-### LXMF 1.3.x message & propagation stamps + tickets
+### LXMF 1.3.2 message & propagation stamps + tickets
 
-- **Direct message stamps (`[lxmf] stamp_cost`, default `12`):** Recipients advertise their desired cost in `lxmf.delivery` announces.
-- **Propagation stamps (`propagation_stamp_cost_target = 16.0`, `flexibility = 3.0`, `peering_cost = 18.0`):** Propagation nodes reject under-stamped deposits and throttle misbehaving sync peers for `propagation_stamp_throttle` minutes (minimum `5`).
+- **Direct message stamps:** A recipient can advertise a cost in its `lxmf.delivery` announce; LXMF asks none by default. `lxmd-rs` asks `12` for its own delivery address (`[lxmf] stamp_cost`).
+- **Propagation stamps (`propagation_stamp_cost_target = 22.5`, `propagation_stamp_cost_flexibility = 3.0`, `peering_cost = 23.2`, `remote_peering_cost_max = 31.5`):** Propagation nodes reject deposits stamped below the target minus the flexibility, and throttle misbehaving sync peers for `propagation_stamp_throttle` minutes (minimum `5`). Stamps are made over the message itself, as LXMF 1.3.2 makes them; the older expanded form is still accepted.
 - **Tickets (fast path for known correspondents):** Once two people correspond, a recipient can issue a time-bounded **ticket** that lets the peer bypass LXMF proof-of-work on future messages. Tickets keep first contact expensive for spammers while everyday chats remain instant and battery-friendly (tickets expire and never bypass a local block).
 
 ## 2. Ingress control (`ingress_control`) & rate limits

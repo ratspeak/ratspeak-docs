@@ -38,7 +38,7 @@ sequenceDiagram
 
 At a high level, link establishment works like this:
 
-1. **Link request.** The initiator creates fresh ephemeral key material and sends a Link Request packet to the destination hash.
+1. **Link request.** The initiator creates fresh ephemeral key material and sends a Link Request packet to the destination hash. Since Reticulum 1.6.2, the key itself is the request's [stamp](stamps-ingress-and-blackholes.md#how-stamps-work): the initiator searches for a key that meets the destination's announced link cost, or 12.5 when it announced none.
 2. **Path marking.** Transport nodes that forward the request remember the link ID, which is derived from the request packet.
 3. **Proof.** The destination accepts the request, creates its own ephemeral key material, signs proof material with its destination identity, and sends a proof packet back to the link ID.
 4. **Active link.** Once the proof is verified, both ends can derive the same symmetric key and exchange encrypted packets addressed to the link ID.
@@ -131,25 +131,23 @@ LXMF can deliver a message three ways.
 |------|--------------|----------|
 | **Direct** | Open a Reticulum link to the recipient and send over that encrypted session | Normal conversations, reliable delivery, larger messages |
 | **Opportunistic** | Send a small encrypted message as one Reticulum packet with no link setup and await its packet proof | Tiny notes, alerts, and low-overhead traffic |
-| **Propagated / Offline Inbox** | Store the encrypted message on a propagation node until the recipient asks for it | Offline recipients and delay-tolerant messaging |
+| **Propagated / Offline Inbox** | Store the encrypted message in an Offline Inbox until the recipient asks for it | Offline recipients and delay-tolerant messaging |
 
 The default opportunistic content ceiling is 287 bytes, but title, fields, serialization and stamps reduce the usable text budget. The complete message must fit one encrypted packet. Oversized opportunistic messages use Direct delivery; Direct messages that do not fit a link packet use a resource.
 
-In Ratspeak 1.1.0, **Automatic** uses Opportunistic for ordinary text only when it knows a recipient ratchet and has no reusable active or pending link. Otherwise it uses Direct. Attachments and game traffic use Direct. When Offline Inbox is configured, an eligible failed live delivery can fall back to propagation. **Propagated** means a node accepted the message, not that the recipient has read or received it. The app exposes its current transfer limits; do not use the packet ceiling as a chat length limit.
+In Ratspeak 1.1.0, **Automatic** uses Opportunistic for ordinary text only when it knows a recipient ratchet and has no reusable active or pending link. Otherwise it uses Direct. Attachments and game traffic use Direct. When Offline Inbox is configured, an eligible failed live delivery can fall back to it. **Propagated** means an inbox accepted the message, not that the recipient has read or received it. The app exposes its current transfer limits; do not use the packet ceiling as a chat length limit.
 
-## Propagation Nodes
+## Offline Inboxes \{#propagation-nodes}
 
-A propagation node is a Reticulum node running LXMF propagation software such as `lxmd-rs`. It stores encrypted LXMF blobs for recipients who are offline or not currently reachable. When the recipient comes online, their client asks the propagation node for waiting mail.
+An Offline Inbox is a Reticulum node running LXMF software such as `lxmd-rs` that stores encrypted messages for recipients who are offline or not currently reachable. When the recipient comes online, their client asks the inbox for waiting mail. The technical LXMF term is **propagation node**, the name you will see in Reticulum tools, `lxmd-rs`, and protocol documentation.
 
-Ratspeak's app UI calls this feature **Offline Inbox**. The technical LXMF term is still **propagation node**, so you will see that name in Reticulum tools, `lxmd-rs`, and protocol documentation.
+Offline Inboxes do not need plaintext access to the messages they store. They are useful because they provide availability, not because they are trusted with content.
 
-Propagation nodes do not need plaintext access to the messages they store. They are useful because they provide availability, not because they are trusted with content.
-
-Propagation is also how messaging can feel reliable on a mesh that is not always fully connected. Your recipient does not have to be online at the exact moment you press send, when the sender deposits it at a suitable node and the recipient later syncs from a node that holds it. Storage limits, expiry and node availability still affect pickup.
+They are also how messaging can feel reliable on a mesh that is not always fully connected. Your recipient does not have to be online at the exact moment you press send: the sender deposits the message in a suitable inbox, and the recipient later syncs from an inbox that holds it. Each inbox asks senders for a stamp at a cost it sets. Storage limits, expiry and inbox availability still affect pickup.
 
 ## Stamps and Tickets
 
-LXMF uses **stamps** as proof-of-work against unsolicited traffic. A recipient can publish a stamp cost, and unknown senders must attach enough work for the message to be accepted.
+LXMF uses [**stamps**](stamps-ingress-and-blackholes.md#how-stamps-work) as proof-of-work against unsolicited traffic. A recipient can publish a stamp cost, and unknown senders must attach enough work for the message to be accepted. Offline Inboxes ask a stamp for every message deposited with them.
 
 **Tickets** are the fast path for known correspondents. A recipient can issue a ticket to a sender, letting future messages bypass proof-of-work until the ticket expires.
 

@@ -36,7 +36,7 @@ A reference for the terms used throughout the Ratspeak and Reticulum docs. Read 
 
 **Path Request.** A request for the network to find or refresh a route to a destination hash. Ratspeak exposes this as **Request Path** when a contact is known but not currently reachable.
 
-**Network Stamp.** A proof-of-work value that Reticulum 1.6 attaches to announces, path requests, and link requests, as LXMF does to messages. Nodes check the stamps they receive, but require them only when configured to; see [stamps](../reference/configuration-reference.md#stamps).
+**Network Stamp.** A proof-of-work value that Reticulum attaches to announces, path requests, and link requests, as LXMF does to messages. Since Reticulum 1.6.2, nodes require them by default; see [How stamps work](stamps-ingress-and-blackholes.md#how-stamps-work).
 
 **Hop.** One forwarding step through a transport node. The default maximum announce depth is 128 hops, which is far beyond normal real-world deployments.
 
@@ -94,15 +94,15 @@ A reference for the terms used throughout the Ratspeak and Reticulum docs. Read 
 
 **Opportunistic Delivery.** LXMF sends a small message as one encrypted Reticulum packet without establishing a link. The default LXMF opportunistic content ceiling is 287 bytes, with the usable text budget reduced by title, fields, serialization and stamp overhead. It has no Link session, but the recipient can return an authenticated Reticulum packet proof; no returned proof leaves delivery uncertain.
 
-**Propagated Delivery.** LXMF gives the encrypted message blob to a propagation node, which stores it until the recipient connects and requests waiting mail.
+**Propagated Delivery.** LXMF gives the encrypted message blob to an Offline Inbox, which stores it until the recipient connects and requests waiting mail.
 
 **Automatic delivery.** In Ratspeak 1.1.0, ordinary text can use Opportunistic delivery when a recipient ratchet is known and no reusable link is active or pending; otherwise it uses Direct. Eligible failures can fall back to Offline Inbox when configured.
 
-**Offline Inbox.** Ratspeak's user-facing name for LXMF propagated delivery and propagation-node sync. In Automatic mode, Ratspeak chooses a reachable inbox node; in Manual mode, you pin a specific propagation-node hash.
+**Offline Inbox.** Ratspeak's name for a propagation node: it holds encrypted messages until the recipient collects them. In Automatic mode, Ratspeak chooses a reachable inbox; in Manual mode, you pin a specific inbox address. Each inbox asks senders for a stamp at a cost it sets.
 
-**Propagation Node.** An LXMF daemon, such as `lxmd-rs`, that stores messages for offline recipients. It is a delivery aid, not a trust anchor; message contents remain encrypted to the recipient.
+**Propagation Node.** The LXMF term for an Offline Inbox: a daemon, such as `lxmd-rs`, that stores messages for offline recipients. It is a delivery aid, not a trust anchor; message contents remain encrypted to the recipient.
 
-**Stamp.** A proof-of-work value attached to an LXMF message as spam resistance. Unknown senders may need to spend CPU to produce a stamp that meets the recipient's advertised cost.
+**Stamp.** A small proof of work that keeps spam and floods expensive. A sender makes a stamp to meet a cost, and every step up in cost doubles the work. Announces, path requests, link requests, messages to an Offline Inbox, and messages to recipients who ask for one carry stamps. No coins are mined; see [How stamps work](stamps-ingress-and-blackholes.md#how-stamps-work).
 
 **Ticket.** A per-sender token that lets a trusted correspondent bypass stamp work for future messages. Tickets keep ongoing conversations lightweight after first contact.
 
