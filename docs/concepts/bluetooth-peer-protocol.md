@@ -68,9 +68,9 @@ The largest frame a link can carry is its *write capacity*: the negotiated ATT M
 | Apple, client writes | `maximumWriteValueLength(for: .withoutResponse)`, 20 to 517 bytes |
 | Apple, server notifications | The subscribing device's `maximumUpdateValueLength`, 20 to 517 bytes |
 | Android, client writes | Negotiated MTU minus 3; 20 until negotiation completes |
-| Android, server notifications | The smallest capacity among subscribed devices; 20 if a device's is unknown |
+| Android, server notifications | Each subscribed device's own capacity, 20 to 514 bytes; 20 if unknown |
 | Linux and Windows, client writes | Negotiated MTU minus 3, at most 182; 20 if unknown |
-| Windows, server notifications | The smallest `MaxNotificationSize` among subscribed devices |
+| Windows, server notifications | Each subscribed device's own `MaxNotificationSize`, 20 to 514 bytes; 20 if unknown |
 | Linux, server notifications | The smallest capacity learned from connected devices' writes, at most 182; 182 before any device has written |
 
 The 182-byte desktop ceiling fits an ATT MTU of 185, the smallest a phone usually negotiates.
@@ -114,7 +114,7 @@ A set always has at least two fragments, starting with START and ending with END
 
 ### Receiving
 
-Ratspeak keeps one packet in progress for each connected device and each direction. Frames a device writes to RX are never joined with notifications received from that same device. For each frame:
+Ratspeak (rsReticulum 1.5.3 and later) keeps one packet in progress for each connected device and each direction. Frames a device writes to RX are never joined with notifications received from that same device. For each frame:
 
 1. **Ignore** an empty frame or a frame that is the single byte `0x00`.
 2. **A whole packet:** a frame with no valid header (see the table above) is one complete packet, and it ends any packet in progress. That includes any frame shorter than 5 bytes, and any frame whose first byte isn't `0x01`–`0x03`.
@@ -174,14 +174,14 @@ All Bluetooth Peer connections share one Reticulum interface:
 - **Hardware MTU:** 500 bytes, the Reticulum MTU.
 - **Bitrate figure:** 250 kbit/s.
 - **Announces:** repeated back out the same interface, because peers connected to one device often can't hear each other.
-- **Outgoing packets:** go to every connected device, in both roles. Ratspeak doesn't send a packet back to the device it came from, where it can tell. Linux and Windows builds can't always match a device's two roles, so a device may get its own packet back; Reticulum then drops it as a duplicate.
+- **Outgoing packets:** go to every connected device, in both roles. Ratspeak doesn't send a packet back to the device it came from, where it can tell. Linux builds can't always match a device's two roles, so a device may get its own packet back; Reticulum then drops it as a duplicate.
 
 ## Ratspeak's connection policy
 
 These are Ratspeak's choices, not protocol requirements:
 
-- **Signal floor:** Android and Apple connect only to devices heard at −85 dBm or stronger; Linux and Windows have no floor.
-- **Connection cap:** up to 7 connections that Ratspeak opens itself. Connections other devices open to it are not capped.
+- **Signal floor:** Android and Apple connect only to devices heard at −85 dBm or stronger; Linux and Windows have no floor. `min_rssi` sets it for a configured interface.
+- **Connection cap:** up to 7 connections that Ratspeak opens itself, by default (`max_peers`). Connections other devices open to it are not capped.
 - **Already connected:** Android and Apple don't open a connection to a device that is already connected to them.
 - **Backoff:** a device is skipped for 5 minutes after 3 failed connection attempts, or after 3 connections in a row that each end within 20 seconds.
 - **Scan timing:** scans run every 5 seconds while there is a device to connect to, and every 30 seconds otherwise. On a phone with Ratspeak in the background, they run every 60 seconds.

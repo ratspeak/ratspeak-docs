@@ -76,7 +76,7 @@ The defaults are those of the app: Gateway mode, both roles, at most seven outgo
 
 A build without Bluetooth refuses to start with an enabled `BLEPeerInterface`, rather than skipping it.
 
-**Linux.** The archives need `libdbus-1` installed (`apt install libdbus-1-3`; most desktop and Raspberry Pi OS images already have it). Debian 12, Ubuntu 24.04 and Raspberry Pi OS (bookworm) ship BlueZ 5.66 to 5.72 with a D-Bus policy that lets any local user use BlueZ, so a service account needs no `bluetooth` group membership. If the radio is off when `rnsd-rs` starts, it switches it on; if someone switches the radio off while it runs, it reports **Bluetooth is off** and waits for it to come back on. A radio blocked with `rfkill` cannot be switched on this way. On a machine with more than one adapter, `adapter = hci1` picks one; otherwise `hci0` is used.
+**Linux.** The archives need `libdbus-1` installed (`apt install libdbus-1-3`; most desktop and Raspberry Pi OS images already have it). Debian 12, Ubuntu 24.04 and Raspberry Pi OS (bookworm) ship BlueZ 5.66 to 5.72 with a D-Bus policy that lets any local user use BlueZ, so a service account needs no `bluetooth` group membership. If the radio is off when `rnsd-rs` starts, it switches it on; if someone switches the radio off while it runs, it logs its status as `BluetoothOff` and waits for it to come back on. A radio blocked with `rfkill` cannot be switched on this way. On a machine with more than one adapter, `adapter = hci1` picks one; otherwise it uses `hci0`, or the lowest-numbered adapter if there is no `hci0`.
 
 Use the systemd unit from [VPS & public backbone](../deployment/vps-and-backbone.md#3-create-the-systemd-service), with Bluetooth added to its `[Unit]` section so the daemon starts after BlueZ:
 
@@ -104,8 +104,6 @@ Wants=network-online.target bluetooth.service
 Load it with `launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/org.example.rnsd-rs.plist`.
 
 **Windows.** `rnsd-rs` is not a packaged app, so it connects out to devices that advertise and reports once that it can't advertise itself.
-
-**Ratspeak Core.** When Core's Reticulum config has a `BLEPeerInterface` section, the **Bluetooth Peer** switch turns that section on and off, with its settings, instead of starting its own interface. Core never starts the section by itself at launch.
 
 ### Use cases vs. LoRa
 
