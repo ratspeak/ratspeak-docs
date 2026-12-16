@@ -22,11 +22,11 @@ INI configuration read by `lxmd-rs` from `<config directory>/config` (defaults t
 | `message_storage_limit` | `500` | Disk cap for stored messages, in MB (evicts largest/oldest first when full). |
 | `propagation_message_max_accepted_size` | `256` | Max accepted size per single propagated message, in KB. |
 | `propagation_sync_max_accepted_size` | `10240` | Max accepted transfer size per inbound propagation sync, in KB. |
-| `propagation_stamp_cost_target` | `16.0` | Target PoW stamp cost for messages delivered through this node. |
-| `propagation_stamp_cost_flexibility` | `3.0` | How far below target a message forwarded by another propagation node may be. |
+| `propagation_stamp_cost_target` | `22.5` | [Stamp](../concepts/stamps-ingress-and-blackholes.md#how-stamps-work) cost senders make for each message deposited here (minimum `13`; a lower value is raised to `13`). |
+| `propagation_stamp_cost_flexibility` | `3.0` | How far below the target a deposited or synced message's stamp may fall and still be accepted. |
 | `propagation_stamp_throttle` | `5` | Minutes to throttle a peer delivering under-stamped messages (minimum `5`). |
-| `peering_cost` | `18.0` | Required peering key cost for remote nodes to peer with this node. |
-| `remote_peering_cost_max` | `26.0` | Highest remote peering cost this node will spend CPU to meet. |
+| `peering_cost` | `23.2` | Required peering key cost for remote nodes to peer with this node. |
+| `remote_peering_cost_max` | `31.5` | Highest remote peering cost this node will spend CPU to meet. |
 | `max_peers` | `20` | Max automatically peered propagation nodes. |
 | `prioritise_destinations` | *(none)* | Comma-separated destination hashes kept first when storage fills. |
 | `static_peers` | *(none)* | Comma-separated propagation-node hashes to always peer with. |
@@ -47,7 +47,7 @@ INI configuration read by `lxmd-rs` from `<config directory>/config` (defaults t
 | `display_name` | `Anonymous Peer` | Display name for this LXMF delivery peer. |
 | `announce_at_start` | `no` | Announce the local LXMF delivery destination on startup. |
 | `announce_interval` | *(off)* | Minutes between local LXMF delivery announces. |
-| `stamp_cost` | `12` | Advertised stamp cost for incoming direct messages (minimum `1`, fractional allowed). Enforced only if `[propagation] enforce_stamps = yes`. |
+| `stamp_cost` | `12` | Stamp cost advertised for direct messages to this daemon's own delivery address (minimum `1`, fractional allowed). Enforced only if `[propagation] enforce_stamps = yes`. |
 | `delivery_transfer_max_accepted_size` | `1` | Max accepted direct message transfer size, in KB. |
 | `on_inbound` | *(unset)* | Command executed with the path of each received message file. Treat as security-sensitive. |
 
@@ -71,10 +71,10 @@ Python `lxmd` ignores these `lxmd-rs` extensions:
 
 ## Network stamps and storage
 
-`lxmd-rs` honors `[stamps]` from its attached Reticulum config. State lives in the config directory:
+`lxmd-rs` follows its Reticulum instance's network stamps, which `rsReticulum 1.6.0` enforces by default (see [`[stamps]`](configuration-reference.md#stamps)). Propagation and peering stamps are made over the message itself, as LXMF 1.3.2 makes them; the older expanded form is still accepted. State lives in the config directory:
 
 - `identity` — daemon private key (legacy `.lxmf/identity` fallback supported)
-- `storage/lxmf/state.db` — delivered message IDs, stamp costs, and tickets (SQLite format matching LXMF 1.3.x; one-way import from pre-1.5.0 cache files)
+- `storage/lxmf/state.db` — delivered message IDs, stamp costs, and tickets (SQLite format matching LXMF 1.3.2; one-way import from pre-1.5.0 cache files)
 
 ## Next steps
 

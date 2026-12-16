@@ -5,7 +5,7 @@ description: Configuration reference for standalone rnsd-rs ([reticulum], [stamp
 
 # `rnsd-rs` configuration reference
 
-This reference covers standalone **`rsReticulum 1.5.0+`** (with `1.5.1` additions marked explicitly). For LXMF propagation-node settings, see [`lxmd-rs` config reference](lxmd-configuration.md). For everyday app preferences, see [Settings](../using-ratspeak/settings-and-identity.md).
+This reference covers standalone **`rsReticulum 1.6.0`**, which follows Reticulum 1.6.2. Keys added after 1.5.0 are marked with the release that added them. For LXMF propagation-node settings, see [`lxmd-rs` config reference](lxmd-configuration.md). For everyday app preferences, see [Settings](../using-ratspeak/settings-and-identity.md).
 
 ## Config file locations
 
@@ -17,7 +17,7 @@ This reference covers standalone **`rsReticulum 1.5.0+`** (with `1.5.1` addition
 | Section | Purpose |
 |---|---|
 | `[reticulum]` | Transport forwarding, shared instance, RPC, remote management, discovery, and blackhole sharing. |
-| `[stamps]` | Reticulum 1.6.x network stamp generation and enforcement. |
+| `[stamps]` | Reticulum 1.6.2 network stamp generation and enforcement. |
 | `[filter]` | Destination type filters and global `hop_limiter`. |
 | `[logging]` | `loglevel` `0`–`8` (starter file `4`; unset defaults to `3`, Notice). |
 | `[interfaces]` | One `[[Name]]` sub-block per configured interface. |
@@ -34,13 +34,13 @@ This reference covers standalone **`rsReticulum 1.5.0+`** (with `1.5.1` addition
 | `link_mtu_discovery` | `Yes` | Negotiate larger Link packets on fast paths. |
 | `enable_remote_management` | `No` | Allow remote status/path/blackhole management from listed identities. |
 | `remote_management_allowed` | *(none)* | Comma-separated 32-char identity hashes authorized for remote management. |
-| `static_transport_identity` | `No` | Persist transport identity across restarts even when transport is off (useful on remotely managed leaf nodes). |
+| `static_transport_identity` | `No` | Persist transport identity across restarts even when transport is off (useful on remotely managed leaf nodes). A node with transport off needs it to publish a `discoverable` interface. |
 | `enable_interface_management` | `Yes` | Allow `rnstatus-rs --attach`, `--detach`, and `--reload`. |
 | `respond_to_probes` | `No` | Answer `rnprobe-rs` probes on a transport node's probe destination. |
 | `discover_interfaces` | `No` | Collect discovered interface announces (`rnstatus-rs --discovered`). |
 | `required_discovery_value` | `16` | Minimum discovery stamp value accepted. |
 | `autoconnect_discovered_interfaces` | `0` | Maximum discovered interfaces to auto-connect (`0` disables auto-connect). |
-| `autoconnect_unverified_implementations` | `No` | Allow auto-connecting discovered hubs outside Python RNS 1.5.7+ / rsReticulum 1.5.0+. |
+| `autoconnect_unverified_implementations` | `No` | Allow auto-connecting discovered hubs outside Reticulum 1.6.1+ / rsReticulum 1.6.0+. |
 | `publish_blackhole` | `No` | Publish this node's blackhole list for peer transport hubs to fetch. |
 | `blackhole_sources` | *(none)* | Comma-separated trusted transport hashes to pull blackhole lists from. |
 | `blackhole_update_interval` | `60` min | Minutes between blackhole list refreshes from `blackhole_sources` (minimum `2`). |
@@ -48,18 +48,19 @@ This reference covers standalone **`rsReticulum 1.5.0+`** (with `1.5.1` addition
 
 ## `[stamps]`
 
-Reticulum 1.6.x adds proof-of-work stamps to announces, path requests, and link requests:
+Reticulum 1.6.2 adds proof-of-work [stamps](../concepts/stamps-ingress-and-blackholes.md#how-stamps-work) to announces, path requests, and link requests, and enforces them by default. As in Python, the switches below only turn a behavior on: `no` leaves the default in place.
 
 | Key | Default | Description |
 |---|---|---|
-| `stamp_destinations` / `stamp_prs` | `Yes` / `Yes` *(1.5.1+)* | Stamp outgoing destination announces / path requests (opt-in `No` in `1.5.0` / Reticulum `1.6.0`). |
-| `enforce_stamps` | `No` | Drop announces, PRs, and link requests below required costs (drops pre-1.6 clients). |
-| `always_stamp_lrs` | `No` | Stamp link requests at `lr_cost` even when the destination announced no cost. |
+| `enforce_stamps` | `Yes` | Drop announces, path requests, and link requests whose stamps fall below the required cost. |
+| `stamp_destinations` / `stamp_prs` | `Yes` / `Yes` | Stamp outgoing destination announces / path requests. Announces wait until their stamp is ready. |
+| `always_stamp_lrs` | `Yes` | Stamp link requests at `lr_cost` even when the destination announced no cost. |
 | `destination_cost` / `destination_value` | `23.5` / `25.0` | Required inbound / target outbound announce stamp cost (fractional, max `100`). |
 | `pr_cost` / `pr_value` | `15.8` / `15.8` | Required inbound / target outbound path-request stamp cost. |
 | `lr_cost` | `12.5` | Fallback link-request stamp cost (max `40`). |
 | `lr_stamp_timeout` / `pr_stamp_timeout` | `15` / `15` | Seconds spent generating a link-request or path-request stamp (min `0.02`). |
-| `stamp_workers` | *(auto)* | Worker threads used for network stamp generation. |
+| `max_workers` | *(unset)* | Most threads one stamp search uses (minimum `1`). |
+| `worker_niceness` | `16` | Nice increment for stamp worker threads, `0`–`20` (Linux). |
 
 ## `[filter]`
 
@@ -79,7 +80,7 @@ Uncommenting `# hop_limiter = 16` under `[reticulum]` has **no effect** and logs
 ### Common interface keys \{#common-interface-keys}
 | Key | Description |
 |---|---|
-| `type` | Driver (`BackboneInterface`, `TCPClientInterface`, `TCPServerInterface`, `AutoInterface`, `UDPInterface`, `I2PInterface`, `RNodeInterface`, `RNodeMultiInterface`, `SerialInterface`, `KISSInterface`, `AX25KISSInterface`, `PipeInterface`). |
+| `type` | Driver (`BackboneInterface`, `TCPClientInterface`, `TCPServerInterface`, `AutoInterface`, `UDPInterface`, `I2PInterface`, `RNodeInterface`, `RNodeMultiInterface`, `SerialInterface`, `KISSInterface`, `AX25KISSInterface`, `PipeInterface`, `BLEPeerInterface`). |
 | `enabled` / `interface_enabled` | Must be `yes` / `True` for the interface to start. |
 | `mode` / `interface_mode` | `full` (default), `access_point`, `roaming`, `boundary`, `gateway`. |
 | `network_name` / `passphrase` | IFAC credentials (drops unmatched packets at ingress; separate from E2EE). |
@@ -114,7 +115,7 @@ rnsd-rs --config ~/.rsReticulum config ifac-units --interface "Friend group" --s
 ### Discovery keys \{#discovery-keys}
 | Key | Description |
 |---|---|
-| `discoverable` | `yes` announces this listener or radio for network discovery. |
+| `discoverable` | `yes` announces this listener or radio for network discovery. The node needs `enable_transport = yes` or `static_transport_identity = yes`; otherwise the interface is not published and a warning names it. |
 | `discovery_name` | Human-readable name advertised in discovery. |
 | `reachable_on` | Public IP or hostname clients dial (required for TCP/Backbone discovery). |
 | `announce_interval` | Minutes between discovery announces (default `360`, min `5`). |

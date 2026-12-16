@@ -3,7 +3,7 @@ sidebar_label: Offline Inbox (lxmd-rs)
 description: Deploy an always-on headless LXMF propagation node (Offline Inbox) with lxmd-rs, systemd readiness ordering, and peering controls.
 ---
 
-# Offline Inbox node (`lxmd-rs`)
+# Offline Inbox (`lxmd-rs`)
 
 Run `lxmd-rs` alongside `rnsd-rs` to host a dedicated store-and-forward LXMF propagation node (called **Offline Inbox** in Ratspeak).
 
@@ -29,12 +29,12 @@ Inspect all defaults anytime with `lxmd-rs --exampleconfig`. A solid production 
   propagation_message_max_accepted_size = 256
   propagation_sync_max_accepted_size = 10240
 
-  # Spam & sync controls
-  propagation_stamp_cost_target = 16.0
+  # Spam & sync controls (LXMF 1.3.2 defaults)
+  propagation_stamp_cost_target = 22.5
   propagation_stamp_cost_flexibility = 3.0
   propagation_stamp_throttle = 5
-  peering_cost = 18.0
-  remote_peering_cost_max = 26.0
+  peering_cost = 23.2
+  remote_peering_cost_max = 31.5
   max_peers = 20
   max_inbound_syncs = 3
   sequential_pn_stamp_validation = yes
@@ -50,6 +50,12 @@ Inspect all defaults anytime with `lxmd-rs --exampleconfig`. A solid production 
 [logging]
   loglevel = 4
 ```
+
+### Stamp costs
+
+Every message handed to your inbox carries a [stamp](../concepts/stamps-ingress-and-blackholes.md#how-stamps-work) that the sender's device makes. `propagation_stamp_cost_target` sets its cost, `22.5` by default and at least `13`; `lxmd-rs` accepts stamps down to the target minus `propagation_stamp_cost_flexibility`. Each step up doubles the work for every sender: a phone or computer barely notices `22.5`, while a handheld takes about a minute on average. Other inboxes that peer with yours make a peering key at `peering_cost` (`23.2`), and yours spends up to `remote_peering_cost_max` (`31.5`) to peer with them.
+
+Stamps are enforced without extra settings. `rnsd-rs` 1.6.0 also enforces Reticulum's network stamps by default, so announces, path requests, and link requests to the node need theirs.
 
 ## 3. First test run and Offline Inbox address
 
@@ -109,6 +115,16 @@ lxmd-rs --remote <pn_hash> --identity ~/.rsReticulum/admin_id --sync <peer_pn_ha
 ```
 
 Back up **both** `~/.rsReticulum` and `~/.rsLXMF` (which holds its own `identity`, message store, and `storage/lxmf/state.db`) after stopping the services cleanly.
+
+### Moving an older message store
+
+A message store from before `lxmd-rs` 1.4 needs a one-time offline migration before the node can host. Stop every program that writes the store, including service supervisors and scheduled restarts, then run:
+
+```bash
+lxmd-rs --config ~/.rsLXMF --migrate-propagation-store --propagation-writers-stopped
+```
+
+`--propagation-writers-stopped` confirms that those writers are stopped. The old store is kept aside, and an interrupted run resumes with the same command. See the [propagation store migration guide](https://github.com/ratspeak/rsLXMF/blob/v1.6.0/api/migrations/relay-store-v2.md).
 
 ## Next steps
 

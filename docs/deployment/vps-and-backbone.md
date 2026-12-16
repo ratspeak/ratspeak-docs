@@ -58,6 +58,7 @@ Create `/home/operator/.rsReticulum/config`:
 ```
 
 - Replace `backbone.example.org` with your real public hostname or IP if enabling discovery.
+- A discoverable interface is published only by a node with `enable_transport = yes`, as here, or with `static_transport_identity = yes`. Otherwise `rnsd-rs` logs a warning naming the interface and does not publish it.
 - Keep `mode = gateway` on discoverable listeners (otherwise `rnsd-rs` coerces it to Gateway mode on startup).
 - For a private friend-group hub, omit `discoverable` and add `network_name` + a strong `passphrase` (IFAC).
 
@@ -103,6 +104,8 @@ sudo -u operator tail -n 50 /home/operator/.rsReticulum/logfile
 ```
 
 To verify discovery from a second node, set `discover_interfaces = yes` in `[reticulum]`, restart, and run `rnstatus-rs --discovered` (or `rnstatus-rs -D` for ready-to-paste client configs).
+
+A node with `autoconnect_discovered_interfaces` set connects on its own only to Backbone hubs announced by Reticulum 1.6.1 or later, or rsReticulum 1.6.0 or later, unless it sets `autoconnect_unverified_implementations = yes`. See [`[reticulum]`](../reference/configuration-reference.md#reticulum-block).
 
 ## Next steps
 

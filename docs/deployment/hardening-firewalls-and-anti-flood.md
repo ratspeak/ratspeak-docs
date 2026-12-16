@@ -6,7 +6,7 @@ description: Triage floods and harden rnsd-rs and lxmd-rs servers with BackboneI
 
 # Server hardening, firewalls, and anti-flood
 
-Public Reticulum transport hubs and LXMF propagation nodes are reachable from the internet and from untrusted peers. Use this playbook to diagnose active traffic floods and layer defenses across the OS firewall, TCP/Backbone listener, Reticulum router, and `lxmd-rs` daemon.
+Public Reticulum transport hubs and Offline Inboxes (LXMF propagation nodes) are reachable from the internet and from untrusted peers. Use this playbook to diagnose active traffic floods and layer defenses across the OS firewall, TCP/Backbone listener, Reticulum router, and `lxmd-rs` daemon.
 
 :::note[Version applicability]
 The controls below apply to **standalone `rsReticulum 1.5.0+` and `rsLXMF 1.5.0+`**. Keys added in **`rsReticulum 1.5.1`** (such as `client_limit`, the `blocked_ips` file, and per-interface `hop_limiter`) are marked explicitly.
@@ -218,22 +218,19 @@ Use `[filter]` to drop deep-hop noise or unwanted destination aspects before the
 
 ### Network stamps (`[stamps]`)
 
-Require lightweight proof-of-work on announces, path requests, and link requests to raise the CPU cost of mass floods. In `rsReticulum 1.5.1+` (Reticulum `1.6.1`), `stamp_destinations` and `stamp_prs` are enabled by default; `enforce_stamps` remains opt-in until you choose to require stamps from inbound peers:
+[Stamps](../concepts/stamps-ingress-and-blackholes.md#how-stamps-work) put lightweight proof-of-work on announces, path requests, and link requests to raise the CPU cost of mass floods. `rsReticulum 1.6.0` follows Reticulum `1.6.2`: it stamps its own announces, path requests, and link requests, and drops inbound ones below the required cost, with no `[stamps]` section needed. Tune the costs if you need to:
 
 ```ini
 [stamps]
-  stamp_destinations = yes
-  stamp_prs = yes
-  enforce_stamps = yes
-  # Optional fractional cost tuning (defaults shown):
+  # Fractional cost tuning (defaults shown):
   # destination_cost = 23.5
   # destination_value = 25.0
   # pr_cost = 15.8
   # lr_cost = 12.5
 ```
 
-:::note[Interoperability tradeoff]
-Setting `enforce_stamps = yes` drops announces, path requests, and link requests from pre-1.6 clients that do not attach network stamps. Test on a staging interface before enabling on a general community hub.
+:::note[Interoperability]
+Enforcement drops announces, path requests, and link requests from software older than Reticulum 1.6 that doesn't attach stamps. As in Python, `enforce_stamps = no` does not turn enforcement off.
 :::
 
 ### Private/group access control (IFAC)
@@ -291,12 +288,12 @@ If your `lxmd-rs` Offline Inbox is being flooded with spam messages, oversized p
   propagation_message_max_accepted_size = 256
   propagation_sync_max_accepted_size = 10240
 
-  # Proof-of-work anti-spam
-  propagation_stamp_cost_target = 16.0
+  # Proof-of-work anti-spam (LXMF 1.3.2 defaults; a higher target asks more work from senders)
+  propagation_stamp_cost_target = 22.5
   propagation_stamp_cost_flexibility = 3.0
   propagation_stamp_throttle = 30          # minutes to throttle peers sending low stamps
-  peering_cost = 18.0
-  remote_peering_cost_max = 26.0
+  peering_cost = 23.2
+  remote_peering_cost_max = 31.5
 
   # Concurrency & peering limits
   max_peers = 20
@@ -311,8 +308,8 @@ If your `lxmd-rs` Offline Inbox is being flooded with spam messages, oversized p
 ```
 
 - **`ignored` file:** Place destination hashes (one per line) in `~/.rsLXMF/ignored` to drop messages from known spammers.
-- **`allowed` file:** When `auth_required = yes`, only identity hashes listed in `~/.rsLXMF/allowed` can retrieve messages from this propagation node.
-- **`enforce_stamps = yes` (`lxmd-rs` extension):** Rejects direct inbound LXMF messages to the daemon itself whose stamp falls below `[lxmf] stamp_cost`.
+- **`allowed` file:** When `auth_required = yes`, only identity hashes listed in `~/.rsLXMF/allowed` can retrieve messages from this Offline Inbox.
+- **`[propagation] enforce_stamps = yes` (`lxmd-rs` extension):** Rejects direct inbound LXMF messages to the daemon itself whose stamp falls below `[lxmf] stamp_cost`.
 
 ## Next steps
 
