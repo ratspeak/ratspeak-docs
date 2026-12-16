@@ -5,7 +5,7 @@ description: Deep technical reference for no_std rsReticulumLite, rsLXMFLite, an
 
 # Embedded Lite crates and handheld FFI
 
-Ratspeak's embedded stack brings byte-exact Reticulum and LXMF to memory-constrained microcontrollers with **`no_std`** Rust, **zero heap allocation**, and fixed-capacity tables. Firmware supplies clocks, cryptographic entropy, persistent storage, and radio/TCP I/O.
+Ratspeak's embedded stack brings byte-exact Reticulum and LXMF to memory-constrained microcontrollers with **`no_std`** Rust, allocation-free protocol crates, and fixed-capacity tables. Firmware supplies clocks, cryptographic entropy, persistent storage, and radio/TCP I/O.
 
 ## Architecture & Rust↔C FFI boundary
 
@@ -24,15 +24,17 @@ flowchart TB
 
 ## 1. `rsReticulumLite` (`rns-lite-core`)
 
-`rns-lite-core` is a `no_std`, allocation-free port of `rsReticulum` (MSRV **Rust 1.87+**). It implements packet encoding, signed announces, path discovery, transport forwarding, TCP client tunnel synthesis, Link handshakes, session encryption, proofs, optional IFAC, persistent ratchet/known-destination codecs, and LoRa split framing with airtime limiting and CSMA backoff.
+`rns-lite-core` 0.2.0 is a `no_std`, allocation-free port of `rsReticulum` 1.6.0 (MSRV **Rust 1.87+**). It implements packet encoding, signed announces, path discovery, transport forwarding, TCP client tunnel synthesis, Link handshakes, session encryption, proofs, optional IFAC, persistent ratchet/known-destination codecs, and LoRa split framing with airtime limiting and CSMA backoff. Its `StampPolicy` follows Reticulum 1.6.2: network stamps are generated and enforced by default.
 
 ### Node profiles (`MicroNode`, `SmallNode`, `LiteNode`)
 
 | Profile | Intended hardware | Memory strategy |
 |---|---|---|
-| **`MicroNode`** | Tight internal-RAM targets (e.g., Cardputer Adv) | Fixed small tables, compile-checked at **≤ 32 KB** internal RAM (`profile-micro`). |
-| **`SmallNode`** | PSRAM-backed ESP32-S3 handhelds (T-Deck Plus, T-Pager, ThinkNode M9) | Larger path, announce, and known-destination tables allocated in caller-owned PSRAM (`profile-small`). |
+| **`MicroNode`** | Tight internal-RAM targets | Fixed small tables; tests hold the node to a **33 KiB** budget. Its path-request stamper searches one stamp at a time. |
+| **`SmallNode`** | PSRAM-backed targets | Larger path, announce, and known-destination tables in caller-owned memory. |
 | **`LiteNode<...>`** | Custom MCU integrations | Generic const-sized tables tailored to your exact RAM budget. |
+
+The handheld FFI compiles its own `LiteNode` sizes, one per firmware profile: `profile-small` for T-Deck Plus, T-Pager, and ThinkNode M9, and `profile-micro` for Cardputer Adv.
 
 ### Resource transfer ceiling (3,659 bytes)
 
@@ -72,15 +74,15 @@ fn main() {
 rns-lite-core = { git = "https://github.com/ratspeak/rsReticulumLite.git", rev = "<pinned-commit>" }
 ```
 
-`TRUSTED_REF` pins the exact upstream `rsReticulum` revision used by `./scripts/test-matrix.sh` (host unit tests, ARM/RISC-V bare-metal builds, Clippy, rustdoc, and byte-exact parity tests against full `rsReticulum`).
+`TRUSTED_REF` pins the exact `rsReticulum` revision (currently the 1.6.0 release) used by `./scripts/test-matrix.sh` (host unit tests, ARM/RISC-V bare-metal builds, Clippy, rustdoc, and byte-exact parity tests against full `rsReticulum`).
 
 ## 2. `rsLXMFLite` (`lxmf-lite-core`)
 
-`lxmf-lite-core` is a `no_std`, zero-allocation LXMF codec built on `rns-lite-core` (MSRV **Rust 1.87+**):
+`lxmf-lite-core` 0.2.0 is a `no_std`, zero-allocation LXMF codec built on `rns-lite-core` and ported from `rsLXMF` 1.6.0 (MSRV **Rust 1.87+**). It follows LXMF 1.3.2's stamp and node-announce rules.
 
 - **Zero-alloc field parsing (`LxmfFieldScratch`):** Incoming parsers take a caller-owned **1 KiB `LxmfFieldScratch`** buffer, supporting up to **64 outer fields**, max nesting depth **8**, full-width integer IDs, and rejecting duplicate outer IDs. Malformed optional fields do not corrupt preserved message bytes.
 - **Delivery codecs:** Single-packet opportunistic encryption (`seal_opportunistic` + `ticket_stamp`), Link/Resource builders (`build_link` / `parse_link`), canonical `*_with_fields` builders, audio `[mode, binary]` fields, and client-side propagation wrapping/retrieval (does not run a propagation server or compression).
-- **Resumable streaming PoW:** Stamp generation and verification stream HKDF workblock preparation in bounded slices rather than allocating a multi-megabyte workblock — letting firmware keep the UI responsive while mining stamps.
+- **Resumable stamps:** Stamps are generated over the material itself, as LXMF 1.3.2 makes them, in resumable steps that keep the UI responsive. Validating an older expanded stamp streams the workblock preparation instead of allocating the large workblock. Firmware supplies fresh entropy and enforces cost, iteration, and elapsed-time limits.
 - **Caller-owned policy:** Signature validation does **not** enforce recipient stamp costs, message age, or replay policy; firmware must enforce those policies explicitly.
 
 ### Example: building & validating a Link message without allocation
@@ -127,41 +129,47 @@ fn main() {
 }
 ```
 
-Both `RNS_LITE_REF` (pinned `rsReticulumLite`) and `TRUSTED_REF` (pinned `rsReticulum` + `rsLXMF`) are validated by `./scripts/test-matrix.sh`.
+Both `RNS_LITE_REF` (pinned `rsReticulumLite`) and `TRUSTED_REF` (pinned `rsReticulum` 1.6.0 and `rsLXMF` 1.6.0) are validated by `./scripts/test-matrix.sh`.
 
 ## 3. `ratspeak-handheld` Rust↔C FFI (`protocol/`)
 
-`ratspeak-handheld` compiles `rns-lite-core`, `lxmf-lite-core`, `lxst-embedded`, and `lxst-codec2` into pre-built Xtensa static archives (`protocol/prebuilt/xtensa-esp32s3/{small,micro}/libratspeak_protocol.a`), exposed to ESP32-S3 C++ firmware through `protocol/include/ratspeak_protocol.h`.
+Ratspeak Handheld 2.4.0 builds on rsReticulumLite 0.2.0 and rsLXMFLite 0.2.0. `ratspeak-handheld` compiles `rns-lite-core`, `lxmf-lite-core`, `lxst-embedded`, and `lxst-codec2` into pre-built Xtensa static archives (`protocol/prebuilt/xtensa-esp32s3/{small,micro}/libratspeak_protocol.a`), exposed to ESP32-S3 C++ firmware through `protocol/include/ratspeak_protocol.h`.
 
 ### ABI & memory ownership contract
 
 - **Opaque context, strict ownership:** Create with `rs_handheld_rns_init(&ctx)`, destroy exactly once with `rs_handheld_rns_shutdown(ctx)`. No Rust allocation is freed by C, and no C allocation is freed by Rust. All functions are thread-compatible but not internally synchronized (caller serializes access per context).
-- **Caller-owned transport & scratch buffers:** Firmware queries transport size/alignment, allocates the node buffer (`SMALL` in PSRAM on T-Deck Plus / T-Pager / ThinkNode M9; `MICRO` in ≤ 32 KB internal RAM on Cardputer Adv), and passes it to `rs_handheld_rns_open_transport` (which constructs the node in place without a node-sized stack temporary). Teardown order is strict: close resources → `rs_handheld_rns_shutdown(ctx)` → `free(buf)`.
+- **Caller-owned transport & scratch buffers:** Firmware queries transport size/alignment, allocates the node buffer (`SMALL` in PSRAM on T-Deck Plus / T-Pager / ThinkNode M9; `MICRO` in internal RAM on Cardputer Adv, where the firmware budgets 34 KiB for it), and passes it to `rs_handheld_rns_open_transport` (which constructs the node in place without a node-sized stack temporary). Teardown order is strict: close resources → `rs_handheld_rns_shutdown(ctx)` → `free(buf)`.
 - **Key hygiene:** Raw private keys are 64 bytes (`X25519 priv 32 || Ed25519 seed 32`). Rust zeroizes its internal copy on shutdown or replacement; firmware must wipe exported key and ratchet-ring buffers after durable writes.
 - **Zero-unwind panic contract:** Unwinding **never** crosses the C FFI boundary. Host test builds catch Rust panics and return `RS_HANDHELD_ERR_INTERNAL` (`255`). Firmware builds compile with `panic = abort`; a panic aborts and the hardware watchdog resets the device.
 - **Status enum (`rs_handheld_status_t`):** `int`-sized (`#[repr(i32)]`; do **not** compile with `-fshort-enums`) covering `RS_HANDHELD_OK` (`0`), `ERR_INVALID_ARG` (`1`), `ERR_CAPACITY` (`2`), `ERR_CRYPTO` (`3`), `ERR_NOT_READY` (`4`), `ERR_UNSUPPORTED` (`5`), `ERR_RETRY` (`6` — transient entropy collision, retry with fresh CSPRNG bytes), `ERR_SOURCE_UNKNOWN` (`7`), `RS_HANDHELD_PENDING` (`8` — waiting on local stamp work), and `ERR_INTERNAL` (`255`).
 
-### Resumable PoW stamp C API
+### Resumable stamp C API
 
-Firmware slices stamp mining across UI ticks using 8.8 fixed-point costs (`256` per unit, max `RS_HANDHELD_STAMP_COST_MAX_FP = 5120` = `20.0`):
+Firmware slices stamp work across UI ticks. Costs are 8.8 fixed point (`256` per unit), up to `RS_HANDHELD_STAMP_COST_MAX_FP` (`25600`, a cost of `100.0`), and a step tries at most `RS_HANDHELD_STAMP_STEP_MAX` (`16384`) candidates. The `hash` argument (`rs_handheld_sha256_fn`) runs each candidate through a hardware SHA-256 engine; pass `NULL` to hash in software. Every stamp a hardware hash finds is checked again in software; in a stamp job, a disagreement returns `RS_HANDHELD_ERR_INTERNAL`, and the job must be destroyed.
+
+A message or propagation stamp is searched over its 32-byte material, the message ID or transient ID:
 
 ```c
 rs_handheld_stamp_t *job = NULL;
-rs_handheld_status_t st = rs_handheld_stamp_create(
-    material_32, /* kind: 0=recipient, 1=propagation */ 0,
-    /* cost_fp (e.g. 12.0 = 3072) */ 3072, seed_32, /* max attempts */ 1000000, &job);
+/* cost_fp: 22.5 = 5760; seed_32 is fresh CSPRNG output; NULL hash = software SHA-256 */
+rs_handheld_status_t st = rs_handheld_stamp_create(material_32, 5760, seed_32, NULL, &job);
 
 rs_handheld_stamp_progress_t prog;
 while (st == RS_HANDHELD_OK) {
-    /* Bounded slice: at most 4 prep rounds or 1024 nonces per call */
-    st = rs_handheld_stamp_step(job, 2, 256, &prog);
-    if (prog.state >= 2) break; /* 2=complete, 3=exhausted, 4=cancelled */
-    /* yield to LVGL / radio loop */
+    st = rs_handheld_stamp_step(job, 1024, &prog); /* at most RS_HANDHELD_STAMP_STEP_MAX */
+    if (st != RS_HANDHELD_OK || prog.state >= 2) break; /* 2=complete, 3=exhausted, 4=cancelled */
+    /* yield to LVGL / radio loop; rs_handheld_stamp_cancel(job) at your time limit */
 }
-rs_handheld_stamp_destroy(job);
+rs_handheld_stamp_destroy(job); /* NULL is a no-op */
 ```
 
-Network destination and Link-key stamps follow the same resumable pattern via `rs_handheld_network_stamp_create` / `_step` / `_destroy` and `rs_handheld_rns_install_destination_stamp`.
+On completion, `prog.stamp` holds the stamp and `prog.value_fp` its value. The caller bounds elapsed time.
+
+Network stamps use `rs_handheld_network_stamp_create` / `_step` / `_destroy`. Kind `0` is a destination stamp over 90 bytes of material, kind `1` an initiator Link key, and kind `2` a path-request stamp over the destination hash and request tag. Link keys need the CSPRNG `fill` callback and are stepped in batches of `RS_HANDHELD_LINK_BATCH`; a finished Link key is a private key, so wipe it after use.
+
+- `rs_handheld_rns_destination_stamp_status` reports when an endpoint (`0` delivery, `1` voice) needs a destination stamp, with its material and cost; `rs_handheld_rns_install_destination_stamp` installs the 14-byte result.
+- `rs_handheld_rns_request_path` returns `RS_HANDHELD_PENDING` while the request waits for its stamp; advance it with `rs_handheld_rns_step_path_stamp`.
+- As responder, `rs_handheld_rns_link_request_check` refuses a link request whose stamp is below the endpoint's cost.
 
 ### Rebuilding `libratspeak_protocol.a` (`build-xtensa.sh`)
 

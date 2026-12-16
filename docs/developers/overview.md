@@ -14,7 +14,7 @@ The Ratspeak ecosystem is organized as independent Rust workspaces (edition 2024
 | [`rsReticulum`](rsreticulum.md) | Core Reticulum stack, interfaces, and standalone CLI tools (`rns-*`) | `1.89+` | `rns_runtime::prelude` | Reticulum License |
 | [`rsLXMF`](rslxmf.md) | LXMF messaging, propagation, stamps, and `lxmd-rs` (`lxmf-*`) | `1.89+` | `lxmf_core::message_api` | Reticulum License |
 | [`rsLXST`](rslxst.md) | Voice/media transport over Reticulum Links (`lxst-*`) | `1.89+` (`1.87+` embedded) | Experimental (`lxst-telephony`) | LXST License *(non-commercial)* |
-| [`lrgp-rs`](lrgp.md) / `lrgp-py` | Peer-to-peer turn-based games over LXMF (`lrgp.v1`) | `1.87+` / Python `3.8+` | `lrgp::protocol` / `lrgp.app_base` | MIT |
+| [`lrgp-rs`](lrgp.md) / `lrgp-py` | Peer-to-peer turn-based games over LXMF (`lrgp.v1`) | `1.89+` / Python `3.8+` | `lrgp::protocol` / `lrgp.app_base` | MIT |
 | [`lxmface`](lxmface.md) | Deterministic SVG identicons from LXMF hashes (Rust & JS) | `1.85+` | Crate root | MIT |
 | `rsReticulumLite` / `rsLXMFLite` | `no_std`, zero-allocation MCU protocol ports (`rns-lite-core`, `lxmf-lite-core`) | `1.87+` | `MicroNode` / `SmallNode` / `LiteNode` | Reticulum License |
 | `ratspeak-handheld` | Unified ESP32-S3 firmware + Rust→C staticlib FFI (`libratspeak_protocol.a`) | Pinned Xtensa / ESP32 | `protocol/include/ratspeak_protocol.h` | Reticulum License (+ LXST / GPLv3) |
@@ -26,7 +26,7 @@ Each host Rust repository tracks its public API snapshots and per-crate stabilit
 
 | Tier | Crates | Integration guidance |
 |---|---|---|
-| **`candidate-stable`** | `rns-identity`, `rns-link`, `rns-protocol`, `rns-interface`, `lxmf-core` | Reviewed API surface; breaking changes require a migration guide (for example `api/migrations/1.5.md`) and a minor release bump. For `lxmf-core`, start at `lxmf_core::message_api`; router/delivery orchestration remains provisional. |
+| **`candidate-stable`** | `rns-identity`, `rns-link`, `rns-protocol`, `rns-interface`, `lxmf-core` | Reviewed API surface; breaking changes require a migration guide (for example `api/migrations/1.6.md`) and a minor release bump. For `lxmf-core`, start at `lxmf_core::message_api`; router/delivery orchestration remains provisional. |
 | **`provisional`** | `rns-crypto`, `rns-wire`, `rns-transport`, `rns-runtime`, `lrgp`, `rsnode-update` | Prefer the canonical facade (`rns_runtime::prelude`, `lrgp::protocol`). Low-level actor, RPC, mailbox, router, and store modules remain module-qualified and may evolve across minor releases. |
 | **`experimental`** | `rns-ratkey`, `lxst-core`, `lxst-rns`, `lxst-telephony`, `lxst-embedded`, `lxst-codec2` | Active development; pin exact Git tags or commits. |
 | **`tool-internal`** | `rns-tools`, `rns-git`, `lxmf-tools` | Library targets exist to support the CLI binaries (`rnsd-rs`, `lxmd-rs`, `rngit-rs`), not external library consumers. |
@@ -38,13 +38,13 @@ Protocol crates are distributed from Git rather than crates.io. Choose either **
 
 ### Option A: Pin release tags in `Cargo.toml`
 
-Pin a matching minor line so `rsReticulum` and `rsLXMF` share the same wire/storage contract (check each repo's [releases](https://github.com/ratspeak) for the latest patch tag, e.g. `v1.5.1` or `v1.5.0`):
+Pin a matching minor line so `rsReticulum` and `rsLXMF` share the same wire/storage contract (check each repo's [releases](https://github.com/ratspeak) for the latest patch tag, e.g. `v1.6.0`):
 
 ```toml
 [dependencies]
-rns-runtime = { git = "https://github.com/ratspeak/rsReticulum.git", tag = "v1.5.1" }
-lxmf-core   = { git = "https://github.com/ratspeak/rsLXMF.git", tag = "v1.5.1" }
-lrgp        = { git = "https://github.com/ratspeak/lrgp-rs.git", tag = "v0.4.1" }
+rns-runtime = { git = "https://github.com/ratspeak/rsReticulum.git", tag = "v1.6.0" }
+lxmf-core   = { git = "https://github.com/ratspeak/rsLXMF.git", tag = "v1.6.0" }
+lrgp        = { git = "https://github.com/ratspeak/lrgp-rs.git", tag = "v0.4.3" }
 ```
 
 ### Option B: Local sibling path dependencies

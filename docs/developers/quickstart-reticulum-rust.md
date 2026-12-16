@@ -13,7 +13,7 @@ Pin a tagged release of `rsReticulum` (MSRV **Rust 1.89+**, C compiler required 
 
 ```toml
 [dependencies]
-rns-runtime = { git = "https://github.com/ratspeak/rsReticulum.git", tag = "v1.5.1" }
+rns-runtime = { git = "https://github.com/ratspeak/rsReticulum.git", tag = "v1.6.0" }
 tokio = { version = "1", features = ["full"] }
 hex = "0.4"
 ```
@@ -90,6 +90,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
 
 `AnnounceSubscription` owns exactly one announce handler registration and cleans up cleanly on `.close()` or drop.
 
+As in Reticulum 1.6.2, an announce is held until its destination stamp is ready, and an announce asked for in the same second as the destination's previous one waits 2.5 s. `ReticulumHandle::subscribe_stamp_events` reports that stamp work as it happens.
+
 ## 3. Open an encrypted Link & send a Request
 
 Once a peer destination hash is known, connect an ephemeral X25519 Link with `ReticulumHandle::connect_link` (from `examples/link.rs` and `examples/request.rs`):
@@ -153,7 +155,7 @@ By default, `init()` uses config-driven automatic owner/client detection. Servic
 | `SharedOwner` / `SharedOwnerAt(endpoint)` | Binds the shared data & control endpoints or fails startup — never joins another owner. |
 | `SharedClient(credentials)` | Attaches to an existing owner, authenticates control RPC via HMAC key (redacted in `Debug`), reauthenticates on reconnect, and never starts local interfaces. |
 
-Check availability before starting a runtime with `credentials.test().await`, monitor reconnect state via `shared_instance_state()`, and inspect non-fatal interface startup issues with `startup_interface_failures()`. (If an interface fails during startup, `rsReticulum 1.5+` fails startup by default to match Python Reticulum; pass `InitOptions::keep_starting_after_interface_failure` when an embedder wants to continue with remaining interfaces.)
+Check availability before starting a runtime with `credentials.test().await`, monitor reconnect state via `shared_instance_state()`, and inspect non-fatal interface startup issues with `startup_interface_failures()`. (If an interface fails during startup, rsReticulum fails startup by default to match Python Reticulum; pass `InitOptions::keep_starting_after_interface_failure` when an embedder wants to continue with remaining interfaces.)
 
 ### Finite discovery vs. long-lived observation
 
@@ -167,7 +169,7 @@ Check availability before starting a runtime with `credentials.test().await`, mo
 
 ## 5. Explore the 13 CI-compiled examples
 
-Every example in [`crates/rns-runtime/examples/`](https://github.com/ratspeak/rsReticulum/tree/v1.5.1/crates/rns-runtime/examples) is compiled in CI:
+Every example in [`crates/rns-runtime/examples/`](https://github.com/ratspeak/rsReticulum/tree/v1.6.0/crates/rns-runtime/examples) is compiled in CI:
 
 | Example | What it demonstrates |
 |---|---|

@@ -8,7 +8,7 @@ description: Construct, sign, embed MessagePack fields, unpack, and verify LXMF 
 For LXMF message construction, signing, serialization, unpacking, and signature verification, start with **`lxmf_core::message_api`** (MSRV **Rust 1.89+**).
 
 :::note[Facade scope & provisional boundary]
-`lxmf-core` is `candidate-stable`, with **`lxmf_core::message_api`** as the canonical application codec boundary. Higher-level router ownership (`lxmf_core::router::LxmRouter`), delivery orchestration (`lxmf_core::link_delivery::LinkDeliveryManager`), propagation clients/nodes, handlers, and persistence internals remain **provisional** and module-qualified — pin exact release tags and read `api/migrations/1.5.md` when depending on them.
+`lxmf-core` is `candidate-stable`, with **`lxmf_core::message_api`** as the canonical application codec boundary. Higher-level router ownership (`lxmf_core::router::LxmRouter`), delivery orchestration (`lxmf_core::link_delivery::LinkDeliveryManager`), propagation clients/nodes, handlers, and persistence internals remain **provisional** and module-qualified — pin exact release tags and read `api/migrations/1.6.md` when depending on them.
 :::
 
 ## 1. Add dependencies to `Cargo.toml`
@@ -17,8 +17,8 @@ Match the `rsLXMF` and `rsReticulum` release line:
 
 ```toml
 [dependencies]
-lxmf-core  = { git = "https://github.com/ratspeak/rsLXMF.git", tag = "v1.5.1" }
-rns-crypto = { git = "https://github.com/ratspeak/rsReticulum.git", tag = "v1.5.1" }
+lxmf-core  = { git = "https://github.com/ratspeak/rsLXMF.git", tag = "v1.6.0" }
+rns-crypto = { git = "https://github.com/ratspeak/rsReticulum.git", tag = "v1.6.0" }
 ```
 
 ## 2. Construct, sign, unpack, and verify a message
@@ -95,7 +95,8 @@ Calling `set_field(0xFB, encoded)` puts `bin("lrgp.v1")` on the wire instead of 
 
 ### Stamps, tickets & untrusted metadata
 
-- **Fractional stamp costs (`f64`):** Since `rsLXMF 1.5.0` (LXMF `1.3.0`), stamp costs and values are `f64` (for example `16.0` or fractional values).
+- **Fractional stamp costs (`f64`):** Stamp costs and values are `f64`, as in LXMF `1.3.2` (for example the default propagation cost, `22.5`).
+- **Stamp form:** `rsLXMF 1.6.0` makes message, propagation, and peering stamps over the material itself, as LXMF `1.3.2` does, and still accepts the expanded form. To show stamp work as it happens, subscribe with `lxmf_core::stamp_events::subscribe()`.
 - **Signature ≠ valid stamp:** `LxMessage::unpack` and `verify_signature` do **not** enforce your application's stamp cost or replay policy. Validate stamps (or matching recipient-issued tickets) against your router policy before accepting inbound traffic.
 - **Sanitize display names:** Announce display names are passed through verbatim from the wire. Always run untrusted names through `lxmf_core::presentation::sanitize_name` before displaying them in a UI.
 
@@ -106,7 +107,7 @@ When embedding full sending/receiving loops (beyond pure message packing), `lxmf
 - **Event-driven Direct delivery (`LinkDeliveryManager`):** Call `poll_ready` to wait for inbound delivery packets, local admission acknowledgements, and endpoint lifecycle events; drain bounded batches with `drain_events` and drive protocol deadlines with `tick`.
 - **Exact admission receipts:** Wire `LinkDeliveryManager::set_link_endpoint_dispatch_handle` with the handle from the same `ReticulumHandle` runtime so local FIFO wait and measured-RTT proof wait stay distinct.
 - **Inbound memory reservations:** Opt into `set_inbound_resource_completion_handler` (synchronous, non-blocking callback) to take ownership of completed inbound Resource payloads without cloning.
-- **SQLite state store:** `rsLXMF 1.5+` persists delivered message IDs, stamp costs, and tickets in `storage/lxmf/state.db` (matching Python LXMF 1.3.x).
+- **SQLite state store:** `rsLXMF` persists delivered message IDs, stamp costs, and tickets in `storage/lxmf/state.db` (matching Python LXMF 1.3.2).
 
 ## Next steps
 
