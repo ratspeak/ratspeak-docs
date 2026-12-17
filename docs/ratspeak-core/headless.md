@@ -11,18 +11,16 @@ Run one `ratspeakd` process per profile. Apps and `ratspeakctl` communicate with
 
 ## Download
 
-Get the standalone `ratspeakd` and `ratspeakctl` archive from the [server downloads page](https://ratspeak.org/download.html#server) or [Ratspeak Core releases](https://github.com/ratspeak/ratspeak-core/releases).
+Get the standalone `ratspeakd` and `ratspeakctl` archive from [Ratspeak Core releases](https://github.com/ratspeak/ratspeak-core/releases).
 
-| Platform | Release asset placeholder |
+| Platform | Release file |
 |---|---|
-| Linux (x86_64) | `{CORE_SERVER_LINUX_X64}` |
-| Linux (arm64) | `{CORE_SERVER_LINUX_ARM64}` |
-| macOS (Apple Silicon) | `{CORE_SERVER_MACOS_ARM}` |
-| macOS (Intel) | `{CORE_SERVER_MACOS_X64}` |
-| Windows (x64) | `{CORE_SERVER_WINDOWS_X64}` |
-| Checksums | `{CORE_CHECKSUMS_HEADLESS}` |
-
-Check the release page for Linux arm64 (`ratspeakd-<TAG>-aarch64-unknown-linux-gnu.tar.gz`), as it is optional in some builds.
+| Linux (x86_64) | `ratspeakd-*-x86_64-unknown-linux-gnu.tar.gz` |
+| Linux (arm64) | `ratspeakd-*-aarch64-unknown-linux-gnu.tar.gz`, on releases that include it |
+| macOS (Apple Silicon) | `ratspeakd-*-aarch64-apple-darwin.zip` |
+| macOS (Intel) | `ratspeakd-*-x86_64-apple-darwin.zip` |
+| Windows (x64) | `ratspeakd-*-x86_64-pc-windows-msvc.zip` |
+| Checksums | `checksums-headless.txt` |
 
 ## Quick start
 

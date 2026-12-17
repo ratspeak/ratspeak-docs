@@ -93,8 +93,8 @@ Yes — experimental one-to-one live calls over `rsLXST` work over any live Reti
 
 ### How do I get the mobile apps?
 Install both **Ratspeak Core** and **Ratspeak** from the [mobile downloads page](https://ratspeak.org/download.html#mobile):
-- **iPhone and iPad:** **Ratspeak** is on the App Store (`{RATSPEAK_IOS_APP_STORE}`; requires iOS 15.0+). **Ratspeak Core** is currently on TestFlight (`{CORE_IOS_TESTFLIGHT}`; requires iOS 17.0+) while App Store review finishes.
-- **Android:** Download both APKs (Android 9+ / API 28) from [ratspeak.org/download.html#mobile](https://ratspeak.org/download.html#mobile) or GitHub releases ([Ratspeak Core](https://github.com/ratspeak/ratspeak-core/releases) and [Ratspeak](https://github.com/ratspeak/Ratspeak/releases)). Google Play is planned later.
+- **iPhone and iPad:** Install both from the App Store. **Ratspeak Core** requires iOS 17.0+ and **Ratspeak** iOS 15.0+.
+- **Android:** Download both APKs (Android 9+ / API 28) from [ratspeak.org/download.html#mobile](https://ratspeak.org/download.html#mobile) or GitHub releases ([Ratspeak Core](https://github.com/ratspeak/ratspeak-core/releases) and [Ratspeak](https://github.com/ratspeak/Ratspeak/releases)).
 
 ### Is my YubiKey or Nitrokey supported?
 Experimental desktop hardware-key identities in **Ratspeak Core** target **YubiKey 5-class PIV tokens**. Do not assume other PIV tokens are supported; mobile uses software identities.

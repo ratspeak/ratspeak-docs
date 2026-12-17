@@ -9,10 +9,10 @@ Install **both** apps on your iPhone or iPad: **Ratspeak Core** runs your Reticu
 
 ## Install both apps
 
-Download both apps from the [mobile downloads page](https://ratspeak.org/download.html#mobile):
+Install both apps from the App Store, linked from the [mobile downloads page](https://ratspeak.org/download.html#mobile):
 
-- **Ratspeak** (iOS 15.0+) — available on the App Store (`{RATSPEAK_IOS_APP_STORE}`).
-- **Ratspeak Core** (iOS 17.0+) — currently on TestFlight (`{CORE_IOS_TESTFLIGHT}`) while App Store review finishes.
+- **Ratspeak Core** (iOS 17.0+)
+- **Ratspeak** (iOS 15.0+), listed as **Ratspeak: Messenger**
 
 ## Why iOS asks for a VPN
 

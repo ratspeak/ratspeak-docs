@@ -20,7 +20,7 @@ Download official packages from [ratspeak.org/download.html](https://ratspeak.or
 | **Windows** | 64-bit (`x64`) | Separate NSIS `.exe` installers from [download.html#desktop](https://ratspeak.org/download.html#desktop) |
 | **Linux** | `x86_64` (and `arm64` `.deb`) | Separate packages from [download.html#desktop](https://ratspeak.org/download.html#desktop) |
 | **Android** | Android 9+ / API 28 (both apps) | APKs from [download.html#mobile](https://ratspeak.org/download.html#mobile) or GitHub releases |
-| **iPhone and iPad** | iOS 17.0+ (Ratspeak Core); iOS 15.0+ (Ratspeak) | App Store + TestFlight via [download.html#mobile](https://ratspeak.org/download.html#mobile) |
+| **iPhone and iPad** | iOS 17.0+ (Ratspeak Core); iOS 15.0+ (Ratspeak) | App Store via [download.html#mobile](https://ratspeak.org/download.html#mobile) |
 
 :::note[iPhone and iPad version requirement]
 Ratspeak Core requires iOS 17.0 or later, and Ratspeak requires iOS 15.0 or later. Running both apps together requires iOS 17.0 or later.
@@ -35,9 +35,9 @@ Ratspeak Core requires iOS 17.0 or later, and Ratspeak requires iOS 15.0 or late
 
 Download both `.dmg` files matching your Mac from [ratspeak.org/download.html#desktop](https://ratspeak.org/download.html#desktop):
 
-- **Ratspeak Core:** Apple Silicon (`arm64`) `{CORE_MACOS_ARM_DMG}` or Intel (`x64`) `{CORE_MACOS_X64_DMG}`
-- **Ratspeak:** Apple Silicon (`arm64`) `{RATSPEAK_MACOS_ARM_DMG}` or Intel (`x64`) `{RATSPEAK_MACOS_X64_DMG}`
-- **Checksums:** `checksums-desktop.txt` (`{CORE_CHECKSUMS_DESKTOP}`) and `checksums-macos.txt` (`{RATSPEAK_CHECKSUMS_MACOS}`)
+- **Ratspeak Core:** Apple Silicon `RatspeakCore-*-macos-arm64.dmg` or Intel `RatspeakCore-*-macos-x64.dmg` from [Ratspeak Core releases](https://github.com/ratspeak/ratspeak-core/releases)
+- **Ratspeak:** Apple Silicon `Ratspeak-*-macos-arm64.dmg` or Intel `Ratspeak-*-macos-x64.dmg` from [Ratspeak releases](https://github.com/ratspeak/Ratspeak/releases)
+- **Checksums:** `checksums-desktop.txt` (Ratspeak Core) and `checksums-macos.txt` (Ratspeak)
 
 1. Open each `.dmg` and drag **Ratspeak Core** and **Ratspeak** into **Applications**.
 2. Eject both disk images.
@@ -50,9 +50,9 @@ If macOS Gatekeeper warns about an unidentified developer, verify the checksum a
 
 Download the 64-bit NSIS `.exe` installer for both apps from [ratspeak.org/download.html#desktop](https://ratspeak.org/download.html#desktop):
 
-- **Ratspeak Core:** `{CORE_WINDOWS_X64_EXE}`
-- **Ratspeak:** `{RATSPEAK_WINDOWS_X64_EXE}`
-- **Checksums:** `checksums-desktop.txt` (`{CORE_CHECKSUMS_DESKTOP}`) and `checksums-windows.txt` (`{RATSPEAK_CHECKSUMS_WINDOWS}`)
+- **Ratspeak Core:** `RatspeakCore-*-windows-x64-setup.exe` from [Ratspeak Core releases](https://github.com/ratspeak/ratspeak-core/releases)
+- **Ratspeak:** `Ratspeak-*-windows-x64-setup.exe` from [Ratspeak releases](https://github.com/ratspeak/Ratspeak/releases)
+- **Checksums:** `checksums-desktop.txt` (Ratspeak Core) and `checksums-windows.txt` (Ratspeak)
 
 1. Run the **Ratspeak Core** `.exe` installer and follow the prompts.
 2. Run the **Ratspeak** `.exe` installer and follow the prompts.
@@ -69,31 +69,33 @@ On Windows, Bluetooth Peer cannot advertise yet. See [Bluetooth interfaces](../n
 
 Download matching packages for both apps from [ratspeak.org/download.html#desktop](https://ratspeak.org/download.html#desktop):
 
-- **AppImage (`x86_64`):** `{CORE_LINUX_X64_APPIMAGE}` and `{RATSPEAK_LINUX_X64_APPIMAGE}`
-- **Debian / Ubuntu (`amd64`):** `{CORE_LINUX_AMD64_DEB}` and `{RATSPEAK_LINUX_AMD64_DEB}`
-- **Debian / Ubuntu (`arm64`):** `{CORE_LINUX_ARM64_DEB}` (opt-in build for Ratspeak Core) and `{RATSPEAK_LINUX_ARM64_DEB}`
-- **Fedora / RPM (`x86_64`):** `{CORE_LINUX_X64_RPM}` and `{RATSPEAK_LINUX_X64_RPM}`
-- **Checksums:** `checksums-desktop.txt` (`{CORE_CHECKSUMS_DESKTOP}`) and `checksums-linux.txt` (`{RATSPEAK_CHECKSUMS_LINUX}`)
+- **AppImage (`x86_64`):** `RatspeakCore-*-linux-x86_64.AppImage` and `Ratspeak-*-linux-x86_64.AppImage`
+- **Debian / Ubuntu (`amd64`):** `RatspeakCore-*-linux-amd64.deb` and `Ratspeak-*-linux-amd64.deb`
+- **Debian / Ubuntu (`arm64`):** `RatspeakCore-*-linux-arm64.deb` and `Ratspeak-*-linux-arm64.deb`, on releases that include them
+- **Fedora / RPM (`x86_64`):** `RatspeakCore-*-linux-x86_64.rpm` and `Ratspeak-*-linux-x86_64.rpm`
+- **Checksums:** `checksums-desktop.txt` (Ratspeak Core) and `checksums-linux.txt` (Ratspeak)
 
-Install both packages from the folder containing your downloads (replace the placeholders with your downloaded filenames):
+Each app's files are on [Ratspeak Core releases](https://github.com/ratspeak/ratspeak-core/releases) and [Ratspeak releases](https://github.com/ratspeak/Ratspeak/releases).
+
+Install both packages from the folder containing your downloads:
 
 **AppImage (`x86_64`):**
 
 ```bash
-chmod +x ./<core>.AppImage ./<ratspeak>.AppImage
-./<core>.AppImage
+chmod +x ./RatspeakCore-*-linux-x86_64.AppImage ./Ratspeak-*-linux-x86_64.AppImage
+./RatspeakCore-*-linux-x86_64.AppImage
 ```
 
 **Debian / Ubuntu (`amd64` or `arm64`):**
 
 ```bash
-sudo apt install ./<core>.deb ./<ratspeak>.deb
+sudo apt install ./RatspeakCore-*.deb ./Ratspeak-*.deb
 ```
 
 **Fedora / RPM (`x86_64`):**
 
 ```bash
-sudo dnf install ./<core>.rpm ./<ratspeak>.rpm
+sudo dnf install ./RatspeakCore-*.rpm ./Ratspeak-*.rpm
 ```
 
 For USB radios, Ratspeak Core provides udev rules at `src-tauri/resources/linux/70-ratspeak-core.rules` in the [Ratspeak Core repository](https://github.com/ratspeak/ratspeak-core). For AppImage udev rules, FUSE, or Wayland quirks, see [Launching and OS warnings](../reference/troubleshooting.md#launching-and-os-warnings).
@@ -103,13 +105,13 @@ Bluetooth Peer on Linux requires BlueZ with GATT server and LE advertising suppo
 </TabItem>
 <TabItem value="android" label="Android">
 
-Android requires Android 9 or later (API 28). Download APKs for both **Ratspeak Core** (`org.ratspeak.core`) and **Ratspeak** (`org.ratspeak.android`) from [ratspeak.org/download.html#mobile](https://ratspeak.org/download.html#mobile) or each app's GitHub releases. Google Play listings come later.
+Android requires Android 9 or later (API 28). Download APKs for both **Ratspeak Core** (`org.ratspeak.core`) and **Ratspeak** (`org.ratspeak.android`) from [ratspeak.org/download.html#mobile](https://ratspeak.org/download.html#mobile) or each app's GitHub releases.
 
 Pick the ABI matching your device (`arm64` for most current phones):
 
-- **Ratspeak Core:** `{CORE_ANDROID_ARM64_APK}`, `{CORE_ANDROID_ARMV7_APK}`, or `{CORE_ANDROID_X64_APK}`
-- **Ratspeak:** `{RATSPEAK_ANDROID_ARM64_APK}`, `{RATSPEAK_ANDROID_ARMV7_APK}`, or `{RATSPEAK_ANDROID_X64_APK}`
-- **Checksums:** `checksums-android.txt` (`{CORE_CHECKSUMS_ANDROID}` and `{RATSPEAK_CHECKSUMS_ANDROID}`)
+- **Ratspeak Core:** `RatspeakCore-*-android-arm64.apk`, `RatspeakCore-*-android-armv7.apk`, or `RatspeakCore-*-android-x86_64.apk` from [Ratspeak Core releases](https://github.com/ratspeak/ratspeak-core/releases)
+- **Ratspeak:** `Ratspeak-*-android-arm64.apk`, `Ratspeak-*-android-armv7.apk`, or `Ratspeak-*-android-x86_64.apk` from [Ratspeak releases](https://github.com/ratspeak/Ratspeak/releases)
+- **Checksums:** `checksums-android.txt` in each release
 
 1. Install the **Ratspeak Core** APK first. Allow your browser or file manager to install apps if prompted.
 2. Install the **Ratspeak** APK. Both APKs must be signed with the same key, which is true for official releases.
@@ -122,9 +124,8 @@ USB radios require a data-capable USB cable or OTG adapter and Android USB Host 
 
 Install both apps from [ratspeak.org/download.html#mobile](https://ratspeak.org/download.html#mobile):
 
-1. Install **Ratspeak** from the App Store (`{RATSPEAK_IOS_APP_STORE}`).
-2. Install Apple's **TestFlight** app, then install **Ratspeak Core** through TestFlight (`{CORE_IOS_TESTFLIGHT}`). Ratspeak Core's App Store listing is currently in review.
-3. Open **Ratspeak Core** first. Allow the system VPN setting (`NEPacketTunnelProvider`) when prompted so Ratspeak Core can keep the network running in the background. When setup finishes and Ratspeak is already installed, Ratspeak Core shows **Open Ratspeak**.
+1. Install **Ratspeak Core** and **Ratspeak** (listed as **Ratspeak: Messenger**) from the App Store.
+2. Open **Ratspeak Core** first. Allow the system VPN setting (`NEPacketTunnelProvider`) when prompted so Ratspeak Core can keep the network running in the background. When setup finishes and Ratspeak is already installed, Ratspeak Core shows **Open Ratspeak**.
 
 iPhone and iPad do not support general USB serial radios. Connect a LoRa radio over **Bluetooth** or a **Wi-Fi** TCP bridge. See [iPhone and iPad](../ratspeak-core/iphone-and-ipad.md) for details.
 
@@ -135,20 +136,16 @@ iPhone and iPad do not support general USB serial radios. Connect a LoRa radio o
 Ratspeak Core does not install Ratspeak automatically. If no messenger has connected when desktop setup finishes, Ratspeak Core shows **Ratspeak Core is on** with **Get Ratspeak** (which opens [ratspeak.org/download.html#desktop](https://ratspeak.org/download.html#desktop)) and **Not now**.
 :::
 
-:::note[Desktop Wi-Fi RNode builds]
-Default desktop builds omit the `rnode-tcp` feature, so the **Wi-Fi** option in **Set up a radio** reports `"RNode TCP unsupported on this build"` unless you build with `rnode-tcp`. Android and iOS builds enable it.
-:::
-
 ### Servers (headless) \{#servers}
 
-For a server without a window, download the headless `ratspeakd` archive (includes `ratspeakd` and `ratspeakctl`) from [ratspeak.org/download.html#server](https://ratspeak.org/download.html#server):
+For a server without a window, download the headless `ratspeakd` archive (includes `ratspeakd` and `ratspeakctl`) from [Ratspeak Core releases](https://github.com/ratspeak/ratspeak-core/releases):
 
-- **Linux `x86_64`:** `{CORE_SERVER_LINUX_X64}`
-- **Linux `arm64`:** `{CORE_SERVER_LINUX_ARM64}`
-- **macOS Apple Silicon:** `{CORE_SERVER_MACOS_ARM}`
-- **macOS Intel:** `{CORE_SERVER_MACOS_X64}`
-- **Windows `x64`:** `{CORE_SERVER_WINDOWS_X64}`
-- **Checksums:** `{CORE_CHECKSUMS_HEADLESS}`
+- **Linux `x86_64`:** `ratspeakd-*-x86_64-unknown-linux-gnu.tar.gz`
+- **Linux `arm64`:** `ratspeakd-*-aarch64-unknown-linux-gnu.tar.gz`, on releases that include it
+- **macOS Apple Silicon:** `ratspeakd-*-aarch64-apple-darwin.zip`
+- **macOS Intel:** `ratspeakd-*-x86_64-apple-darwin.zip`
+- **Windows `x64`:** `ratspeakd-*-x86_64-pc-windows-msvc.zip`
+- **Checksums:** `checksums-headless.txt`
 
 See [Headless servers](../ratspeak-core/headless.md) to configure and run `ratspeakd`.
 
@@ -158,7 +155,7 @@ On first run, operating systems may warn about newly downloaded installers or si
 
 ## Microphone permission (voice calls)
 
-Experimental voice calls use [rsLXST](../developers/rslxst.md). Allow microphone access for Ratspeak when prompted, or enable it in your OS privacy settings. See [Voice messages and calls](../using-ratspeak/voice-and-calls.md) and [Troubleshooting](../reference/troubleshooting.md#voice-calls-and-audio).
+Experimental voice calls use [rsLXST](../developers/rslxst.md). On a computer, Ratspeak Core records the audio, so allow microphone access for Ratspeak Core when prompted (on macOS it is listed as **Ratspeak Core Host**); on Android, iPhone, and iPad, allow it for Ratspeak. See [Voice messages and calls](../using-ratspeak/voice-and-calls.md) and [Troubleshooting](../reference/troubleshooting.md#voice-calls-and-audio).
 
 ## Where your data lives \{#where-your-data-lives}
 
@@ -184,7 +181,7 @@ Back up your identities, 12-word recovery phrases, and `org.ratspeak.desktop` fo
 
 ## Updating
 
-Check [ratspeak.org/download.html](https://ratspeak.org/download.html) or each app's GitHub releases for newer versions of both Ratspeak Core and Ratspeak. On iPhone and iPad, update Ratspeak from the App Store and Ratspeak Core from TestFlight while its App Store listing is in review.
+Check [ratspeak.org/download.html](https://ratspeak.org/download.html) or each app's GitHub releases for newer versions of both Ratspeak Core and Ratspeak. On iPhone and iPad, update both from the App Store.
 
 Before updating, back up your identity and read the release notes. On desktop, quit Ratspeak and close Ratspeak Core, then install the newer packages over the existing ones without wiping your data folder.
 
