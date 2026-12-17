@@ -1,48 +1,59 @@
 ---
-sidebar_position: 1
+sidebar_label: Choosing your setup
+description: Pick the right Ratspeak setup for desktop, Android, iPhone and iPad, headless servers, LoRa radios, or standalone handhelds.
 ---
 
 # Choosing your setup
 
-Choose a device to run Ratspeak and a connection to other Reticulum users. A phone or computer can use a local network, an internet connection, Bluetooth Peer, or an attached radio. A supported handheld can run its own messenger.
+On computers, phones, and tablets, install **Ratspeak Core** (1.0.0) and **Ratspeak** (2.0.0) together as a pair. Ratspeak Core owns your database, identities, connections, backups, and hosting. Ratspeak is the messenger.
 
-## Pick a scenario
+If you want a self-contained device with a built-in radio, run **Ratspeak Handheld** on supported hardware. For an always-on server without a window, run headless `ratspeakd` and `ratspeakctl`.
 
-| You want to… | Start with |
-|---|---|
-| Send messages from a computer | Ratspeak for macOS, Linux, or Windows |
-| Send messages from a phone or tablet | Ratspeak for Android, or the iOS TestFlight beta |
-| Reach peers through the internet | Ratspeak with an Internet/TCP connection |
-| Add LoRa to a phone or computer | Ratspeak and compatible RNode hardware |
-| Carry a self-contained LoRa messenger | Ratspeak Handheld on a supported device |
-| Run a transport node or an Offline Inbox | `rnsd-rs`, with `lxmd-rs` for an Offline Inbox |
+## Pick a platform
 
-## Just the Ratspeak desktop app
+| Platform | What to install | How it stays connected | Best for |
+|---|---|---|---|
+| **macOS, Windows, Linux** | Ratspeak Core + Ratspeak | Menu bar or system tray; starts at login by default | Daily messaging, hosting a server, channel hub, Offline Inbox, or Phone access |
+| **Android** | Ratspeak Core + Ratspeak (APKs) | Foreground service (`Ratspeak Core`) | Mobile messaging with internet, Wi-Fi, Bluetooth Peer, or USB/Bluetooth/Wi-Fi RNode |
+| **iPhone and iPad** | Ratspeak (App Store) + Ratspeak Core (TestFlight) | System VPN setting (`NEPacketTunnelProvider`) | Mobile messaging with internet, Wi-Fi, Bluetooth Peer, or Bluetooth/Wi-Fi RNode |
+| **Servers (headless)** | `ratspeakd` and `ratspeakctl` (or `rnsd-rs` / `lxmd-rs`) | Background service with no window | Always-on network hosts, relays, and infrastructure |
+| **Handhelds** | Ratspeak Handheld firmware | Built-in LoRa radio (varies by board) | Self-contained off-grid messaging, or acting as an RNode for another device |
 
-[Install Ratspeak](install-and-platform-setup.md), create or restore an identity, then turn on a connection in the **Network** tab. A fresh install has no interfaces enabled. For two devices on the same Wi-Fi or LAN, turn on **Local Network** on both. To reach peers through the internet, turn on **Internet** and join a server.
+## Desktop (macOS, Windows, and Linux)
 
-The [first-session guide](your-first-session.md) walks through connecting and sending a message. Installing a separate Reticulum daemon is optional; the app includes its own networking runtime.
+Install both [Ratspeak Core and Ratspeak](install-and-platform-setup.md). Ratspeak Core starts at login by default and stays in the macOS menu bar or the Windows and Linux system tray, so you stay reachable even while Ratspeak is closed.
 
-## Ratspeak desktop + a TCP server \{#ratspeak-desktop--a-tcp-hub}
-In **Network**, turn on **Internet** and choose **Join** beside a listed server, or choose **Add your own server** and enter its address and port. You can use an existing public server or one you operate yourself. The server provides a connection to the Reticulum destinations it can reach; it does not make every user reachable.
+You can connect over the internet, a local Wi-Fi or LAN network, Bluetooth Peer, or a compatible LoRa radio (RNode). Desktop Ratspeak Core also supports hosting servers (including Backbone), a channel hub, an Offline Inbox (also called a propagation node), and Phone access for your iPhone or iPad.
 
-See [IP, LAN and I2P](../networking/ip-internet-and-i2p.md) for connection details and [Infrastructure and ops](../deployment/infrastructure-and-ops.md) for hosting.
+Minimum desktop requirements: macOS 13.0 or later, 64-bit Windows (`x64`), or Linux (`x86_64`, plus `arm64` `.deb` packages).
 
-## Ratspeak mobile
+## Desktop with an internet server \{#ratspeak-desktop--a-tcp-hub}
 
-Android installs from an APK; iPhone and iPad use the [public TestFlight beta](install-and-platform-setup.md#platform-installation).
+In Ratspeak Core's **Network** view, turn on **Internet** and join an official Ratspeak server (**Ruby**, **Emerald**, or **Diamond**), pick a community server under **Unofficial**, or choose **Add your own server** and enter its address and port.
 
-For radio connections, Android supports USB-OTG, Bluetooth LE and RNode over TCP where the device and radio support them. On iOS, use a compatible Bluetooth RNode or a reachable RNode TCP bridge. General USB serial radios are not available through the iOS app.
+A server connects you to the Reticulum destinations it can reach; it does not make every user reachable. See [Network](../ratspeak-core/network.md) for connection options and [IP, LAN and I2P](../networking/ip-internet-and-i2p.md) for protocol details.
 
-Bluetooth Peer connects compatible nearby Ratspeak devices without a radio or Wi-Fi router. Its capabilities vary by platform; check [Bluetooth interfaces](../networking/bluetooth-interfaces.md) before relying on it for your setup.
+## Android, iPhone, and iPad
 
-## Ratspeak + an RNode or RNode-mode handheld
+Install both **Ratspeak Core** and **Ratspeak** on your phone or tablet:
 
-An RNode supplies the LoRa radio while Ratspeak on your phone or computer provides the messaging interface. Connect it over USB, Bluetooth LE, or a TCP bridge, depending on the radio firmware and host platform.
+- **Android (9+ / API 28):** Install both APKs from [ratspeak.org/download.html#mobile](https://ratspeak.org/download.html#mobile) or each app's GitHub releases (Google Play listings come later). Both APKs must be signed with the same key, which is true for official releases. Ratspeak Core supports USB-OTG, Bluetooth, and Wi-Fi RNode radios where your device and radio support them. See [Android](../ratspeak-core/android.md).
+- **iPhone and iPad:** Install **Ratspeak** from the App Store and **Ratspeak Core** via Apple's TestFlight while its App Store listing is in review. Ratspeak Core requires iOS 17.0 or later and Ratspeak requires iOS 15.0 or later, so running the pair requires iOS 17.0 or later. iPhone and iPad do not support general USB serial radios; connect an RNode over Bluetooth or a Wi-Fi TCP bridge. See [iPhone and iPad](../ratspeak-core/iphone-and-ipad.md).
 
-T-Deck Plus, T-Pager and Cardputer Adv can also run the RNode mode supplied with Ratspeak Handheld. They must be in that mode when another app controls their radio. See [LoRa and RNode](../networking/lora-and-rnode.md) for configuration and [supported boards](../hardware/rnode-and-supported-boards.md) for hardware details.
+Bluetooth Peer connects compatible nearby devices without a radio or Wi-Fi router. Capabilities vary by platform: on Windows, Bluetooth Peer cannot advertise yet, and on Linux it requires BlueZ with GATT server and LE advertising support. Check [Bluetooth interfaces](../networking/bluetooth-interfaces.md) before relying on it.
+
+## Adding a LoRa radio (RNode)
+
+An RNode provides the LoRa radio while Ratspeak Core manages the link and Ratspeak provides messaging. Connect an RNode in Ratspeak Core under **Network → Radio → Set up a radio** over **Bluetooth**, **USB** (not available on iPhone and iPad), or **Wi-Fi**.
+
+:::note[Wi-Fi RNode on desktop]
+Default desktop builds omit the `rnode-tcp` feature, so choosing **Wi-Fi** reports `"RNode TCP unsupported on this build"` unless you build with `rnode-tcp`. Android and iOS builds enable it.
+:::
+
+T-Deck Plus, T-Pager, and Cardputer Adv can also run the RNode mode included in Ratspeak Handheld. Boot them into RNode mode when Ratspeak Core controls their radio. See [LoRa and RNode](../networking/lora-and-rnode.md) and [supported boards](../hardware/rnode-and-supported-boards.md).
 
 ## Standalone handhelds \{#just-an-rsdeck-or-rscardputer}
+
 Ratspeak Handheld is the shared firmware for these devices:
 
 | Device | Available modes |
@@ -52,18 +63,20 @@ Ratspeak Handheld is the shared firmware for these devices:
 | M5Stack Cardputer Adv | Standalone messenger and RNode; Cap LoRa-1262 required for LoRa |
 | Elecrow ThinkNode M9 | Standalone messenger |
 
-The firmware uses rsReticulumLite and rsLXMFLite. Older material may call the device builds rsDeck, rsPager or rsCardputer; current downloads come from the [Ratspeak Handheld release](https://github.com/ratspeak/ratspeak-handheld/releases).
+The firmware uses rsReticulumLite and rsLXMFLite. Older material may call the device builds rsDeck, rsPager, or rsCardputer; current downloads come from the [Ratspeak Handheld releases](https://github.com/ratspeak/ratspeak-handheld/releases).
 
-Use the [flashing guide](../hardware/flashing-firmware.md) to choose the correct image, then the [handheld guide](../hardware/handheld-guide.md) for controls, messaging and storage. Hardware, input methods and features vary by device.
+Use the [flashing guide](../hardware/flashing-firmware.md) to pick the right image, then read the [handheld guide](../hardware/handheld-guide.md) for controls, messaging, and storage. Hardware, input methods, and features vary by device.
 
-## Self-hosted transport node
+## Servers and always-on nodes
 
-Run `rnsd-rs` when you want to operate a Reticulum transport node. Configure transport mode and the interfaces it should connect; starting a daemon alone does not establish those connections. Add `lxmd-rs` in propagation-node mode if you also want to store messages for later pickup.
+Run headless `ratspeakd` and `ratspeakctl` (from the Ratspeak Core releases) when you want a server without a graphical window. See [Headless servers](../ratspeak-core/headless.md).
 
-These services are useful for network operators and are not prerequisites for using the Ratspeak app. See [Infrastructure and ops](../deployment/infrastructure-and-ops.md).
+For standalone Reticulum and LXMF infrastructure daemons, run `rnsd-rs` (with `lxmd-rs` for an Offline Inbox). See [Infrastructure and ops](../deployment/infrastructure-and-ops.md) and [Offline Inbox with lxmd-rs](../deployment/offline-inbox-lxmd.md).
 
-## What you actually need
+A separate server is optional. You do not need one to use Ratspeak and Ratspeak Core.
 
-For messaging, you need an identity, a working interface and a route to the recipient or to an Offline Inbox. Local-network and radio connections can work without internet access. Internet TCP servers require an internet connection. Ratspeak messaging does not require a central account or a public IP address.
+## What you need to send a message
 
-Continue with [Install and platform setup](install-and-platform-setup.md) or [Your first session](your-first-session.md).
+To message someone, you need an identity in Ratspeak Core, an active connection, and a route to the recipient or to an Offline Inbox. Local network, Bluetooth Peer, and radio links work without internet access. Internet servers require an internet connection. No central account or public IP address is required.
+
+Continue with [Install and platform setup](install-and-platform-setup.md), or read [Upgrading from Ratspeak 1.x](upgrading-from-ratspeak-1x.md) if you already use Ratspeak 1.x on desktop.

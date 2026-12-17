@@ -1,68 +1,102 @@
 ---
 sidebar_position: 3
+description: Build Ratspeak Core 1.0.0, Ratspeak 2.0.0, and the standalone rsReticulum 1.6.0 and rsLXMF 1.6.0 tools from source across desktop and mobile.
 ---
 
 # Building from source
 
-Use this guide to build **Ratspeak 1.1.0**, or the **rsReticulum 1.6.0** and **rsLXMF 1.6.0** command-line tools. For an ordinary installation, use [Install & Platform Setup](../getting-started/install-and-platform-setup.md). iOS users can join the [public TestFlight](https://testflight.apple.com/join/AzzW4Jg6).
+Use this guide to build **Ratspeak Core 1.0.0** and **Ratspeak 2.0.0**, or the standalone **rsReticulum 1.6.0** and **rsLXMF 1.6.0** command-line tools. For ordinary installs, follow [Install & platform setup](../getting-started/install-and-platform-setup.md) and install both apps together on every platform. Desktop installers are strictly separate per app. For iPhone and iPad builds, see the [download page](https://ratspeak.org/download.html#mobile).
 
-## What you are building
+## Six-repository layout
 
-The shell examples use Bash on macOS/Linux, or Git Bash on Windows. The app needs five repositories in one parent directory:
-
-| Repository | Role |
-|---|---|
-| [Ratspeak](https://github.com/ratspeak/Ratspeak) | Desktop/mobile app and frontend. |
-| [rsReticulum](https://github.com/ratspeak/rsReticulum) | Reticulum networking. |
-| [rsLXMF](https://github.com/ratspeak/rsLXMF) | LXMF messaging. |
-| [rsLXST](https://github.com/ratspeak/rsLXST) | Experimental voice stack, enabled by default. |
-| [lrgp-rs](https://github.com/ratspeak/lrgp-rs) | Game protocol. |
-
-Keep all four siblings even when disabling voice: Cargo still needs to resolve the declared path dependencies. The app builds on rsReticulum 1.5.0, rsLXMF 1.5.0, and rsLXST 0.4.0; its manifest selects exact commits. Use a separate directory for standalone builds.
-
-## Select an exact source set
-
-For a released app, `release/dependency-set.json` at the **Ratspeak release tag** selects every sibling commit. A component's Cargo version is not its Git revision. Do not substitute a standalone tag or a branch tip for the manifest's commit.
-
-Install Git and Node.js first; this release uses Node **22.22.0** for its source tooling. From a directory where you want to keep the sources:
+The shell examples use Bash on macOS and Linux, or Git Bash on Windows. Place all six repositories side by side in one parent folder:
 
 ```bash
-git clone --branch v1.1.0 https://github.com/ratspeak/Ratspeak.git Ratspeak-source-tools
-node Ratspeak-source-tools/scripts/release/checkout-release-source.mjs \
-  --tag v1.1.0 --destination ratspeak-v1.1.0-source
-cd ratspeak-v1.1.0-source
-node Ratspeak/scripts/release/source-integrity.mjs verify-tags
+mkdir ratspeak-src && cd ratspeak-src
+git clone https://github.com/ratspeak/rsReticulum
+git clone https://github.com/ratspeak/rsLXMF
+git clone https://github.com/ratspeak/rsLXST
+git clone https://github.com/ratspeak/lrgp-rs
+git clone https://github.com/ratspeak/ratspeak-core
+git clone https://github.com/ratspeak/Ratspeak
 ```
 
-The helper fetches the exact component commits and verifies their annotated integration tags. It refuses conflicting or modified destinations; choose a new destination for an existing development tree. Its `--plan` option fetches product metadata and shows the selection, but does not complete component verification.
+| Repository | Version | Role |
+|---|---|---|
+| [rsReticulum](https://github.com/ratspeak/rsReticulum) | `1.6.0` | Reticulum networking stack and standalone tools. |
+| [rsLXMF](https://github.com/ratspeak/rsLXMF) | `1.6.0` | LXMF messaging library and `lxmd-rs`. |
+| [rsLXST](https://github.com/ratspeak/rsLXST) | `0.6.0` | Experimental voice stack (non-commercial license). |
+| [lrgp-rs](https://github.com/ratspeak/lrgp-rs) | `0.4.3` | Turn-based game protocol. |
+| [ratspeak-core](https://github.com/ratspeak/ratspeak-core) | `1.0.0` | Network host (`ratspeakd`), `ratspeakctl`, IPC crates, and Core app. |
+| [Ratspeak](https://github.com/ratspeak/Ratspeak) | `2.0.0` | Desktop and mobile messenger app; depends on `../ratspeak-core/crates/...`. |
 
-The resulting layout is:
+The resulting directory tree is:
 
 ```text
-ratspeak-v1.1.0-source/
-├── Ratspeak/
+ratspeak-src/
 ├── rsReticulum/
 ├── rsLXMF/
 ├── rsLXST/
-└── lrgp-rs/
+├── lrgp-rs/
+├── ratspeak-core/
+└── Ratspeak/
 ```
 
-GitHub's automatic Ratspeak source archive contains only the app repository. If packaging from archives, fetch all five exact revisions and retain these names. See the [versioned source-packaging guide](https://github.com/ratspeak/Ratspeak/blob/v1.1.0/docs/source-packaging.md) for manual/Nix packaging and offline source verification.
+Keep all siblings in place even when disabling optional features such as `lxst-voice`: Cargo still resolves the declared path dependencies. Use a separate folder when building standalone `rsReticulum` and `rsLXMF` tools.
 
-`Ratspeak/src-tauri` is a separate Cargo workspace. Its app build uses `src-tauri/Cargo.lock`; root workspace checks use `Ratspeak/Cargo.lock`. Keep both release lockfiles intact.
+## Reproducible release sources
+
+### Offline source tarballs (recommended)
+
+Each release provides a self-contained source archive with every repository at its pinned commit and vendored crates, plus SHA-256 hashes in `checksums-source.txt`:
+
+- `RatspeakCore-vX.Y.Z-source.tar.gz` (for Ratspeak Core, for example `v1.0.0`)
+- `Ratspeak-vX.Y.Z-source.tar.gz` (for Ratspeak, for example `v2.0.0`)
+
+Verify the hash, extract the archive, and build offline with `--offline --locked`:
+
+```bash
+sha256sum --strict -c checksums-source.txt
+tar -xzf RatspeakCore-v1.0.0-source.tar.gz
+```
+
+GitHub's automatic source archive contains only one repository and omits sibling dependencies and vendored crates.
+
+### From Git tags and `release/dependency-set.json`
+
+To reproduce a release from Git instead of a tarball, check out the release tag (`vX.Y.Z`) and the exact 40-character commits listed in `release/dependency-set.json` for each sibling. A crate's Cargo version is not its Git commit. In `ratspeak-core`, verify the sibling commits before building:
+
+```bash
+cd ratspeak-core
+node scripts/release/source-integrity.mjs verify-local
+```
+
+See `ratspeak-core`'s [source-packaging guide](https://github.com/ratspeak/ratspeak-core/blob/v1.0.0/docs/source-packaging.md) for `checkout-release-source.mjs` and Nix packaging details. Keep every workspace lockfile intact (`ratspeak-core/Cargo.lock`, `ratspeak-core/src-tauri/Cargo.lock`, `ratspeak-core/crates/ratspeak-shell/Cargo.lock`, and the corresponding lockfiles in `Ratspeak`).
 
 ## Common prerequisites
 
-Install [Rust through rustup](https://www.rust-lang.org/tools/install). The minimum supported Rust version is **1.90.0**; the release toolchain is **1.96.0**. Select the release toolchain for this checkout and install its Tauri CLI:
+Verified release toolchains from `release/dependency-set.json`:
+
+| Tool | Version |
+|---|---|
+| Rust (release) | `1.96.0` |
+| Rust (MSRV) | `1.90.0` |
+| Node.js | `22.22.0` |
+| `tauri-cli` | `2.12.4` |
+| Java (Android) | `17` |
+| Android NDK | `27.0.12077973` |
+| Xcode (iOS) | `27.2` |
+| iOS SDK | `27.2` |
+
+Install [Rust through rustup](https://www.rust-lang.org/tools/install), select the release toolchain inside `ratspeak-src`, and install the matching Tauri CLI:
 
 ```bash
 rustup toolchain install 1.96.0
-# Run inside ratspeak-v1.1.0-source:
 rustup override set 1.96.0
 cargo install tauri-cli --version 2.12.4 --locked
 ```
 
-On Windows, use the MSVC Rust toolchain, such as `1.96.0-x86_64-pc-windows-msvc`, for both the installation and override. Check the tools before continuing:
+On Windows, install and override the MSVC toolchain (such as `1.96.0-x86_64-pc-windows-msvc`). Confirm the tools are available:
 
 ```bash
 git --version
@@ -71,7 +105,7 @@ rustc --version
 cargo tauri --version
 ```
 
-The frontend is plain HTML, CSS and JavaScript. There is no npm install step. Its CSS helper needs Bash; on Windows, Git Bash supplies it.
+Both frontends are plain HTML, CSS, and JavaScript. There is no `npm install` step. The CSS concatenation script needs Bash (Git Bash supplies it on Windows).
 
 ## Platform setup
 
@@ -83,11 +117,11 @@ Install Xcode Command Line Tools:
 xcode-select --install
 ```
 
-For iOS, install the full Xcode app, launch it and finish its component setup. Release 1.1.0 records Xcode **27.2** and iOS SDK **27.2** in its dependency manifest.
+For iOS builds, install the full Xcode app (`27.2` with iOS SDK `27.2`), launch it once, and finish installing its components.
 
 ### Linux desktop
 
-Install the Tauri prerequisites and the app's native development libraries. On Debian/Ubuntu:
+Install the Tauri 2 prerequisites and native development libraries. On Debian/Ubuntu:
 
 ```bash
 sudo apt update
@@ -96,116 +130,144 @@ sudo apt install libwebkit2gtk-4.1-dev build-essential curl wget file \
   libasound2-dev libudev-dev libpcsclite-dev libdbus-1-dev pkg-config
 ```
 
-The AppImage bundles the installed GStreamer plugins for voice-memo and ringtone playback. To build it, also install:
+To build an AppImage with GStreamer plugins for voice-memo and ringtone playback, also install:
 
 ```bash
 sudo apt install dpkg-dev gstreamer1.0-plugins-base gstreamer1.0-plugins-good \
   gstreamer1.0-alsa gstreamer1.0-gl
 ```
 
-Other distributions use different package names. Follow [Tauri's prerequisites](https://v2.tauri.app/start/prerequisites/) for the WebView/toolchain setup, and install the corresponding ALSA, udev, PC/SC and D-Bus development packages. For Nix, assemble the source set and native dependencies in the package environment; the source-packaging guide above describes the sibling/lockfile contract.
+Other distributions use different package names; follow [Tauri's prerequisites](https://v2.tauri.app/start/prerequisites/) and install the matching ALSA, udev, PC/SC, and D-Bus development packages.
 
 ### Windows desktop
 
-Install Git for Windows, Microsoft C++ Build Tools with **Desktop development with C++**, and the Microsoft Edge WebView2 Runtime if it is absent. Use the MSVC Rust toolchain. See [Tauri's Windows prerequisites](https://v2.tauri.app/start/prerequisites/#windows) for installer details.
-
-PowerShell can run the build commands. Run the CSS helper through Git Bash, or make its `bash` command available to that shell.
+Install Git for Windows, Microsoft C++ Build Tools with **Desktop development with C++**, and the Microsoft Edge WebView2 Runtime if not already present. Use the MSVC Rust toolchain. See [Tauri's Windows prerequisites](https://v2.tauri.app/start/prerequisites/#windows). Run the Bash helper scripts through Git Bash, or put `bash` on your `PATH` when using PowerShell.
 
 ### Android
 
-Install Android Studio and its SDK Manager components: Android SDK Platform **36**, Platform-Tools, Build-Tools, Command-line Tools and NDK **27.0.12077973**. The release uses Java **17**. Set `JAVA_HOME` and `ANDROID_HOME` following [Tauri's Android prerequisites](https://v2.tauri.app/start/prerequisites/#android), then add the targets you intend to build:
+Install Android Studio and SDK Manager components: Android SDK Platform, Platform-Tools, Build-Tools, Command-line Tools, and NDK **27.0.12077973**, with Java **17**. Set `JAVA_HOME`, `ANDROID_HOME`, and `ANDROID_NDK_HOME`, then add the Rust targets:
 
 ```bash
 rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
 ```
 
-The Android project pins no `ndkVersion`, so with several NDKs installed the Tauri CLI and Gradle may not all select the pinned one. On macOS or Linux x86_64, the release's SDK-view helper exposes only the pinned NDK without changing the installed SDK. Run this from the Ratspeak repository, with an existing temporary directory outside the SDK as `SDK_VIEW_PARENT`:
-
-```bash
-SDK_VIEW_PARENT="${TMPDIR:-/tmp}"
-node scripts/release/android-sdk-view.mjs create \
-  --sdk "$ANDROID_HOME" --ndk 27.0.12077973 --parent "$SDK_VIEW_PARENT"
-```
-
-Use the returned `view` path for `ANDROID_HOME` and `ANDROID_SDK_ROOT`, and its `ndk/27.0.12077973` subdirectory for `ANDROID_NDK_HOME` and `NDK_HOME`, in the build shell. Keep that view available through Gradle and packaging. Check the build log's **Using installed NDK** line. This helper does not support Windows; Windows source builders must establish the same NDK selection in their own SDK setup. The [Android release workflow](https://github.com/ratspeak/Ratspeak/blob/v1.1.0/.github/workflows/release-android.yml) shows the complete release environment and validation.
-
-USB debugging and `adb devices` are needed when installing or debugging on a physical phone, not for producing an APK.
+If multiple NDKs are installed on macOS or Linux x86_64, `ratspeak-core/scripts/release/android-sdk-view.mjs` can create a temporary SDK view exposing only `27.0.12077973`.
 
 ### iOS
 
-iOS builds require macOS, full Xcode and CocoaPods:
+iOS builds require macOS, full Xcode (`27.2`), and CocoaPods:
 
 ```bash
 rustup target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios
 brew install cocoapods
 ```
 
-Physical-device builds need your own Apple development team and provisioning. The source project uses `org.ratspeak.apple` and the multicast networking entitlement. Approval for Ratspeak's distribution team does not give another developer team that entitlement; configure signing and the capabilities your own profile permits. Simulator builds cannot establish Bluetooth, Local Network or background behavior on a phone. See [Tauri's iOS prerequisites](https://v2.tauri.app/start/prerequisites/#ios).
+Physical-device builds require your own Apple development team, provisioning profiles, and matching App Group and entitlements (such as multicast networking) across both apps. Simulator builds cannot verify Bluetooth, Local Network, or device background behavior.
 
-## Build Ratspeak for desktop
+## Build Ratspeak Core (desktop)
 
-From the assembled source directory:
+:::warning[Use a throwaway folder for development]
+A development build opens your real profile unless you pass `--data-dir` or set `RATSPEAK_DATA_DIR`. Always point development runs at a throwaway directory so you do not modify or upgrade a live profile.
+:::
+
+Build **Ratspeak Core's host** (`ratspeakd` and `ratspeakctl`) first:
 
 ```bash
-cd Ratspeak
-bash dashboard/build-css.sh
-cd src-tauri
-cargo tauri dev -- --locked
+cd ratspeak-core
+cargo build --release -p ratspeak-host --bin ratspeakd --bin ratspeakctl
 ```
 
-For release bundles, use:
+On **Windows and Linux**, stage the debug host sidecar from the `ratspeak-core` repository root before running `cargo tauri dev`:
 
 ```bash
+bash src-tauri/scripts/build-host-sidecar.sh --debug
+```
+
+Then build the stylesheet and run or package the Ratspeak Core desktop app:
+
+```bash
+bash dashboard/build-css.sh
+cd src-tauri
+RATSPEAK_DATA_DIR=/tmp/ratspeak-dev cargo tauri dev -- --locked
+
+# Or build a release bundle:
 cargo tauri build -- --locked
 ```
 
-To disable the experimental voice feature, pass the Cargo option after Tauri's `--` separator:
+:::note[Default desktop host features]
+- Default desktop builds omit the `rnode-tcp` feature in `ratspeak-host/Cargo.toml` (only `ratspeak-host-android` and `ratspeak-host-ios` enable it by default). Add `--features rnode-tcp` if you need RNode-over-TCP on desktop.
+- To build `ratspeak-host` without the non-commercial `rsLXST` voice feature, pass `--no-default-features` and list the remaining desktop features you need (for example `--features serial,seed,ble,hardware,web-gateway`). Keep `rsLXST` in the sibling layout either way.
+:::
+
+## Build Ratspeak (desktop)
+
+Ratspeak requires Ratspeak Core's host to be running against the same profile (`--data-dir` or `RATSPEAK_DATA_DIR`). From the sibling `Ratspeak` repository:
 
 ```bash
-cargo tauri build -- --locked --no-default-features
-```
-
-Keep `rsLXST` in the source layout even for this build. Bundle output normally lands under `Ratspeak/src-tauri/target/release/bundle/` unless you override Cargo's target directory. Packaging produces the platform's `.app`/`.dmg`, `.msi`/`.exe`, or `.AppImage`/`.deb`/`.rpm`. A local build does not inherit the official release's signing credentials.
-
-## Build Ratspeak for Android
-
-From the assembled source directory, build an ARM64 debug APK:
-
-```bash
-cd Ratspeak
+cd ../Ratspeak
 bash dashboard/build-css.sh
 cd src-tauri
-cargo tauri android build --debug --target aarch64 --apk -- --locked
+RATSPEAK_DATA_DIR=/tmp/ratspeak-dev cargo tauri dev -- --locked
+
+# Or build a release bundle:
+cargo tauri build -- --locked
 ```
 
-The generated APK is normally under:
+Desktop installers are built and shipped separately for each app; Ratspeak does not package Ratspeak Core. Bundle outputs land under each repository's `src-tauri/target/release/bundle/`:
 
-```text
-Ratspeak/src-tauri/gen/android/app/build/outputs/apk/arm64/debug/app-arm64-debug.apk
-```
+- **macOS:** `.app` and `.dmg`
+- **Windows:** NSIS installer (`-windows-x64-setup.exe`)
+- **Linux:** `.AppImage`, `.deb`, and `.rpm`
 
-A debug APK uses a different signing key from the official release and cannot replace it as an ordinary update. Use a development device/profile and preserve any existing identity and data before planning installation. For an interactive development run, use `cargo tauri android dev` from `src-tauri`.
+Local builds do not inherit official release signing credentials.
 
-For release packaging, the versioned Android workflow shows the ABI split and signing inputs. Supply your own signing configuration; do not expect an unsigned/local APK to be interchangeable with a published one.
+## Build for Android
 
-## Build Ratspeak for iOS
+:::caution[Sign both Android APKs with the same key]
+Both APKs — **`org.ratspeak.core`** (Ratspeak Core) and **`org.ratspeak.android`** (Ratspeak) — must be signed with the **same signing key**, or they cannot connect on Android. A local or debug APK cannot connect to an official release APK or replace it in place.
+:::
 
-For an Apple Silicon simulator build, start in the assembled source directory:
+1. **Ratspeak Core (`org.ratspeak.core`):** with `ANDROID_HOME`, `ANDROID_NDK_HOME`, and Java 17 set, run from `ratspeak-core`:
 
-```bash
-cd Ratspeak
-bash dashboard/build-css.sh
-cd src-tauri
-cargo tauri ios build --debug --target aarch64-sim -- --locked
-```
+   ```bash
+   android/build-network-apk.sh --release
+   ```
 
-Use `cargo tauri ios dev` for interactive simulator/device development. Production IPA export additionally needs the appropriate signing/profile setup; the [iOS release workflow](https://github.com/ratspeak/Ratspeak/blob/v1.1.0/.github/workflows/release-ios.yml) records the build and entitlement checks.
+   This writes the APK to `dist/android/`.
 
-If a packaged build tries to load a local development server, check for shell overrides such as `TAURI_CONFIG` and `TAURI_DEV_HOST`. A packaged app should load its bundled assets.
+2. **Ratspeak (`org.ratspeak.android`):** from `Ratspeak`, build and sign with the same key:
 
-For normal device use, [TestFlight](https://testflight.apple.com/join/AzzW4Jg6) avoids the source/signing setup. iOS still controls permissions and background execution; an app build is not a headless daemon. Use BLE or an RNode TCP bridge for radios: iOS does not expose general USB serial devices to Ratspeak.
+   ```bash
+   bash dashboard/build-css.sh
+   cd src-tauri
+   cargo tauri android build --debug --target aarch64 --apk -- --locked
+   ```
 
-## Build rsReticulum
+   Configure matching signing keys in both Android projects for release builds, or use `cargo tauri android dev` during local development.
+
+## Build for iOS
+
+1. **Ratspeak Core:** from `ratspeak-core`, run:
+
+   ```bash
+   ios/build-device.sh
+   ```
+
+   This builds a signed app with Xcode.
+
+2. **Ratspeak:** from `Ratspeak`, build for the Apple Silicon simulator or run on a device with matching signing:
+
+   ```bash
+   bash dashboard/build-css.sh
+   cd src-tauri
+   cargo tauri ios build --debug --target aarch64-sim -- --locked
+   ```
+
+   Use `cargo tauri ios dev` for interactive runs. If a packaged build tries to reach a local dev server, clear shell overrides such as `TAURI_CONFIG` and `TAURI_DEV_HOST`.
+
+For ordinary iOS installs, use the [download page](https://ratspeak.org/download.html#mobile). iOS does not expose general USB serial devices; use Bluetooth LE or an RNode TCP bridge.
+
+## Build rsReticulum \{#build-rsreticulum}
 
 Use a **separate source directory** for the standalone tools:
 
@@ -228,11 +290,11 @@ Print the starter configuration to inspect it:
 ./target/release/rnsd-rs --exampleconfig
 ```
 
-Choose your configuration and interfaces using [Configuration reference](configuration-reference.md) and [Infrastructure & Ops](../deployment/infrastructure-and-ops.md). Do not redirect the example over an existing configuration. Standalone defaults such as `~/.rsReticulum` are separate from the app's identity-specific network directory.
+Choose your configuration and interfaces using [Configuration reference](configuration-reference.md) and [Infrastructure & Ops](../deployment/infrastructure-and-ops.md). Do not redirect the example over an existing configuration. Standalone defaults such as `~/.rsReticulum` are separate from Ratspeak Core's identity-specific network directory.
 
-## Build rsLXMF
+## Build rsLXMF \{#build-rslxmf}
 
-In that same standalone source directory, rsLXMF depends on the sibling rsReticulum 1.6.0 checkout:
+In that same standalone source directory, `rsLXMF` depends on the sibling `rsReticulum` 1.6.0 checkout:
 
 ```bash
 cd ../rsLXMF
@@ -244,24 +306,21 @@ The daemon is `target/release/lxmd-rs`; `lxmd-rs --version` prints `lxmd-rs 1.6.
 
 ## Mobile and the protocol repos
 
-The mobile app compiles rsReticulum and rsLXMF as Rust libraries; it does not require separate `rnsd-rs` or `lxmd-rs` installations. For protocol development, edit the matching sibling, rebuild the app for that target and record the changed source set. That development tree is no longer an unchanged release reconstruction.
+Mobile builds embed `rsReticulum` and `rsLXMF` inside Ratspeak Core's native host library (`ratspeak-host-android` and `ratspeak-host-ios`); they do not require separate `rnsd-rs` or `lxmd-rs` installations. For protocol development, edit the matching sibling checkout and rebuild Ratspeak Core for that target.
 
 ## Ratspeak Handheld
 
-T-Deck Plus, T-Pager, Cardputer Adv and M9 use the unified `ratspeak-handheld` repository. Follow its [firmware build procedure](../hardware/flashing-firmware.md#build-from-source) for the selected release and board. Handheld 2.4.0 has an M9 Standalone image only; Launcher and RNode instructions apply to the other supported boards.
+T-Deck Plus, T-Pager, Cardputer Adv, and M9 use the unified `ratspeak-handheld` repository. Follow its [firmware build procedure](../hardware/flashing-firmware.md#build-from-source) for the selected release and board. Handheld 2.4.0 has an M9 Standalone image only; Launcher and RNode instructions apply to the other supported boards.
 
-Normal firmware builds use the included Rust archives and do not need this desktop sibling layout. `tools/release_identity.json` records the firmware/source identity. Keep firmware components from the same build and validate the package before flashing. The earlier `rsDeck`, `rsPager` and `rsCardputer` repositories describe their historical releases.
+Normal firmware builds use the included Rust archives and do not need the six-repo desktop layout. `tools/release_identity.json` records the firmware source identity. Keep firmware components from the same build and validate the package before flashing. The earlier `rsDeck`, `rsPager`, and `rsCardputer` repositories describe historical releases.
 
 ## Common build problems
 
-**Cargo cannot find a sibling crate.** Check the five-directory layout and the manifest commits. Disabling voice does not make a missing `rsLXST` path valid.
-
-**`cargo tauri` is missing or rejects an option.** Check `cargo tauri --version`; this release uses 2.12.4. Cargo options such as `--locked` and `--no-default-features` go after the `--` separator.
-
-**Linux fails while linking native libraries.** Install the matching development packages, including WebKitGTK 4.1, ALSA, PC/SC and D-Bus. Include the missing library name and distribution/version in a report.
-
-**Windows fails while compiling native code.** Check the C++ workload and the MSVC Rust target in the build terminal.
-
-**Android cannot find or selects the wrong NDK.** Check the SDK paths, the installed pinned NDK and the actual Tauri selection in the build log. A working `adb` connection does not verify the build toolchain.
-
-**iOS signing fails.** Check the chosen team, bundle identifier, profile and multicast entitlement together. Use a simulator build to separate compilation problems from device provisioning problems.
+- **Cargo cannot find a sibling crate.** Check the six-directory layout and the pinned commits in `release/dependency-set.json`. Disabling voice does not make a missing `rsLXST` path valid.
+- **Windows or Linux `cargo tauri dev` fails to find the host sidecar.** Run `bash src-tauri/scripts/build-host-sidecar.sh --debug` from the `ratspeak-core` root first.
+- **`cargo tauri` is missing or rejects an option.** Check `cargo tauri --version`; this release uses `2.12.4`. Cargo flags such as `--locked` and `--no-default-features` go after the `--` separator.
+- **Linux fails while linking native libraries.** Install the matching development packages, including WebKitGTK 4.1, ALSA, udev, PC/SC, and D-Bus.
+- **Windows fails while compiling native code.** Check the C++ workload and the MSVC Rust target in the build terminal.
+- **Android builds succeed, but Ratspeak cannot connect to Ratspeak Core.** Verify both `org.ratspeak.core` and `org.ratspeak.android` were signed with the exact same key.
+- **Android cannot find or selects the wrong NDK.** Check `ANDROID_HOME`, `ANDROID_NDK_HOME`, Java 17, and NDK `27.0.12077973` in the build log.
+- **iOS signing fails.** Check the Apple team, bundle identifiers, provisioning profiles, App Group, and multicast entitlement together. Use a simulator build to separate compilation errors from device provisioning.

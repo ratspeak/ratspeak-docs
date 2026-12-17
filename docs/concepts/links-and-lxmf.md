@@ -1,5 +1,6 @@
 ---
 sidebar_position: 6
+description: How Reticulum links, channels, buffers, resources, and LXMF delivery modes, Offline Inboxes, stamps, and tickets work.
 ---
 
 # Links and LXMF
@@ -51,7 +52,7 @@ The signing key for a packet receipt proof depends on the proof sender's role. W
 
 ## Link Timers
 
-The defaults below describe the Reticulum source bundled with Ratspeak 1.1.0:
+The defaults below match `rsReticulum` 1.6.0 (used by Ratspeak Core 1.0.0):
 
 | Timer | Default behavior |
 |-------|------------------|
@@ -133,17 +134,17 @@ LXMF can deliver a message three ways.
 | **Opportunistic** | Send a small encrypted message as one Reticulum packet with no link setup and await its packet proof | Tiny notes, alerts, and low-overhead traffic |
 | **Propagated / Offline Inbox** | Store the encrypted message in an Offline Inbox until the recipient asks for it | Offline recipients and delay-tolerant messaging |
 
-The default opportunistic content ceiling is 287 bytes, but title, fields, serialization and stamps reduce the usable text budget. The complete message must fit one encrypted packet. Oversized opportunistic messages use Direct delivery; Direct messages that do not fit a link packet use a resource.
+The default opportunistic content ceiling is 287 bytes, but title, fields, serialization, and stamps reduce the usable text budget. The complete message must fit one encrypted packet. Oversized opportunistic messages use Direct delivery; Direct messages that do not fit a link packet use a resource.
 
-In Ratspeak 1.1.0, **Automatic** uses Opportunistic for ordinary text only when it knows a recipient ratchet and has no reusable active or pending link. Otherwise it uses Direct. Attachments and game traffic use Direct. When Offline Inbox is configured, an eligible failed live delivery can fall back to it. **Propagated** means an inbox accepted the message, not that the recipient has read or received it. The app exposes its current transfer limits; do not use the packet ceiling as a chat length limit.
+In Ratspeak, **Automatic** uses Opportunistic for ordinary text only when Ratspeak Core knows a recipient ratchet and has no reusable active or pending link. Otherwise it uses Direct. Attachments and game traffic use Direct. When Offline Inbox is configured, an eligible failed live delivery can fall back to it. **Propagated** means an inbox accepted the message, not that the recipient has read or received it. Ratspeak exposes its current transfer limits from the host; do not use the packet ceiling as a chat length limit.
 
 ## Offline Inboxes \{#propagation-nodes}
 
-An Offline Inbox is a Reticulum node running LXMF software such as `lxmd-rs` that stores encrypted messages for recipients who are offline or not currently reachable. When the recipient comes online, their client asks the inbox for waiting mail. The technical LXMF term is **propagation node**, the name you will see in Reticulum tools, `lxmd-rs`, and protocol documentation.
+An Offline Inbox (also called a propagation node) is a Reticulum node running `lxmd-rs` or Ratspeak Core's hosted Offline Inbox that stores encrypted messages for recipients who are offline or not currently reachable. When the recipient comes online, their client asks the inbox for waiting mail. You will see the technical LXMF term in Reticulum tools, `lxmd-rs`, and protocol documentation.
 
 Offline Inboxes do not need plaintext access to the messages they store. They are useful because they provide availability, not because they are trusted with content.
 
-They are also how messaging can feel reliable on a mesh that is not always fully connected. Your recipient does not have to be online at the exact moment you press send: the sender deposits the message in a suitable inbox, and the recipient later syncs from an inbox that holds it. Each inbox asks senders for a stamp at a cost it sets. Storage limits, expiry and inbox availability still affect pickup.
+They are also how messaging can stay reliable on a mesh that is not always fully connected. Your recipient does not have to be online at the exact moment you press send: the sender deposits the message in a suitable inbox, and the recipient later syncs from an inbox that holds it. Each inbox asks senders for a stamp at a cost it sets. Storage limits, expiry, and inbox availability still affect pickup.
 
 ## Stamps and Tickets
 

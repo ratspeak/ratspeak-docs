@@ -1,28 +1,33 @@
 ---
 sidebar_position: 2
+description: Connect RNode LoRa radios in Ratspeak Core and standalone rsReticulum, choose presets, configure regional bands and airtime limits, and use RNode over TCP.
 ---
 
 # LoRa radio interfaces
 
-An RNode is a compatible radio running the RNode control protocol. Check the exact board, radio chip, firmware and connection mode; a LoRa-capable board alone is not enough. This page covers Ratspeak **1.1.0** and Ratspeak Handheld **2.4.0 beta** defaults.
+An RNode is a compatible radio running the RNode control protocol. Check the exact board, radio chip, firmware, and connection mode; a LoRa-capable board alone is not enough. This page covers [Ratspeak Core](../ratspeak-core/network.md) **1.0.0** and Ratspeak Handheld **2.4.0** defaults. Radio interfaces live in **Ratspeak Core**, not in Ratspeak the messenger.
 
 LoRa can provide a radio path without internet or cellular service. Range and throughput depend on the radio settings, antenna, terrain, interference and network load. Test a short direct exchange before adding hops or larger transfers.
 
-## Connecting an RNode in Ratspeak
+## Connecting an RNode in Ratspeak Core \{#connecting-an-rnode-in-ratspeak}
 
-In **Network**, turn on **Radio** to open **Set up a radio**. Its first step asks how the radio is connected; the choices depend on platform:
+In **Ratspeak Core**, open **Network** and turn on **Radio** to open **Set up a radio**. Its first step asks how the radio is connected; the choices depend on platform:
 
-- **USB** — on desktop (Linux, macOS, Windows), the radio enumerates as a serial port; select it from the list. On Android phones with USB host mode, use a USB-C OTG cable and grant the per-device permission prompt the first time you plug in.
-- **Bluetooth** — desktop and mobile. Use the firmware’s pairing procedure, then scan. Follow the app/OS prompt for that radio; on Android, Ratspeak presents the RNode PIN prompt itself. A retained bond can be reused, but pairing may be needed again after an OS/radio reset.
-- **Wi-Fi** — desktop and mobile. Use this when the RNode's KISS stream is exposed over a local TCP bridge, for example by firmware with TCP support or by a nearby always-on host attached to the radio.
+- **USB** — on desktop (Linux, macOS, Windows), the radio enumerates as a serial port; select it from the list. On Android phones with USB host mode, use a USB-C OTG cable and grant the per-device permission prompt the first time you plug in (see [Ratspeak Core on Android](../ratspeak-core/android.md)).
+- **Bluetooth** — desktop and mobile. Use the firmware’s pairing procedure, then scan. Follow the app/OS prompt for that radio; on Android, Ratspeak Core presents the RNode PIN prompt itself, and supports one enabled BLE RNode at a time. A retained bond can be reused, but pairing may be needed again after an OS/radio reset.
+- **Wi-Fi** — Android and iOS enable `rnode-tcp`. The UI also shows **Wi-Fi** (`tcp://`) on desktop, **but default desktop builds omit the `rnode-tcp` feature** and return `"RNode TCP unsupported on this build"` unless built with it enabled. Use this when the RNode's KISS stream is exposed over a local TCP bridge, for example by firmware with TCP support or by a nearby always-on host attached to the radio.
 
-iOS offers **Bluetooth** and **Wi-Fi**. If a radio isn't listed, check pairing mode or the cable and choose **Scan again**. Choose **Next**, set a name, region, and preset, then choose **Connect radio**. Ratspeak writes the interface config and brings it up immediately — no manual config file editing. Pause the old connection before switching the same radio between USB, Bluetooth or Wi-Fi. Do not assume the app can identify every physical-device conflict across different endpoints or other hosts.
+iPhone and iPad have no general USB serial and offer **Bluetooth** and **Wi-Fi** only (see [Ratspeak Core on iPhone and iPad](../ratspeak-core/iphone-and-ipad.md)). If a radio isn't listed, check pairing mode or the cable and choose **Scan again**. Choose **Next**, set a name, region, and preset, then choose **Connect radio**. Ratspeak Core writes the interface config and brings it up immediately — no manual config file editing. Pause the old connection before switching the same radio between USB, Bluetooth, or Wi-Fi. Do not assume Ratspeak Core can identify every physical-device conflict across different endpoints or other hosts.
 
 ## RNode over TCP
 
-RNode TCP is still a LoRa radio interface. It is not the same thing as a normal **TCP Client** interface. A TCP Client connects Ratspeak to another Reticulum node or hub; RNode TCP connects Ratspeak to the radio's RNode/KISS control stream, then packets still go over LoRa on the air.
+RNode TCP is still a LoRa radio interface. It is not the same thing as a normal **TCP Client** interface. A TCP Client connects Ratspeak Core to another Reticulum node or hub; RNode TCP connects Ratspeak Core to the radio's RNode/KISS control stream, then packets still go over LoRa on the air.
 
-Under **Wi-Fi**, enter the **Radio address** as `host`, `host:port`, `tcp://host`, or `tcp://host:port`. If you omit the port, Ratspeak uses the RNode TCP default port `7633`. IPv6 literals should use brackets when a port is present, for example `tcp://[fd00::10]:7633`.
+:::note[Default desktop builds omit `rnode-tcp`]
+Android and iOS builds of Ratspeak Core enable `rnode-tcp`. Default desktop builds still show the **Wi-Fi** (`tcp://`) option in **Set up a radio**, but omit the `rnode-tcp` feature and return `"RNode TCP unsupported on this build"` unless you compile with `rnode-tcp` enabled.
+:::
+
+Under **Wi-Fi**, enter the **Radio address** as `host`, `host:port`, `tcp://host`, or `tcp://host:port`. If you omit the port, Ratspeak Core uses the RNode TCP default port `7633`. IPv6 literals should use brackets when a port is present, for example `tcp://[fd00::10]:7633`.
 
 Keep RNode TCP on a trusted LAN, hotspot, or VPN unless the bridge itself adds authentication. Anyone who can open the raw radio control stream can spend your airtime and change how the attached radio behaves.
 
@@ -54,7 +59,7 @@ speeds. Real transfers are slower because each message needs extra radio data,
 and radios may have to wait or retry. “Turbo” means fastest within its group:
 Long Turbo is still slower than Medium Slow.
 
-These presets are shared by the app's RNode picker and handheld 2.4.0 Standalone
+These presets are shared by Ratspeak Core's RNode picker and handheld 2.4.0 Standalone
 mode. New or reset settings use Medium Fast; existing saved settings are retained.
 Older rsDeck, rsPager and rsCardputer releases used Long Fast as their default.
 
@@ -100,7 +105,7 @@ mode, the connected host controls the radio settings.
 
 ## Tunable parameters
 
-Presets are starting points. The underlying parameters Ratspeak writes to the RNode are:
+Presets are starting points. The underlying parameters Ratspeak Core writes to the RNode are:
 
 - **Frequency** — center frequency in Hz. Must match the regional band, stay inside any sub-band restrictions, and ideally avoid channels heavily used by other LoRa traffic in your area.
 - **Spreading factor (catalog range SF 5–12; hardware support varies)** — higher SF = greater sensitivity / range, exponentially longer airtime. Each increment doubles symbol duration at the same bandwidth; complete packet airtime also depends on payload, coding and preamble.
@@ -116,12 +121,12 @@ Frequency, spreading factor, bandwidth and packet format must be compatible. Mat
 The region picker is a set of software defaults, not a radio authorization. Check the frequency, occupied bandwidth, power/EIRP, antenna and airtime rules for the place and radio service where you will transmit.
 
 The exact handheld region defaults are **915000000 Hz** (Americas and Australia),
-**868000000 Hz** (Europe / EU868), and **923000000 Hz** (Asia). The desktop/mobile
+**868000000 Hz** (Europe / EU868), and **923000000 Hz** (Asia). Ratspeak Core's
 RNode picker also offers **433000000 Hz** (433 MHz / UHF); that is not a handheld
 region preset and requires suitable radio hardware.
 
 The handheld region picker sets a default center frequency without setting power
-or airtime caps. The desktop/mobile RNode picker also prefills a long-window
+or airtime caps. Ratspeak Core's RNode picker also prefills a long-window
 airtime limit of **1%** for Europe; other regions leave it unset. These software
 defaults do not establish compliance for your installation.
 
@@ -134,7 +139,7 @@ For installations where you must stay under a regulatory duty cycle (notably the
 - **Long-window limit** — percent of a long rolling window the radio is allowed to transmit.
 - **Short-window limit** — percent of a short rolling window the radio is allowed to transmit.
 
-The app sends configured caps to compatible RNode firmware. They can delay outgoing traffic; inspect the reported airtime state when a radio stops sending. The setting does not certify regulatory compliance. Set them per-interface in the radio's advanced config; the Europe region prefills the long-window cap to **1%**, while short-window caps and other regions' long-window caps are unset by default. These are host-managed RNode settings, not handheld standalone region settings.
+Ratspeak Core sends configured caps to compatible RNode firmware. They can delay outgoing traffic; inspect the reported airtime state when a radio stops sending. The setting does not certify regulatory compliance. Set them per-interface in the radio's advanced config; the Europe region prefills the long-window cap to **1%**, while short-window caps and other regions' long-window caps are unset by default. These are host-managed RNode settings, not handheld standalone region settings.
 
 Leaving a cap unset sends no command for that limit; it does not explicitly clear a cap already on the radio.
 
@@ -170,7 +175,7 @@ Standalone rsReticulum supports `RNodeMultiInterface` for compatible multi-inter
     flow_control = false
 ```
 
-The app’s **Set up a radio** flow configures an `RNodeInterface`; do not assume it automatically creates a multi-radio configuration. For a multi-interface installation, verify the firmware’s virtual-port layout and the selected daemon release’s configuration support. Use a single-radio setup until that mapping is established.
+Ratspeak Core's **Set up a radio** flow configures an `RNodeInterface`; do not assume it automatically creates a multi-radio configuration. For a multi-interface installation, verify the firmware’s virtual-port layout and the selected daemon release’s configuration support. Use a single-radio setup until that mapping is established.
 
 ## Practical notes
 

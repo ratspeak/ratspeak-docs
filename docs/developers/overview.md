@@ -5,7 +5,7 @@ description: Map of Ratspeak Rust workspaces, api/stability.json crate tiers, Ca
 
 # Developers overview and crate map
 
-The Ratspeak ecosystem is organized as independent Rust workspaces (edition 2024; protocol workspaces use `resolver = "2"`, `Ratspeak` uses `resolver = "3"`, and `Ratspeak/src-tauri` uses edition 2021 for Tauri v2). Every protocol crate is engineered and CI-tested for byte-exact wire interoperability with Python Reticulum and LXMF.
+The Ratspeak ecosystem is organized as independent Rust workspaces (edition 2024; protocol workspaces use `resolver = "2"`, `ratspeak-core` uses `resolver = "3"`, and `src-tauri/` shells use edition 2021 for Tauri 2). Every protocol crate is engineered and CI-tested for byte-exact wire interoperability with Python Reticulum and LXMF.
 
 ## Repository overview
 
@@ -18,7 +18,8 @@ The Ratspeak ecosystem is organized as independent Rust workspaces (edition 2024
 | [`lxmface`](lxmface.md) | Deterministic SVG identicons from LXMF hashes (Rust & JS) | `1.85+` | Crate root | MIT |
 | `rsReticulumLite` / `rsLXMFLite` | `no_std`, zero-allocation MCU protocol ports (`rns-lite-core`, `lxmf-lite-core`) | `1.87+` | `MicroNode` / `SmallNode` / `LiteNode` | Reticulum License |
 | `ratspeak-handheld` | Unified ESP32-S3 firmware + Rust→C staticlib FFI (`libratspeak_protocol.a`) | Pinned Xtensa / ESP32 | `protocol/include/ratspeak_protocol.h` | Reticulum License (+ LXST / GPLv3) |
-| `Ratspeak` | Desktop & mobile Tauri 2 app (`ratspeak-{core,db,runtime,tauri}`, `rsnode-update`) | `1.90+` | Internal app crates (not a public SDK) | Reticulum License (+ LXST) |
+| [`ratspeak-core`](https://github.com/ratspeak/ratspeak-core) (`1.0.0`) | Network host (`ratspeakd`), CLI (`ratspeakctl`), API/IPC crates, and desktop/mobile Core app (14 workspace members plus `ratspeak-shell` and `src-tauri`) | `1.90+` (release `1.96.0`) | `ratspeak-api`, `ratspeak-ipc-client`, or `ratspeakctl` | Reticulum License (+ LXST; PolyForm Noncommercial 1.0.0 for bridge crates) |
+| [`Ratspeak`](https://github.com/ratspeak/Ratspeak) (`2.0.0`) | Desktop & mobile Tauri 2 messenger app (client of `ratspeak-core`) | `1.90+` (release `1.96.0`) | Connects to `ratspeak-core` over host IPC | Reticulum License (see [Licenses](../reference/licenses.md)) |
 
 ## Crate stability tiers (`api/stability.json`)
 
@@ -27,10 +28,10 @@ Each host Rust repository tracks its public API snapshots and per-crate stabilit
 | Tier | Crates | Integration guidance |
 |---|---|---|
 | **`candidate-stable`** | `rns-identity`, `rns-link`, `rns-protocol`, `rns-interface`, `lxmf-core` | Reviewed API surface; breaking changes require a migration guide (for example `api/migrations/1.6.md`) and a minor release bump. For `lxmf-core`, start at `lxmf_core::message_api`; router/delivery orchestration remains provisional. |
-| **`provisional`** | `rns-crypto`, `rns-wire`, `rns-transport`, `rns-runtime`, `lrgp`, `rsnode-update` | Prefer the canonical facade (`rns_runtime::prelude`, `lrgp::protocol`). Low-level actor, RPC, mailbox, router, and store modules remain module-qualified and may evolve across minor releases. |
+| **`provisional`** | `rns-crypto`, `rns-wire`, `rns-transport`, `rns-runtime`, `lrgp`, `ratspeak-api`, `rsnode-update` | Prefer the canonical facade (`rns_runtime::prelude`, `lrgp::protocol`). Low-level actor, RPC, mailbox, router, and store modules remain module-qualified and may evolve across minor releases. `ratspeak-api` is versioned `1.x` (currently `1.1`, additive within `1.x`). |
 | **`experimental`** | `rns-ratkey`, `lxst-core`, `lxst-rns`, `lxst-telephony`, `lxst-embedded`, `lxst-codec2` | Active development; pin exact Git tags or commits. |
 | **`tool-internal`** | `rns-tools`, `rns-git`, `lxmf-tools` | Library targets exist to support the CLI binaries (`rnsd-rs`, `lxmd-rs`, `rngit-rs`), not external library consumers. |
-| **`application-internal`** | `ratspeak-core`, `ratspeak-db`, `ratspeak-runtime`, `ratspeak-tauri`, `ratspeak` | Internal to the Ratspeak desktop/mobile app; not a stable public SDK. |
+| **`application-internal`** | `ratspeak-common`, `ratspeak-db`, `ratspeak-runtime`, `ratspeak-diagnostics`, `ratspeak-host`, `ratspeak-ipc`, `ratspeak-ipc-client`, `ratspeak-bridge`, `ratspeak-bridge-runtime`, `ratspeak-shell`, `ratspeak-core` | Internal to Ratspeak Core and Ratspeak; use protocol crates or the versioned host IPC contract for integrations. |
 
 ## Depending on Ratspeak crates
 
@@ -58,7 +59,7 @@ lxmf-core   = { path = "../rsLXMF/crates/lxmf-core" }
 lrgp        = { path = "../lrgp-rs" }
 ```
 
-When rebuilding the `Ratspeak` app itself, always assemble exact sibling commits from `release/dependency-set.json` as shown in [Building from source](../reference/building-from-source.md).
+When rebuilding `ratspeak-core` (`1.0.0`) or `Ratspeak` (`2.0.0`), assemble the six-repository sibling layout using the offline source archives or `release/dependency-set.json` as shown in [Building from source](../reference/building-from-source.md).
 
 ## Generating local rustdoc & running API checks
 
@@ -91,9 +92,10 @@ cargo check --manifest-path api/fixtures/Cargo.toml --locked
 
 | Component group | License | Key terms |
 |---|---|---|
-| `rsReticulum`, `rsLXMF`, `rsReticulumLite`, `rsLXMFLite`, `Ratspeak` (without `lxst-voice`), `ratspeak-handheld` core | **Reticulum License** | Permissive use, modification, distribution, and commercial sale — with three conditions: no harm-built systems, no AI/LLM training, and retain notices. |
+| `rsReticulum`, `rsLXMF`, `rsReticulumLite`, `rsLXMFLite`, `ratspeak-core` (excluding `lxst-voice` and bridge crates), `Ratspeak`, `ratspeak-handheld` core | **Reticulum License** | Permissive use, modification, distribution, and commercial sale — with three conditions: no harm-built systems, no AI/LLM training, and retain notices. |
 | `lrgp-rs`, `lrgp-py`, `lxmface` | **MIT** | Standard permissive MIT license (does not alter the license of host apps that embed them). |
-| `rsLXST` (`lxst-*`) | **LXST License** | Non-commercial, Ratspeak-specific voice/media component; disable in `Ratspeak` builds with `--no-default-features`. |
+| `ratspeak-bridge`, `ratspeak-bridge-runtime` | **PolyForm Noncommercial License 1.0.0** | Non-commercial license covering the phone-access bridge in `ratspeak-core`. |
+| `rsLXST` (`lxst-*`) | **LXST License** | Non-commercial, Ratspeak-specific voice/media component; omit `lxst-voice` when building `ratspeak-host` with `--no-default-features` plus the remaining features you need. |
 
 See [Licenses](../reference/licenses.md) for full license texts and third-party notices.
 
@@ -101,5 +103,5 @@ See [Licenses](../reference/licenses.md) for full license texts and third-party 
 
 - Start coding in Rust: [Reticulum in Rust](quickstart-reticulum-rust.md), [LXMF in Rust](quickstart-lxmf-rust.md), or [Building games with LRGP](building-lrgp-games.md).
 - Embedded & MCU work: [Embedded Lite & Handheld FFI](embedded-lite-and-handheld.md).
-- App development: [App architecture & contributing](app-architecture-and-contributing.md), [Building from source](../reference/building-from-source.md), and [Tauri IPC reference](../reference/tauri-ipc-reference.md).
+- App development: [App architecture & contributing](app-architecture-and-contributing.md), [Building from source](../reference/building-from-source.md), and [Host IPC reference](../reference/tauri-ipc-reference.md).
 - Component references: [rsReticulum](rsreticulum.md), [rsLXMF](rslxmf.md), [LRGP](lrgp.md), [Git over Reticulum](rngit.md), [LXMFace](lxmface.md), [Ratkey](ratkey.md), and [rsLXST](rslxst.md).

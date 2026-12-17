@@ -39,20 +39,20 @@ Continuous cross-platform interoperability results between Rust and Python nodes
 - **LXMF stamp form (`rsLXMF 1.6.0+`):** Message, propagation, and peering stamps are made over the material itself, as in LXMF 1.3.2. The expanded form is still accepted. Default costs follow LXMF 1.3.2: propagation 22.5, peering 23.2, and remote peering up to 31.5.
 - **Discovery auto-connect (`rsReticulum 1.6.0+`):** `rnsd-rs` auto-connects to discovered Backbone hubs announced by Reticulum 1.6.1 or later, or rsReticulum 1.6.0 or later. A discoverable interface is published only from a transport instance or one with `static_transport_identity = yes`.
 - **SQLite state stores (`1.5.0+`):** `rsReticulum` (`storage/known_destinations.db`, `storage/cache/announces.db`) and `rsLXMF` (`storage/lxmf/state.db`) use the same SQLite persistence formats as Python Reticulum 1.6.x and LXMF 1.3.x.
-- **Bluetooth Peer UUID (`Ratspeak 1.1.0+`):** The BLE Peer GATT service UUID changed in Ratspeak `1.1.0` (`13370001-c7cb-4de2-98de-5d87fa06443d`). Both devices must run `1.1.0+` to discover each other over Bluetooth Peer. The wire protocol is in [Bluetooth Peer protocol](bluetooth-peer-protocol.md).
+- **Bluetooth Peer UUID (historical `1.1.0` change):** The BLE Peer GATT service UUID changed in legacy Ratspeak `1.1.0` (`13370001-c7cb-4de2-98de-5d87fa06443d`). Both devices must run Ratspeak Core `1.0.0+` (or legacy Ratspeak `1.1.0+`) to discover each other over Bluetooth Peer. The wire protocol is in [Bluetooth Peer protocol](bluetooth-peer-protocol.md).
 - **LXMF MessagePack fields (`set_msgpack_field`):** Structured fields (`0xFB`/`0xFD` for LRGP, `FIELD_TICKET`, `FIELD_REACTION`, `FIELD_RESULTS`) must be encoded as native MessagePack types rather than binary byte blobs to interoperate with Python LXMF.
 
 ## Intentional operational differences
 
-To allow Ratspeak, standalone Rust daemons, and Python Reticulum to coexist cleanly on the same machine without clobbering files or ports, default storage roots and shared-instance ports are intentionally distinct:
+To allow Ratspeak Core, standalone Rust daemons, and Python Reticulum to coexist cleanly on the same machine without clobbering files or ports, default storage roots and shared-instance ports are intentionally distinct:
 
 | Runtime | Default config / data directory | Default shared-instance ports |
 |---|---|---|
 | **Python `rnsd` / `lxmd`** | `~/.reticulum/` and `~/.lxmd/` | `37428` / `37429` |
 | **Standalone `rnsd-rs` / `lxmd-rs`** | `~/.rsReticulum/` and `~/.rsLXMF/` | `37428` / `37429` |
-| **Ratspeak app** | `<app data>/.ratspeak/identities/<hash>/reticulum/` | `37430` / `37431` |
+| **Ratspeak Core** | `<app data>/.ratspeak/identities/<hash>/reticulum/` | `37430` / `37431` |
 
-Pass `--config <dir>` to standalone tools to point them at any directory, or attach Ratspeak to an existing `rnsd` / `rnsd-rs` daemon via [Shared instances & topologies](../networking/shared-instances-and-topologies.md).
+Pass `--config <dir>` to standalone tools to point them at any directory, or attach Ratspeak Core to an existing `rnsd` / `rnsd-rs` daemon via [Shared instances & topologies](../networking/shared-instances-and-topologies.md).
 
 ## Next steps
 

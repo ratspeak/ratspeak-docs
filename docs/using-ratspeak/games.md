@@ -1,5 +1,7 @@
 ---
 sidebar_position: 4
+sidebar_label: Games
+description: Play turn-based Tic-Tac-Toe, Chess, and Four in a Row over LXMF in Ratspeak.
 ---
 
 # Games
@@ -10,7 +12,7 @@ Ratspeak tries live delivery first. If that fails and Offline Inbox is enabled w
 
 ## What the Games view does
 
-Open **Games** from the navigation, or from **More** on a phone. The list holds your games, filtered by **All**, **Active**, **Pending**, or **Done**. Games with a move waiting on you show an unread badge, the same way the Messages view marks unread conversations.
+Open **Games** from the sidebar on desktop, or from **Menu** on a phone. The list holds your games, filtered by **All**, **Active**, **Pending**, or **Done**. Games with a move waiting on you show an unread badge, the same way the Messages view marks unread conversations.
 
 With no game selected, the Games home shows:
 

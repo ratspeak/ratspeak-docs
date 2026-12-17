@@ -1,5 +1,6 @@
 ---
 sidebar_position: 3
+description: Definitions of core Ratspeak, Ratspeak Core, Reticulum, and LXMF terms used across the documentation.
 ---
 
 # Key concepts and glossary
@@ -12,7 +13,7 @@ A reference for the terms used throughout the Ratspeak and Reticulum docs. Read 
 
 **Identity.** The cryptographic root of a Reticulum participant, service, device, or application endpoint. A software Reticulum identity has a 64-byte private keyset: 32 bytes for X25519 key agreement and 32 bytes for an Ed25519 signing seed. Back it up like an SSH key. Anyone with the private key can act as that identity.
 
-**Ratspeak Identity.** A normal Reticulum identity created and stored by Ratspeak. There is nothing protocol-special about it; it interoperates with other Reticulum implementations.
+**Ratspeak Identity.** A normal Reticulum identity created and stored by [Ratspeak Core](../ratspeak-core/identity.md). Ratspeak and any other local client attached to Ratspeak Core share it. There is nothing protocol-special about it; it interoperates with other Reticulum implementations.
 
 **Destination.** An addressable endpoint created by an application. A Single destination combines an identity with an application destination name such as `lxmf.delivery`. Reticulum has four destination types: Single, Group, Plain, and Link. Ratspeak messaging primarily uses Single destinations and Links.
 
@@ -24,7 +25,17 @@ A reference for the terms used throughout the Ratspeak and Reticulum docs. Read 
 
 ---
 
-## Nodes & Routing
+## Apps, Nodes & Routing
+
+**Ratspeak Core.** The network app and host that runs your Reticulum node, stores your identities and database, owns your connections and radios, and hosts optional services (Offline Inbox, Channels hub, and relaying). Install Ratspeak Core alongside Ratspeak on every computer, phone, or tablet. Its sections are **Network**, **Hosting**, **Activity**, **Identity**, and **Settings**.
+
+**Ratspeak.** The desktop and mobile messenger for private LXMF chats, attachments, Offline Inbox delivery, hub-hosted Channels, experimental voice calls, and LRGP games. It connects to Ratspeak Core on the same device.
+
+**`ratspeakd`.** The headless Ratspeak Core host process. One long-lived `ratspeakd` process per profile owns the database, identities, and network interfaces, serving local clients (Ratspeak Core, Ratspeak, and `ratspeakctl`) over a local socket or named pipe.
+
+**`ratspeakctl`.** The command-line client for talking to `ratspeakd`. Run `ratspeakctl commands` to list every command in the host's contract, `ratspeakctl help <command>` to inspect its arguments and reply, `ratspeakctl events` to stream events, or `ratspeakctl stop` to stop the host. See [Headless mode](../ratspeak-core/headless.md).
+
+**Relay.** Forwarding network traffic for other devices or nodes. A node relays when transport is enabled (such as **Relay for other devices** in Ratspeak Core or `enable_transport = Yes` in `rnsd-rs`). Relaying does not mean storing offline messages (see **Offline Inbox**) or forwarding chat rooms (see **Ratspeak Channels**).
 
 **Reticulum Instance.** A running Reticulum stack on a device or process. It owns interfaces, keeps local path state, and sends or receives traffic for local applications.
 
@@ -74,7 +85,7 @@ A reference for the terms used throughout the Ratspeak and Reticulum docs. Read 
 
 **Reticulum Channel.** An ordered, reliable stream of application messages over a Reticulum link. This protocol facility is distinct from Ratspeak’s room-based Channels feature.
 
-**Ratspeak Channels.** Rooms served by a hub. Participants connect through encrypted links, but the hub can read the room messages; private/invite/key settings control access.
+**Ratspeak Channels.** Rooms served by a hub. Participants connect through encrypted links, and the hub can read and forward room messages; private, invite, or key settings control access.
 
 **Resource.** A reliable transfer over a link for payloads larger than a single packet. Resources handle chunking, sequencing, verification, retransmission, and reassembly.
 
@@ -82,7 +93,7 @@ A reference for the terms used throughout the Ratspeak and Reticulum docs. Read 
 
 **Forward Secrecy.** The property that compromising a long-term identity key later does not retroactively decrypt old traffic. Reticulum gets this from ephemeral link key exchange and, for link-less Single destination packets, from destination ratchets when enabled.
 
-**End-to-End Encryption.** Encryption applied by the originator and removed by the intended endpoint. A transport node forwarding private LXMF traffic cannot read it. A Ratspeak Channels hub is an application endpoint and can read room traffic.
+**End-to-End Encryption.** Encryption applied by the originator and removed by the intended endpoint. A transport node relaying private LXMF traffic cannot read it. A Ratspeak Channels hub is an application endpoint and can read and forward room traffic.
 
 ---
 
@@ -92,15 +103,15 @@ A reference for the terms used throughout the Ratspeak and Reticulum docs. Read 
 
 **Direct Delivery.** LXMF opens a Reticulum link to the recipient and delivers the message over that encrypted session. This is preferred when the recipient is reachable and the message needs reliable delivery.
 
-**Opportunistic Delivery.** LXMF sends a small message as one encrypted Reticulum packet without establishing a link. The default LXMF opportunistic content ceiling is 287 bytes, with the usable text budget reduced by title, fields, serialization and stamp overhead. It has no Link session, but the recipient can return an authenticated Reticulum packet proof; no returned proof leaves delivery uncertain.
+**Opportunistic Delivery.** LXMF sends a small message as one encrypted Reticulum packet without establishing a link. The default LXMF opportunistic content ceiling is 287 bytes, with the usable text budget reduced by title, fields, serialization, and stamp overhead. It has no Link session, but the recipient can return an authenticated Reticulum packet proof; no returned proof leaves delivery uncertain.
 
 **Propagated Delivery.** LXMF gives the encrypted message blob to an Offline Inbox, which stores it until the recipient connects and requests waiting mail.
 
-**Automatic delivery.** In Ratspeak 1.1.0, ordinary text can use Opportunistic delivery when a recipient ratchet is known and no reusable link is active or pending; otherwise it uses Direct. Eligible failures can fall back to Offline Inbox when configured.
+**Automatic delivery.** In Ratspeak, ordinary text can use Opportunistic delivery when a recipient ratchet is known and no reusable link is active or pending; otherwise it uses Direct. Eligible failures can fall back to Offline Inbox when configured.
 
-**Offline Inbox.** Ratspeak's name for a propagation node: it holds encrypted messages until the recipient collects them. In Automatic mode, Ratspeak chooses a reachable inbox; in Manual mode, you pin a specific inbox address. Each inbox asks senders for a stamp at a cost it sets.
+**Offline Inbox.** Ratspeak's name for an LXMF store-and-forward node (also called a propagation node): it holds encrypted messages until the recipient collects them. In **Automatic** mode, Ratspeak chooses a reachable inbox; in **Manual** mode, you pin a specific inbox address. Each inbox asks senders for a stamp at a cost it sets. When hosting an Offline Inbox in [Ratspeak Core](../ratspeak-core/hosting.md), the stamp cost is `13`–`26` (default `22.5`, step `0.1`), and developer-mode **Stamp tolerance** is `0`–`6` (default `3`).
 
-**Propagation Node.** The LXMF term for an Offline Inbox: a daemon, such as `lxmd-rs`, that stores messages for offline recipients. It is a delivery aid, not a trust anchor; message contents remain encrypted to the recipient.
+**Propagation Node.** The technical LXMF term for an Offline Inbox, such as `lxmd-rs`. It is a delivery aid, not a trust anchor; message contents remain encrypted to the recipient.
 
 **Stamp.** A small proof of work that keeps spam and floods expensive. A sender makes a stamp to meet a cost, and every step up in cost doubles the work. Announces, path requests, link requests, messages to an Offline Inbox, and messages to recipients who ask for one carry stamps. No coins are mined; see [How stamps work](stamps-ingress-and-blackholes.md#how-stamps-work).
 
@@ -112,9 +123,11 @@ A reference for the terms used throughout the Ratspeak and Reticulum docs. Read 
 
 ## Tools
 
-The core Reticulum tools most Ratspeak operators will encounter are:
+The core Ratspeak Core and Reticulum tools most operators encounter are:
 
-- **rnsd-rs** - the Reticulum daemon. It owns interfaces and routing state for local clients.
+- **`ratspeakd`** - the headless Ratspeak Core host daemon.
+- **`ratspeakctl`** - the command-line client for inspecting and controlling `ratspeakd`.
+- **`rnsd-rs`** - the standalone Reticulum daemon. It owns interfaces and routing state for local clients.
 - **rnstatus-rs** - shows interface status and traffic counters.
 - **rnpath-rs** - inspects, requests, and manages paths.
 - **rnid-rs** - creates, inspects, imports, exports, hashes, signs, verifies, encrypts, and decrypts Reticulum identities and identity-bound files.

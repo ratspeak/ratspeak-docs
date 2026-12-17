@@ -52,7 +52,7 @@ flowchart TB
 
 ## Connect and join
 
-1. Open **Channels** (requires at least one active network connection). Hubs appear under **Hubs nearby** as they announce, which can take a moment. Pick a discovered hub, a saved hub, or choose **Add a hub by address** to enter a 32-character hub address.
+1. Open **Channels**. You need **Ratspeak Core** running with at least one active network connection; if it is off, Ratspeak shows `Turn on Ratspeak Core to chat in channels.` Hubs appear under **Hubs nearby** as they announce, which can take a moment. Pick a discovered hub, a saved hub, or choose **Add a hub by address** to enter a 32-character hub address.
 2. Read the **Public channels** notice. On first use, Ratspeak asks you to acknowledge the age requirement and community terms.
 3. In **Review hub**, verify the hub address and your nickname, then choose **Connect**. A familiar name alone does not verify who operates a hub.
 4. Choose **Join** beside a public channel, or **Join a channel by name** for an unlisted room. Under **Private channel?**, enter an **Access key** if required. Leave **Remember for reconnect** checked to save the key once membership succeeds, or clear it for this session only.
@@ -74,7 +74,7 @@ Only one hub is live at a time. Switching hubs ends your live sessions on the pr
 
 ## Hosting your own hub
 
-Desktop Ratspeak includes built-in Channel Hub hosting and moderation controls. See [Hosting a channel hub](../deployment/hosting-a-channel-hub.md).
+Channel Hub hosting and moderation controls live on desktop in **Ratspeak Core → Hosting → Channel hub**. See [Ratspeak Core hosting](../ratspeak-core/hosting.md) and [Hosting a channel hub](../deployment/hosting-a-channel-hub.md).
 
 ## Next steps
 

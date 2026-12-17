@@ -1,10 +1,11 @@
 ---
 sidebar_position: 4
+description: How Reticulum addresses destinations, propagates announces, routes packets, enforces IFAC, and sizes packets on the wire.
 ---
 
 # Protocol architecture
 
-This page explains how Reticulum addresses, discovers, and forwards traffic. Packet constants below match the Reticulum source bundled with Ratspeak 1.1.0; standalone configuration examples target rsReticulum 1.5.0, the same release. It is the technical follow-up to **What is Reticulum?**, but it still focuses on the concepts operators and advanced users need rather than implementation internals.
+This page explains how Reticulum addresses, discovers, and forwards traffic. Packet constants below match `rsReticulum` 1.6.0 (Reticulum 1.6.2), used by Ratspeak Core 1.0.0 and Ratspeak 2.0.0; standalone configuration examples target `rsReticulum` 1.6.0. It is the technical follow-up to **What is Reticulum?**, but it still focuses on the concepts operators and advanced users need rather than implementation internals.
 
 ## Destination-Based Addressing
 
@@ -106,7 +107,7 @@ If no path exists, the sender can request a path or wait for the destination to 
 
 Transport nodes forward encrypted private LXMF message bodies and application payloads without decrypting them.
 
-They do still see transport metadata needed for forwarding: interface activity, timing, packet sizes, hop counts, and destination hashes. Reticulum packets do not carry source addresses, which improves initiator privacy, but it does not make traffic analysis impossible. The carrier can expose additional metadata: a TCP peer sees the connection’s IP address, and a radio observer can detect transmissions. A Ratspeak Channels hub is also an application endpoint and can read room messages.
+They do still see transport metadata needed for forwarding: interface activity, timing, packet sizes, hop counts, and destination hashes. Reticulum packets do not carry source addresses, which improves initiator privacy, but it does not make traffic analysis impossible. The carrier can expose additional metadata: a TCP peer sees the connection’s IP address, and a radio observer can detect transmissions. A Ratspeak Channels hub is also an application endpoint and can read and forward room messages.
 
 ## Network Identities
 
@@ -168,7 +169,7 @@ Type 2 headers are used for transported packets that need an explicit transport 
 | Encrypted Single packet payload | 383 bytes | Maximum encrypted Single destination packet payload |
 | Link packet MDU | 431 bytes | Default payload size for encrypted Link packets |
 
-These are default protocol budgets, not guaranteed application payload sizes on every interface. IFAC overhead and interface/link capacity can reduce the usable budget. Ratspeak 1.1.0 also turns on link MTU discovery by default, so a link over a fast interface can carry larger packets than the default link MDU; **Settings → Network → Links** turns it off.
+These are default protocol budgets, not guaranteed application payload sizes on every interface. IFAC overhead and interface/link capacity can reduce the usable budget. Ratspeak Core also turns on **Link MTU discovery** by default, so a link over a fast interface can carry larger packets than the default link MDU; turn it off in **Ratspeak Core → Settings → Network → Links**.
 
 LXMF messages have smaller content limits because LXMF adds destination fields, timestamps, signatures, and structured-message overhead. The default LXMF opportunistic content ceiling is 287 bytes before additional title/fields/stamp effects. It is not a fixed app text limit; larger messages use Direct link delivery or resources.
 
@@ -186,4 +187,4 @@ For Single-destination packet receipts, verification uses the destination’s si
 
 ## Traffic Handling
 
-Routing does not guarantee application-level delivery order or priority. Use a Reticulum Channel when ordered delivery is needed, or a Resource for a larger reliable transfer. Interface queues, airtime limits and announce scheduling affect when traffic can leave a node.
+Routing does not guarantee application-level delivery order or priority. Use a Reticulum Channel when ordered delivery is needed, or a Resource for a larger reliable transfer. Interface queues, airtime limits, and announce scheduling affect when traffic can leave a node.

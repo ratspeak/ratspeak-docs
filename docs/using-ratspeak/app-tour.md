@@ -1,37 +1,54 @@
 ---
 sidebar_label: App tour
-description: Where Messages, Channels, Peers, Contacts, Network, Activity, Games, Identity, and Settings live on desktop and mobile.
+description: Where views live in Ratspeak on desktop and mobile, and what lives in Ratspeak Core.
 ---
 
 # App tour
 
-Ratspeak uses the same core views on desktop and mobile, adapted for screen size. On **desktop**, the main views sit in the left sidebar. On **phones**, the primary tabs sit in the bottom bar and secondary screens live under **More**.
+**Ratspeak** and **Ratspeak Core** work together as a pair on every platform. Install both apps. You chat, call, and play games in **Ratspeak**. **Ratspeak Core** runs the background host (`ratspeakd`) and handles your network, hosting, Activity log, and identities.
 
-## Navigation map
+## Ratspeak navigation
 
-| View | Desktop | Mobile | What it's for |
+On **desktop**, views sit in the left sidebar (with **You and the network** in the footer). On **mobile**, the bottom bar holds **Peers**, **Messages**, **Channels**, and **Menu**, and secondary views live inside **Menu**.
+
+| View | Desktop | Mobile | What it does |
 |---|---|---|---|
-| **Messages** | Sidebar | Bottom tab bar | Private end-to-end encrypted LXMF conversations, voice memos, attachments, and local search. |
-| **Channels** | Sidebar | Bottom tab bar | Shared hub-hosted text channels (and desktop Hub Administration when enabled). |
-| **Peers** | Sidebar | Bottom tab bar | Recently heard Reticulum nodes, hop counts, last-heard routes, and quick messaging. |
-| **Contacts** | Sidebar | Bottom tab bar / More | Your local address book, QR contact cards, nicknames, and blocking. |
-| **Network** | Sidebar | Bottom tab bar | Visual connection map, **Connectivity** cards (Internet, LAN, Bluetooth Peer, Radio, Host), and **Discover servers**. |
-| **Activity** | Network → Activity | Network → Activity | Local diagnostic event feed for network, messages, channels, calls, and automatic spam drops. |
-| **Games** | Sidebar | More | Turn-based LRGP games (Chess, Tic-Tac-Toe, Four in a Row) over LXMF. |
-| **Identity** | Sidebar / Settings | More / Settings | Active identity, LXMF address, QR contact card, recovery phrase, PIN, Auto-lock, and YubiKey (desktop). |
-| **Settings** | Sidebar | More | Nine sections: General, Appearance, Notifications, Privacy & blocking, Network, Offline Inbox, Storage, Developer, About. |
+| **Home** | Sidebar | — | Session overview and quick actions. |
+| **Messages** | Sidebar | Bottom bar | Private end-to-end encrypted LXMF conversations, voice messages, attachments, and local search. |
+| **Channels** | Sidebar | Bottom bar | Shared hub-hosted text channels. |
+| **Calls** | Sidebar (builds with `lxst-voice`) | **Menu** (builds with `lxst-voice`) | Experimental one-to-one live voice calls. |
+| **Games** | Sidebar | **Menu** | Turn-based LRGP games (Chess, Tic-Tac-Toe, and Four in a Row) over LXMF. |
+| **Contacts** | Sidebar | **Menu** | Your local address book, QR contact cards, nicknames, and blocking. |
+| **Peers** | Sidebar | Bottom bar | Recently heard Reticulum nodes, hop counts, last-heard routes, and quick messaging. |
+| **Profile** | Sidebar | **Menu** | Your display name, status, and QR contact card. |
+| **Settings** | Sidebar | **Menu** | Eight sections: General, Appearance, Notifications, Privacy and blocking, Network, Offline Inbox, Storage, and About. |
+| **You and the network** | Sidebar footer | — | Connection status and quick controls. |
+| **Ratspeak Core** | — | **Menu** | Quick controls and a shortcut to open the **Ratspeak Core** app. |
 
-## Quick gestures & everyday actions
+## What lives in Ratspeak Core
 
-- **Manual announce:** Select **Announce** in the Network view or desktop Home, or **long-press the bottom tab bar** on mobile.
+Open **Ratspeak Core** to manage the host (`ratspeakd`), connections, hosting, logs, and identities. See the [Ratspeak Core overview](../ratspeak-core/overview.md) for details. Its five top-level sections are:
+
+| Section | What it does | Guide |
+|---|---|---|
+| **Network** | Manage **Internet**, **Bluetooth Peer**, **Local Network**, and **Radio** connections, send announces, and discover servers. | [Network](../ratspeak-core/network.md) |
+| **Hosting** | Host servers, a **Channel hub** (desktop), an **Offline Inbox**, or **Phone access** (desktop). | [Hosting](../ratspeak-core/hosting.md) |
+| **Activity** | Local diagnostic event feed for network traffic, messages, stamps, channels, calls, and automatic spam drops. | [Activity](../ratspeak-core/activity.md) |
+| **Identity** | Active identity, 12-word recovery phrase, PIN, Auto-lock, YubiKey (desktop), and backups. | [Identity](../ratspeak-core/identity.md) |
+| **Settings** | Host preferences, Developer mode, cache clearing, and **Reset everything**. | [Settings](../ratspeak-core/settings.md) |
+
+## Quick gestures and everyday actions
+
+- **Manual announce:** Tap and hold **Menu** on mobile, or select **Announce** at the top of **Ratspeak Core → Network**.
 - **Choose a delivery method for one message:** Hold **Send** to pick **Opportunistic**, **Direct**, **Offline Inbox**, or **Paper**. A regular tap always uses **Automatic**.
-- **Conversation actions:** Right-click (desktop) or long-press (mobile) a conversation row to **Mute**, **Unmute**, or **Delete…**; press and hold or right-click a message for reactions, **Reply**, **Copy**, or **Select**.
-- **Multiple threads with one person:** Open **Conversation options → New conversation** to spin up a named side thread shown as a chip under the header.
-- **Full shutdown:** Choose **Shut down** at the bottom of **Settings** (desktop and Android) to stop all network services cleanly.
+- **Conversation actions:** Right-click (desktop) or press and hold (mobile) a conversation row to **Mute**, **Unmute**, or **Delete…**. Press and hold or right-click a message for reactions, **Reply**, **Copy**, or **Select**.
+- **Multiple threads with one person:** Open **Conversation options → New conversation** to start a named side thread shown as a chip under the header.
+- **Quit the app:** On desktop, select **Quit Ratspeak** at the bottom of **Settings**; enable **Also turn off Ratspeak Core** if you want to stop the background host as well. On Android, select **Shut down** at the bottom of **Settings**.
 
 ## Next steps
 
 - Send private messages in [Messaging and contacts](messaging-and-contacts.md).
-- Join or moderate shared rooms in [Channels](channels.md).
-- Connect interfaces in [Network and peers](network-and-peers.md).
-- See all shortcuts in [Keyboard shortcuts & controls](../reference/keyboard-shortcuts.md).
+- Join shared rooms in [Channels](channels.md).
+- Check peers and connection controls in [Network and peers](network-and-peers.md).
+- Manage interfaces, hosting, and identities in [Ratspeak Core](../ratspeak-core/overview.md).
+- See all shortcuts in [Keyboard shortcuts and controls](../reference/keyboard-shortcuts.md).

@@ -1,7 +1,7 @@
 ---
 sidebar_label: What is Ratspeak?
 slug: /
-description: Guides for using Ratspeak, Reticulum, LoRa, hardware devices, deployment, and private mesh networking.
+description: Guides for using Ratspeak, Ratspeak Core, Reticulum, LoRa, hardware devices, deployment, and private mesh networking.
 ---
 
 import DocCardList from '@theme/DocCardList';
@@ -10,9 +10,14 @@ import DocCardList from '@theme/DocCardList';
 
 Ratspeak is a family of communication tools built on [Reticulum](https://reticulum.network/). Message a friend across the room over Bluetooth, across town over a LoRa radio link, or across the world over a TCP backbone — without an account, a phone number, or a central server in the middle.
 
-The desktop and mobile app gives you private end-to-end encrypted messaging, file sharing, hub-hosted Channels, turn-based games, and experimental voice calls. You create your cryptographic identity locally on your own device.
+On desktop and mobile, install two apps together:
 
-New here? Start with [Choosing your setup](./getting-started/choosing-your-setup.md), then [Install and platform setup](./getting-started/install-and-platform-setup.md) and [Your first session](./getting-started/your-first-session.md).
+- **[Ratspeak Core](./ratspeak-core/overview.md)** runs your Reticulum network: identities, connections (internet, local Wi-Fi, Bluetooth, and LoRa radios), backups, and hosting.
+- **[Ratspeak](./using-ratspeak/app-tour.md)** is the messenger: private end-to-end encrypted chats, photos and files, Offline Inbox delivery, hub-hosted Channels, experimental voice calls and voice messages, and turn-based games.
+
+You create your cryptographic identity locally on your own device in Ratspeak Core.
+
+New here? Start with [Choosing your setup](./getting-started/choosing-your-setup.md), then [Install and platform setup](./getting-started/install-and-platform-setup.md) and [Your first session](./getting-started/your-first-session.md). Moving from an older desktop install? See [Upgrading from Ratspeak 1.x](./getting-started/upgrading-from-ratspeak-1x.md).
 
 ## Explore the docs
 
@@ -20,19 +25,20 @@ New here? Start with [Choosing your setup](./getting-started/choosing-your-setup
 
 ## What's in the ecosystem
 
-- **Ratspeak app** — Desktop (macOS, Linux, Windows) and mobile (Android, iOS TestFlight) messenger embedding our Rust Reticulum/LXMF stack.
-- **[Ratspeak Handheld](./hardware/handheld-guide.md)** — Unified standalone + RNode firmware for [T-Deck Plus](./hardware/t-deck-plus.md), [T-Pager](./hardware/t-pager.md), [Cardputer Adv](./hardware/cardputer-adv.md), and [ThinkNode M9](./hardware/thinknode-m9.md).
-- **[rsReticulum](./developers/rsreticulum.md) & [rsLXMF](./developers/rslxmf.md)** — Pure-Rust networking and messaging libraries plus standalone server/CLI tools (`rnsd-rs`, `lxmd-rs`, `rnstatus-rs`, `rnpath-rs`, `rngit-rs`).
+- **[Ratspeak Core](./ratspeak-core/overview.md)** — Network app for macOS, Windows, Linux, Android, iPhone, and iPad, plus the headless `ratspeakd` host and `ratspeakctl` CLI for servers.
+- **[Ratspeak](./using-ratspeak/app-tour.md)** — Desktop (macOS, Windows, Linux) and mobile (Android, iPhone, and iPad) messenger that connects through Ratspeak Core.
+- **[Ratspeak Handheld](./hardware/handheld-guide.md)** — Unified standalone and RNode firmware for [T-Deck Plus](./hardware/t-deck-plus.md), [T-Pager](./hardware/t-pager.md), [Cardputer Adv](./hardware/cardputer-adv.md), and [ThinkNode M9](./hardware/thinknode-m9.md).
+- **[rsReticulum](./developers/rsreticulum.md) & [rsLXMF](./developers/rslxmf.md)** — Pure-Rust networking and messaging libraries plus standalone server and CLI tools (`rnsd-rs`, `lxmd-rs`, `rnstatus-rs`, `rnpath-rs`, `rngit-rs`).
 - **[rsReticulumLite & rsLXMFLite](./developers/embedded-lite-and-handheld.md)** — `no_std`, zero-allocation MCU ports powering handhelds and embedded radios.
 - **[rsLXST](./developers/rslxst.md), [LRGP](./developers/lrgp.md), [LXMFace](./developers/lxmface.md), & [Ratkey](./developers/ratkey.md)** — Experimental voice calls, peer-to-peer games, identicons, and hardware-key identities.
 
 ## What Ratspeak is — and isn't
 
 - **Works without the internet** over LAN, Bluetooth Peer, or LoRa RNode radios — as long as a physical or relayed path exists between peers.
-- **Not a WhatsApp or Discord clone:** Direct LXMF chats are end-to-end encrypted; [Offline Inbox](./using-ratspeak/offline-inbox.md) stores sealed blobs for offline pickup; [Channels](./using-ratspeak/channels.md) are live hub-hosted rooms where **the hub can read messages**.
-- **Pseudonymous, not anonymous by default:** Addresses are cryptographic hashes, not phone numbers, but TCP hubs see your IP and RF/timing metadata can be observed. Read [Cryptography and protection](./concepts/cryptography-and-protection.md) before relying on a specific privacy property.
-- **Actively evolving:** The app is in alpha, handheld firmware is in beta, and live voice calls are experimental.
+- **Not a WhatsApp or Discord clone:** Direct LXMF chats are end-to-end encrypted; an [Offline Inbox](./using-ratspeak/offline-inbox.md) stores sealed blobs for offline pickup; [Channels](./using-ratspeak/channels.md) are live hub-hosted rooms where **the hub can read and forward messages**.
+- **Pseudonymous, not anonymous by default:** Addresses are cryptographic hashes, not phone numbers, but TCP hubs see your IP and RF or timing metadata can be observed. Read [Cryptography and protection](./concepts/cryptography-and-protection.md) before relying on a specific privacy property.
+- **Actively evolving:** Ratspeak, Ratspeak Core, and Ratspeak Handheld are in beta, and live voice calls are experimental.
 
 ## Licensing
 
-Ratspeak, `rsReticulum`, `rsLXMF`, and `ratspeak-handheld` are free and open source under the **Reticulum License** (ports of Mark Qvist's reference implementations). Builds including `rsLXST` voice carry Mark Qvist's separate non-commercial LXST license. See [Licenses](./reference/licenses.md) for the complete table.
+Ratspeak, Ratspeak Core, `rsReticulum`, `rsLXMF`, and `ratspeak-handheld` are free and open source under the **Reticulum License** (ports of Mark Qvist's reference implementations). Builds including `rsLXST` voice carry a separate non-commercial license, and Ratspeak Core's phone-access bridge (`crates/ratspeak-bridge` and `crates/ratspeak-bridge-runtime`) is licensed under the **PolyForm Noncommercial License 1.0.0**. See [Licenses](./reference/licenses.md) for the complete table.

@@ -1,5 +1,6 @@
 ---
 sidebar_position: 4
+description: Plan hardware, power budgets, LoRa presets, regulations, transport relays, and IFAC for off-grid and emergency messaging.
 ---
 
 # Off-grid and emergency
@@ -17,7 +18,7 @@ Agree in advance on who should receive a message, how they acknowledge it and wh
 Each participant needs either:
 
 - A supported [Ratspeak Handheld](../hardware/handheld-guide.md) device in standalone mode, with the radio hardware required by that board.
-- A phone or computer running Ratspeak, connected to a compatible RNode over USB, Bluetooth or a local TCP bridge supported by that host and radio.
+- A phone or computer running [Ratspeak Core](../ratspeak-core/network.md) and Ratspeak, connected to a compatible RNode over USB, Bluetooth, or a local TCP bridge supported by that host and radio (see [LoRa radio interfaces](../networking/lora-and-rnode.md) for platform limits).
 
 For participants outside direct radio range, add a properly placed transport node with an RNode, reliable power and transport enabled. A bare RNode controlled by a host is a radio interface; forwarding is performed by the host's Reticulum stack.
 

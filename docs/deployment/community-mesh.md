@@ -1,5 +1,6 @@
 ---
 sidebar_position: 3
+description: Coordinate radio settings, configure an rnsd-rs LoRa-to-IP gateway, choose gateway vs. boundary modes, and monitor a community mesh.
 ---
 
 # Community mesh
@@ -10,7 +11,7 @@ For hardware, see [RNode and supported boards](../hardware/rnode-and-supported-b
 
 ## What this looks like
 
-- **Endpoints** send and receive their own messages. These may be standalone handhelds or Ratspeak clients with an attached RNode.
+- **Endpoints** send and receive their own messages. These may be standalone handhelds or devices running [Ratspeak Core](../ratspeak-core/network.md) (paired with Ratspeak) with an attached RNode.
 - **Transport nodes** forward traffic for others. They need transport enabled, suitable interfaces and reliable power.
 - **IP gateways** connect the local radio segment to another Reticulum segment over IP. An RNode's TCP radio-control socket is a different connection: it lets a host control that radio.
 
@@ -28,7 +29,7 @@ Record the actual values, not only a preset name:
 | Coding rate | The same coding-rate setting |
 | IFAC | Whether it is used, and the matching name, passphrase and any explicit size |
 
-Preset names can differ between firmware or versions. Do not assume a label matches another device's parameters. The [LoRa guide](../networking/lora-and-rnode.md) lists the app's presets and configuration controls.
+Preset names can differ between firmware or versions. Do not assume a label matches another device's parameters. The [LoRa guide](../networking/lora-and-rnode.md) lists Ratspeak Core's presets and configuration controls.
 
 Choose settings from a measured coverage and traffic test. There is no universally best preset, and a regional band label is not permission to use every frequency or power level in that band. Check the local regulator's conditions, including antenna gain, radiated power and any airtime requirements.
 

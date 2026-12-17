@@ -8,6 +8,10 @@ description: Quick reference for all standalone rsReticulum (rns-tools, rns-git)
 
 Standalone Rust command-line tools ship in **`rsReticulum`** (`rns-tools` and `rns-git`) and **`rsLXMF`** (`lxmf-tools`). They are drop-in Rust implementations of the Reticulum and LXMF utilities and default to `~/.rsReticulum` and `~/.rsLXMF` (pass `--config <dir>` to point at `~/.reticulum` or another profile).
 
+:::note[Ratspeak Core CLI]
+To run or control a headless **Ratspeak Core** host instead of standalone `rnsd-rs` and `lxmd-rs`, use `ratspeakd` (the host daemon) and `ratspeakctl` (the terminal client over the same local socket). See [Headless setup](../ratspeak-core/headless.md).
+:::
+
 ## Binary inventory
 
 | Binary | Package | Purpose |

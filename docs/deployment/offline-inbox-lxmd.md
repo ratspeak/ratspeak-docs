@@ -1,11 +1,17 @@
 ---
 sidebar_label: Offline Inbox (lxmd-rs)
-description: Deploy an always-on headless LXMF propagation node (Offline Inbox) with lxmd-rs, systemd readiness ordering, and peering controls.
+description: Deploy an always-on Offline Inbox with lxmd-rs (systemd ordering and peering controls), or host one inside Ratspeak Core.
 ---
 
 # Offline Inbox (`lxmd-rs`)
 
-Run `lxmd-rs` alongside `rnsd-rs` to host a dedicated store-and-forward LXMF propagation node (called **Offline Inbox** in Ratspeak).
+Run `lxmd-rs` alongside `rnsd-rs` to host a dedicated **Offline Inbox** (also called a propagation node).
+
+## Hosting and client controls in Ratspeak Core and Ratspeak
+
+- **Built-in Offline Inbox (Ratspeak Core):** Turn on **Host an Offline Inbox** in **Ratspeak Core → Hosting → Offline Inbox** (see [Ratspeak Core hosting](../ratspeak-core/hosting.md)). This is not available on iPhone and iPad or for hardware-key identities. **Stamp cost** ranges from `13` to `26` (default `22.5`). With **Developer mode** enabled, **Stamp tolerance** ranges from `0` to `6` (default `3`). For a dedicated server, follow the `lxmd-rs` steps below (or run [headless `ratspeakd`](../ratspeak-core/headless.md)).
+- **Pinning an Offline Inbox (Ratspeak):** To choose a specific Offline Inbox for your identity, open **Ratspeak → Settings → Offline Inbox → Manual** (this setting lives in Ratspeak, not Ratspeak Core).
+- **Inbound message stamps (Ratspeak):** To require stamps on direct inbound messages sent to you, open **Ratspeak → Settings → Offline Inbox → Stamp protection → Require stamps** (default off).
 
 ## 1. Prerequisites
 
@@ -29,7 +35,7 @@ Inspect all defaults anytime with `lxmd-rs --exampleconfig`. A solid production 
   propagation_message_max_accepted_size = 256
   propagation_sync_max_accepted_size = 10240
 
-  # Spam & sync controls (LXMF 1.3.2 defaults)
+  # Spam & sync controls (rsLXMF 1.6.0 defaults)
   propagation_stamp_cost_target = 22.5
   propagation_stamp_cost_flexibility = 3.0
   propagation_stamp_throttle = 5
@@ -69,7 +75,7 @@ Derive the **32-character propagation destination hash** (this is the Offline In
 rnid-rs -i ~/.rsLXMF/identity -H lxmf.propagation
 ```
 
-Test by pinning that hash in Ratspeak (**Settings → Offline Inbox → Manual**), sending a message to an offline recipient, and confirming pickup when they reconnect.
+Test by pinning that hash in **Ratspeak** (**Settings → Offline Inbox → Manual**, not Ratspeak Core), sending a message to an offline recipient, and confirming pickup when they reconnect.
 
 ## 4. Production `systemd` unit (with `rnsd-rs` readiness check)
 
@@ -128,5 +134,6 @@ lxmd-rs --config ~/.rsLXMF --migrate-propagation-store --propagation-writers-sto
 
 ## Next steps
 
+- Configure the built-in Offline Inbox in [Ratspeak Core hosting](../ratspeak-core/hosting.md).
 - Harden stamp and sync thresholds in [Hardening, Firewalls, and Anti-flood](hardening-firewalls-and-anti-flood.md#6-lxmf-propagation-throttling-lxmd-rs).
 - See every `lxmd-rs` key (including `lxmd-rs` extensions) in [`lxmd-rs` config reference](../reference/lxmd-configuration.md).

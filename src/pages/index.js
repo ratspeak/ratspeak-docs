@@ -15,8 +15,8 @@ const ROLES = [
     to: '/docs/getting-started/choosing-your-setup',
     tag: 'End users',
     title: 'App Users',
-    desc: 'Install Ratspeak on desktop or mobile, send private messages, join Channels, and back up your identity.',
-    cta: 'Start with the app',
+    desc: 'Install Ratspeak and Ratspeak Core on desktop or mobile, send private messages, join Channels, and back up your identity.',
+    cta: 'Start with the apps',
   },
   {
     to: '/docs/hardware/rnode-and-supported-boards',
@@ -50,19 +50,20 @@ const QUICK = [
 ];
 
 const SECTIONS = [
-  {to: '/docs/getting-started/choosing-your-setup', title: 'Getting started', desc: 'Setup choices, OS installation, and your first message.'},
-  {to: '/docs/using-ratspeak/app-tour', title: 'Using Ratspeak', desc: 'Messaging, Channels, voice, Offline Inbox, identity & backups.'},
+  {to: '/docs/getting-started/choosing-your-setup', title: 'Getting started', desc: 'Setup choices, installing both apps, upgrading from 1.x, and your first message.'},
+  {to: '/docs/ratspeak-core/overview', title: 'Ratspeak Core', desc: 'Network, Hosting, Activity, Identity, Settings, headless servers, and mobile background apps.'},
+  {to: '/docs/using-ratspeak/app-tour', title: 'Using Ratspeak', desc: 'Messaging, Channels, voice, Peers, Offline Inbox delivery, settings, and games.'},
   {to: '/docs/hardware/rnode-and-supported-boards', title: 'Hardware & handhelds', desc: 'Buying guide, flashing, supported boards, and LoRa RF.'},
   {to: '/docs/networking/interfaces-overview-and-design', title: 'Networking', desc: 'Shared instances, LoRa, Bluetooth, Serial/KISS, IP & I2P.'},
   {to: '/docs/deployment/infrastructure-and-ops', title: 'Running servers', desc: 'VPS, lxmd-rs, Docker, RPi gateways, hardening & firewalls.'},
   {to: '/docs/concepts/ratspeak-ecosystem', title: 'Concepts & protocol', desc: 'Reticulum, LXMF, crypto, stamps, ingress & interoperability.'},
-  {to: '/docs/developers/overview', title: 'Developers', desc: 'Rust quickstarts, LRGP, Lite/FFI, source builds & Tauri IPC.'},
+  {to: '/docs/developers/overview', title: 'Developers', desc: 'Rust quickstarts, LRGP, Lite/FFI, two-repo source builds & host IPC.'},
   {to: '/docs/reference/configuration-reference', title: 'Reference', desc: 'rnsd/lxmd configs, CLI tools, troubleshooting, FAQ & licenses.'},
 ];
 
 const START = [
-  {to: '/docs/getting-started/choosing-your-setup', label: 'Choose your setup', desc: 'App only, a LoRa radio, or a standalone handheld.'},
-  {to: '/docs/getting-started/install-and-platform-setup', label: 'Install Ratspeak', desc: 'macOS, Linux, Windows, Android, and iOS.'},
+  {to: '/docs/getting-started/choosing-your-setup', label: 'Choose your setup', desc: 'Ratspeak and Ratspeak Core, a LoRa radio, a server, or a handheld.'},
+  {to: '/docs/getting-started/install-and-platform-setup', label: 'Install the apps', desc: 'macOS, Linux, Windows, Android, and iOS.'},
   {to: '/docs/getting-started/your-first-session', label: 'Your first session', desc: 'Create an identity and send your first message in 5 minutes.'},
 ];
 
@@ -74,13 +75,13 @@ const HELP = [
 
 export default function Hub() {
   return (
-    <Layout description="Guides for Ratspeak, Reticulum, LoRa radios, handhelds, servers, and Rust protocol libraries.">
+    <Layout description="Guides for Ratspeak, Ratspeak Core, Reticulum, LoRa radios, handhelds, servers, and Rust protocol libraries.">
       <main className="hub">
         <section className="hub-hero">
           <div className="hub-in">
             <h1 className="hub-title">Guides &amp; technical<br /><span className="hub-nowrap">documentation.</span></h1>
             <div className="hub-hero-row">
-              <p className="hub-lede">Guides for the app and handhelds, server hardening and operations, and Rust developer documentation.</p>
+              <p className="hub-lede">Guides for Ratspeak, Ratspeak Core, and handhelds, server hardening and operations, and Rust developer documentation.</p>
               <div className="hub-search"><SearchBar /></div>
             </div>
           </div>

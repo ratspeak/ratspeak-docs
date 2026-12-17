@@ -7,7 +7,7 @@ import {socialLinksHtml} from './src/components/socialLinks.js';
 
 const siteUrl = 'https://docs.ratspeak.org';
 const siteDescription =
-  'Guides for using Ratspeak, Reticulum, LoRa, hardware devices, deployment, and private mesh networking.';
+  'Guides for using Ratspeak, Ratspeak Core, Reticulum, LoRa, hardware devices, deployment, and private mesh networking.';
 const docsImage = 'https://ratspeak.org/assets/seo/og-docs.png';
 const docsSchema = JSON.stringify({
   '@context': 'https://schema.org',
@@ -33,7 +33,7 @@ const footerMarkup = `
     </div>
     <nav class="foot-cols" aria-label="Footer">
       <div><h2>Product</h2><ul><li><a href="${site}/download.html">Download</a></li><li><a href="/">Docs</a></li><li><a href="${site}/map.html">Map</a></li><li><a href="${site}/portal.html">Holder portal</a></li></ul></div>
-      <div><h2>Source</h2><ul><li><a href="https://github.com/ratspeak">GitHub${ext}</a></li><li><a href="https://github.com/ratspeak/Ratspeak">Ratspeak app${ext}</a></li><li><a href="https://github.com/ratspeak/ratspeak-handheld">Handheld firmware${ext}</a></li><li><a href="https://github.com/ratspeak/ratspeak-docs">These docs${ext}</a></li></ul></div>
+      <div><h2>Source</h2><ul><li><a href="https://github.com/ratspeak">GitHub${ext}</a></li><li><a href="https://github.com/ratspeak/Ratspeak">Ratspeak${ext}</a></li><li><a href="https://github.com/ratspeak/ratspeak-core">Ratspeak Core${ext}</a></li><li><a href="https://github.com/ratspeak/ratspeak-handheld">Handheld firmware${ext}</a></li><li><a href="https://github.com/ratspeak/ratspeak-docs">These docs${ext}</a></li></ul></div>
       <div><h2>Community</h2><ul><li><a href="${site}/discord">Discord${ext}</a></li><li><a href="${site}/telegram">Telegram${ext}</a></li><li><a href="${site}/community-guidelines.html">Guidelines</a></li><li><a href="${site}/token.html">Community token</a></li></ul></div>
       <div><h2>Help &amp; legal</h2><ul><li><a href="${site}/support.html">Support</a></li><li><a href="/docs/reference/licenses">Licenses</a></li><li><a href="${site}/privacy.html">Privacy</a></li><li><a href="${site}/terms.html">Terms</a></li></ul></div>
     </nav>
@@ -315,6 +315,10 @@ const config = {
           {from: '/docs/products/lxmface', to: '/docs/developers/lxmface'},
           {from: '/docs/products/ratkey', to: '/docs/developers/ratkey'},
           {from: '/docs/products/rngit', to: '/docs/developers/rngit'},
+          {
+            from: '/docs/using-ratspeak/identity-and-backups',
+            to: '/docs/ratspeak-core/identity',
+          },
         ],
       },
     ],

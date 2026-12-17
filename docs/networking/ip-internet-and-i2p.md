@@ -1,10 +1,11 @@
 ---
 sidebar_position: 5
+description: Configure TCP, AutoInterface, BackboneInterface, UDPInterface, I2PInterface, and IFAC in standalone rsReticulum, plus public Ratspeak servers in Ratspeak Core.
 ---
 
 # IP, LAN and I2P
 
-Use TCP for a known host, AutoInterface for local discovery, or I2P when you have an I2P router and want an overlay path. The examples below target **rsReticulum 1.5.0**, which follows Reticulum 1.6.0. Add them under `[interfaces]`; configure app-managed interfaces through Ratspeak’s Network controls instead.
+Use TCP for a known host, AutoInterface for local discovery, or I2P when you have an I2P router and want an overlay path. The examples below target **rsReticulum 1.6.0**. Add them under `[interfaces]`; configure app-managed interfaces through [Ratspeak Core's **Network** controls](../ratspeak-core/network.md) instead.
 
 A listener alone does not forward for other nodes. Enable transport deliberately when building infrastructure, and check [Configuration reference](../reference/configuration-reference.md) for paths and defaults. The [Reticulum manual](https://reticulum.network/manual/interfaces.html) describes the Python implementation; version-specific Rust behavior can differ.
 
@@ -58,7 +59,7 @@ Failure modes are predictable: managed switches that drop multicast, hotel/capti
 
 ## BackboneInterface — high-throughput WAN
 
-Backbone is HDLC-framed TCP with connection management intended for infrastructure. It can communicate with ordinary Reticulum TCP peers using the same framing. Capacity depends on hardware, OS limits and traffic; there is no fixed supported peer count in this guide. It runs on **Linux, macOS, and Windows desktop**; Linux additionally gets `TCP_USER_TIMEOUT` for fast detection of stuck connections. Mobile builds (iOS, Android) hide Backbone in the Ratspeak UI for now — use `TCPServerInterface` / `TCPClientInterface` there.
+Backbone is HDLC-framed TCP with connection management intended for infrastructure. It can communicate with ordinary Reticulum TCP peers using the same framing. Capacity depends on hardware, OS limits and traffic; there is no fixed supported peer count in this guide. It runs on **Linux, macOS, and Windows desktop**; Linux additionally gets `TCP_USER_TIMEOUT` for fast detection of stuck connections. Mobile builds (Android, iPhone, and iPad) hide Backbone in Ratspeak Core's UI — use `TCPClientInterface` there (note that iPhone and iPad do not support hosting servers; see [Ratspeak Core on iPhone and iPad](../ratspeak-core/iphone-and-ipad.md)).
 
 ```ini
 [[Backbone]]
@@ -69,7 +70,7 @@ Backbone is HDLC-framed TCP with connection management intended for infrastructu
   mode = gateway
 ```
 
-`listen_on` and `port` set the bind address. `target_host` (or its alias `remote`) selects client mode instead of listening; supply the host separately from `port`. Use another interface block when you need both a listener and an outbound connection. Use Backbone when you're a transport node fanning out to many clients, or when TCP is measurably the bottleneck. In the Ratspeak desktop UI, Backbone surfaces as an opt-in toggle on the standard TCP connect / host modals rather than a separate flow.
+`listen_on` and `port` set the bind address. `target_host` (or its alias `remote`) selects client mode instead of listening; supply the host separately from `port`. Use another interface block when you need both a listener and an outbound connection. Use Backbone when you're a transport node fanning out to many clients, or when TCP is measurably the bottleneck. In the Ratspeak Core desktop UI, Backbone surfaces as an opt-in toggle (**Use Backbone**) when adding a server connection, and as a **Server type** option (**Backbone**) when hosting a server under **Hosting → Servers** ([Ratspeak Core hosting](../ratspeak-core/hosting.md)).
 
 ## UDPInterface
 
@@ -140,7 +141,7 @@ IFAC authenticates interface packets. It is not end-to-end encryption, and it do
 
 ## Public Ratspeak TCP servers
 
-A reachable public TCP server can supply a path to other destinations it knows; it does not guarantee reachability to every Reticulum user. In the app, the public Ratspeak servers are labelled by friendly names:
+A reachable public TCP server can supply a path to other destinations it knows; it does not guarantee reachability to every Reticulum user. In Ratspeak Core, the public Ratspeak servers are labeled by friendly names:
 
 | Name | Endpoint |
 |---|---|
@@ -148,11 +149,11 @@ A reachable public TCP server can supply a path to other destinations it knows; 
 | Emerald | `2.ratspeak.org:4242` |
 | Diamond | `3.ratspeak.org:4343` |
 
-The app also recognizes the legacy endpoint `rns.ratspeak.org:4242` as Emerald.
+Ratspeak Core also recognizes the legacy endpoint `rns.ratspeak.org:4242` as Emerald.
 
-Diamond has stricter protection than Ruby and Emerald. Having 50 remote peers connected through you, or more than 20 connections from the same IP address, gets you banned: 24 hours the first time, 7 days the next, and 30 days each time after that. Staying within these limits brings it back down. The app shows this before you join Diamond.
+Diamond has stricter protection than Ruby and Emerald. Having 50 remote peers connected through you, or more than 20 connections from the same IP address, gets you banned: 24 hours the first time, 7 days the next, and 30 days each time after that. Staying within these limits brings it back down. Ratspeak Core shows this before you join Diamond.
 
-In the app's **Internet** card, these three come first. Community servers, run by third parties, are listed under **Unofficial**: Apollo RNS, Beleth, MichMesh, One-Big-Network, RMAP, Swiss RNS, UTN Oregon, and Washmesh. Their operators can see your IP address. **Add your own server** connects to any other address and port.
+In Ratspeak Core's **Network → Internet** card, these three come first. Community servers, run by third parties, are listed under **Unofficial**: Apollo RNS, Beleth, MichMesh, One-Big-Network, RMAP, Swiss RNS, UTN Oregon, and Washmesh. Their operators can see your IP address. **Add your own server** connects to any other address and port.
 
 Other public Reticulum hubs are independent of Ratspeak:
 

@@ -1,10 +1,11 @@
 ---
 sidebar_position: 2
+description: Connect a household or friend group over LAN or a private always-on TCP node using Ratspeak Core, headless ratspeakd, or standalone rnsd-rs.
 ---
 
 # Home or friend group
 
-For people on the same Wi-Fi or LAN, start by turning on **Local Network** on each Ratspeak device and test a message. An always-on node becomes useful when people connect at different times, use separate networks, or need a stable shared connection.
+For people on the same Wi-Fi or LAN, install both **Ratspeak Core** and **Ratspeak** on each device, turn on **Local Network** in [Ratspeak Core](../ratspeak-core/network.md), and test a message in Ratspeak. An always-on node becomes useful when people connect at different times, use separate networks, or need a stable shared connection.
 
 This guide sets up a TCP transport for a group. An Offline Inbox and a channel hub are optional, separate services.
 
@@ -16,7 +17,7 @@ For connections outside the server's LAN, arrange a reachable host and TCP port.
 
 ## Step 1 - set up the always-on node
 
-Install the applicable [rsReticulum tools](https://github.com/ratspeak/rsReticulum/releases), or follow their [source build instructions](../reference/building-from-source.md#build-rsreticulum). The examples here use the standalone `rnsd-rs` configuration, not the app's data directory.
+Install the applicable [rsReticulum tools](https://github.com/ratspeak/rsReticulum/releases), or follow their [source build instructions](../reference/building-from-source.md#build-rsreticulum). If you want Ratspeak Core's host managed from a terminal with `ratspeakctl`, you can run [headless `ratspeakd`](../ratspeak-core/headless.md) instead. The examples here use the standalone `rnsd-rs` configuration, not Ratspeak Core's data directory.
 
 Create `~/.rsReticulum/config` and use that directory explicitly when starting the daemon. Replace the example network name and passphrase with your group's values:
 
@@ -59,15 +60,15 @@ The `network_name` and `passphrase` fields above enable IFAC for this TCP interf
 
 IFAC authenticates interface traffic. It does not make the server's IP address, open port or traffic volume invisible. Anyone holding the shared secret can participate, and a group member's other interfaces may connect the segment to a wider network. Decide together which bridges are intended.
 
-Avoid leaving an unintended open AutoInterface or second TCP listener on a node intended to serve only this group. A Local Network **Network name** (under **Advanced** in its settings) separates discovery groups; it is not a secret or an IFAC passphrase.
+Avoid leaving an unintended open AutoInterface or second TCP listener on a node intended to serve only this group. A Local Network **Network name** (under **Advanced** in its settings in Ratspeak Core) separates discovery groups; it is not a secret or an IFAC passphrase.
 
-## Step 3 - add it to each Ratspeak client
+## Step 3 - add it in Ratspeak Core \{#step-3---add-it-to-each-ratspeak-client}
 
-1. Open **Network**, turn on **Internet**, and choose **Add your own server**. If you already have a server, choose **Join another server** first.
+1. In **Ratspeak Core**, open **Network**, turn on **Internet**, and choose **Add your own server**. If you already have a server, choose **Join another server** first.
 2. Enter the server's reachable **Address** and **Port**.
 3. Turn on **Network name and passphrase**. Enter the matching **Network name** and **Passphrase**.
 4. Choose **Connect**, then check the connection's status.
-5. Have another member announce from **Network**. Find them in **Peers**, send a message and confirm a reply. Add them to **Contacts** explicitly if you want to save them.
+5. Have another member announce from **Network** in Ratspeak Core. Open **Ratspeak**, find them in **Peers**, send a message, and confirm a reply. Add them to **Contacts** explicitly if you want to save them.
 
 For a standalone Reticulum client, the corresponding interface is:
 
@@ -86,9 +87,9 @@ For a standalone Reticulum client, the corresponding interface is:
 
 ## Add offline delivery or group conversation
 
-For messages to people who are offline, operate or choose an **Offline Inbox** and configure it in the clients. Test by taking a recipient offline, sending through the inbox, then reconnecting and fetching the message. The transport daemon alone does not provide this storage.
+For messages to people who are offline, operate or choose an **Offline Inbox** (see [Offline Inbox](offline-inbox-lxmd.md)) and pin it in **Ratspeak → Settings → Offline Inbox → Manual**. Test by taking a recipient offline, sending through the inbox, then reconnecting and fetching the message. The transport daemon alone does not provide this storage.
 
-For live group conversation, a desktop member can [host a channel hub](hosting-a-channel-hub.md). Tell participants that the hub reads and forwards channel content. A private or invite-only channel controls admission; it does not turn channel content into end-to-end encrypted direct messages.
+For live group conversation, a desktop member can [host a channel hub](hosting-a-channel-hub.md) in Ratspeak Core. Tell participants that the hub reads and forwards channel content. A private or invite-only channel controls admission; it does not turn channel content into end-to-end encrypted direct messages.
 
 ## Bringing in handhelds (rsDeck/rsCardputer)
 

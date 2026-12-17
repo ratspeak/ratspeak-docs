@@ -1,10 +1,11 @@
 ---
 sidebar_position: 4
+description: Configure SerialInterface, KISSInterface, AX25KISSInterface, HDLC framing, and PipeInterface in standalone rsReticulum, plus Ratspeak Core platform support.
 ---
 
 # Serial and packet radio
 
-Serial interfaces carry Reticulum over a cable or a compatible modem/TNC. Match the framing and serial settings to both endpoints. These configuration details target **standalone rsReticulum 1.5.0**; Ratspeak 1.1.0 exposes a smaller set of radio setup controls, described below.
+Serial interfaces carry Reticulum over a cable or a compatible modem/TNC. Match the framing and serial settings to both endpoints. These configuration details target **standalone rsReticulum 1.6.0**; [Ratspeak Core](../ratspeak-core/network.md) **1.0.0** exposes a smaller set of radio setup controls, described below.
 
 ## Why serial interfaces matter
 
@@ -117,8 +118,8 @@ The command is split like a shell's words, so quoted arguments stay together, an
 
 ## Platform support
 
-Standalone desktop Serial, KISS, AX.25 KISS and serial RNode support require the `serial` build feature. A custom build without it cannot open those serial interfaces. RNode over TCP uses its own socket path and feature support.
+Standalone desktop Serial, KISS, AX.25 KISS, and serial RNode support require the `serial` build feature. A custom build without it cannot open those serial interfaces. RNode over TCP uses its own socket path and `rnode-tcp` feature (omitted from default desktop Ratspeak Core builds; see [RNode over TCP](lora-and-rnode.md#rnode-over-tcp)).
 
-Ratspeak desktop's **Set up a radio** flow configures an RNode; it is not a generic setup wizard for every serial framer. For a standalone daemon configuration, use [Configuration reference](../reference/configuration-reference.md).
+Ratspeak Core desktop's **Set up a radio** flow configures an RNode; it is not a generic setup wizard for every serial framer. For a standalone daemon configuration, use [Configuration reference](../reference/configuration-reference.md).
 
-Ratspeak on Android uses the USB host path for supported **USB RNodes**, with a per-device permission grant. That does not expose every desktop serial/TNC driver on Android. iOS Ratspeak has no general USB serial path. Android and iOS can also reach compatible RNodes through BLE or a protected TCP bridge; see [LoRa Radio Interfaces](lora-and-rnode.md).
+Ratspeak Core on Android uses the USB-C OTG host path for supported **USB RNodes**, with a per-device permission grant (see [Ratspeak Core on Android](../ratspeak-core/android.md)). That does not expose every desktop serial/TNC driver on Android. Ratspeak Core on iPhone and iPad has no general USB serial path (see [Ratspeak Core on iPhone and iPad](../ratspeak-core/iphone-and-ipad.md)). Android and iOS can also reach compatible RNodes through BLE or a protected TCP bridge; see [LoRa Radio Interfaces](lora-and-rnode.md).

@@ -69,13 +69,19 @@ Reticulum `1.6.2` (`rsReticulum 1.6.0`) stamps announces and path requests, alwa
 - **Propagation stamps (`propagation_stamp_cost_target = 22.5`, `propagation_stamp_cost_flexibility = 3.0`, `peering_cost = 23.2`, `remote_peering_cost_max = 31.5`):** Propagation nodes reject deposits stamped below the target minus the flexibility, and throttle misbehaving sync peers for `propagation_stamp_throttle` minutes (minimum `5`). Stamps are made over the message itself, as LXMF 1.3.2 makes them; the older expanded form is still accepted.
 - **Tickets (fast path for known correspondents):** Once two people correspond, a recipient can issue a time-bounded **ticket** that lets the peer bypass LXMF proof-of-work on future messages. Tickets keep first contact expensive for spammers while everyday chats remain instant and battery-friendly (tickets expire and never bypass a local block).
 
+### Configuring and viewing stamps in the apps
+
+- **Hosting an Offline Inbox:** Set the stamp cost (`13`–`26`, default `22.5`, step `0.1`) in **Ratspeak Core → Hosting → Offline Inbox** (see [Hosting](../ratspeak-core/hosting.md)). With Developer mode enabled, **Stamp tolerance** (`0`–`6`, default `3`) sets how far below the target cost the inbox still accepts.
+- **Inbound message stamps:** Turn on **Require stamps** in **Ratspeak → Settings → Offline Inbox → Stamp protection** (off by default; cost `8`, `12`, or `16`).
+- **Activity and sending status:** Stamp work appears in **Ratspeak Core → Activity** under `Stamp` (`lxmf.stamp` and `rns.stamp`; see [Activity](../ratspeak-core/activity.md)). While generating a stamp, Ratspeak displays `Sending, preparing a stamp` or `Sending, preparing a stamp for the Offline Inbox`.
+
 ## 2. Ingress control (`ingress_control`) & rate limits
 
 Ingress control is **enabled by default** (`ingress_control = yes`) on every Reticulum interface to absorb sudden announce or path-request bursts — whether from a reconnecting subnet, a misconfigured device, or a deliberate flood:
 
 - **New vs. established windows:** During the first `ic_new_time` seconds (`7200` s = 2 hours) after an interface comes up, tighter burst triggers apply (`ic_burst_freq_new = 3.0/s` for announces, `ic_pr_burst_freq_new = 3.0/s` for path requests). After that warmup window, established limits apply (`ic_burst_freq = 10.0/s`, `ic_pr_burst_freq = 8.0/s`).
 - **Bounded holding queue:** When incoming traffic exceeds the burst rate, excess announces are held for `ic_burst_hold` (`15` s) + `ic_burst_penalty` (`15` s) in a bounded queue (`ic_max_held_announces = 64`), then released gradually every `ic_held_release_interval` (`5` s). Already-known active destinations take priority over floods of brand-new unknown hashes.
-- **Per-destination rate limiting:** `announce_rate_target` (e.g. `3600` s for hourly), `announce_rate_grace`, and `announce_rate_penalty` throttle individual noisy destinations without penalizing quiet neighbors sharing the same link. (Ratspeak 1.1.x defaults auto-announce to **1 hour** specifically so healthy clients stay under public hubs' hourly targets.)
+- **Per-destination rate limiting:** `announce_rate_target` (for example `3600` s for hourly), `announce_rate_grace`, and `announce_rate_penalty` throttle individual noisy destinations without penalizing quiet neighbors sharing the same link. (Ratspeak defaults auto-announce to **1 hour** under **Settings → Privacy and blocking → Announces → Auto-announce** so healthy clients stay under public hubs' hourly targets.)
 - **Packet filters (`[filter]`):** `hop_limiter` drops packets arriving at or above a hop ceiling (`[filter] hop_limiter` globally, or per-interface `hop_limiter` in `rsReticulum 1.5.1+`), while `ignored_types` / `required_only` + `allowed_types` filter unwanted destination aspects before they consume routing table space.
 
 ## 3. Blackhole management

@@ -1,11 +1,11 @@
 ---
 sidebar_label: Offline Inbox
-description: Use, choose, and host an Offline Inbox, which holds encrypted messages in Ratspeak until the recipient collects them.
+description: Choose an Offline Inbox mode, check for waiting messages, configure stamp protection, and find Offline Inbox hosting in Ratspeak Core.
 ---
 
 # Offline Inbox
 
-An **Offline Inbox** holds encrypted messages while a recipient is offline and hands them over when the recipient reconnects. (In LXMF terms, it is a propagation node.)
+An **Offline Inbox** (also called a propagation node) holds encrypted messages while a recipient is offline and hands them over when the recipient reconnects.
 
 The inbox stores sealed, recipient-encrypted messages; it cannot read their contents, though it can observe timing, sizes, and which clients sync with it.
 
@@ -20,13 +20,13 @@ The envelope mark confirms the Offline Inbox accepted your encrypted message. It
 
 ## Choosing a mode
 
-Open **Settings → Offline Inbox** and set **Use an Offline Inbox**:
+Open **Settings → Offline Inbox** in Ratspeak and choose a mode:
 
 | Mode | Behavior |
 |---|---|
+| **Off** | Stops Offline Inbox checks, blocks new inbox syncs, and prevents automatic Offline Inbox sends. |
 | **Automatic** | Picks a reachable inbox. With **Prefer Ratspeak inboxes** on, bundled Ratspeak inboxes win once Ratspeak has live path evidence for them; otherwise it falls back to inboxes discovered on the network. |
 | **Manual** | Pins a specific 32-character inbox address. Pick one under **Inboxes nearby** (**Use**) or paste an address under **Inbox address**. |
-| **Off** | Stops Offline Inbox checks, blocks new inbox syncs, and prevents automatic Offline Inbox sends. |
 
 ## Checking and retrying messages
 
@@ -36,19 +36,15 @@ Open **Settings → Offline Inbox** and set **Use an Offline Inbox**:
 
 ## Stamps
 
-Each Offline Inbox asks senders for a [stamp](../concepts/stamps-ingress-and-blackholes.md#how-stamps-work), a small proof of work at a cost the inbox sets. Before handing a message to an inbox, Ratspeak makes that stamp; the message shows **Sending** meanwhile. A phone or computer makes it quickly. Each step up in cost doubles the work, so an inbox with a high cost takes longer, and much longer on a [handheld](../hardware/handheld-guide.md#offline-inbox).
+Each Offline Inbox asks senders for a [stamp](../concepts/stamps-ingress-and-blackholes.md#how-stamps-work), a small proof of work at a cost the inbox sets. Before handing a message to an inbox, Ratspeak makes that stamp; the message shows **Sending** (with indicator title `Sending, preparing a stamp for the Offline Inbox`) meanwhile. A phone or computer makes it quickly. Each step up in cost doubles the work, so an inbox with a high cost takes longer, and much longer on a [handheld](../hardware/handheld-guide.md#offline-inbox).
 
-**Stamp protection → Require stamps** (off by default) asks people who message you to stamp their messages too; **Required work** sets that cost.
+Under **Settings → Offline Inbox → Stamp protection**, turn on **Require stamps** (off by default) to ask people who message you directly to stamp their messages too. Set that cost with **Required work**: **Off**, **Cost 8**, **Cost 12**, or **Cost 16**.
 
-## Hosting an Offline Inbox in the app
+## Hosting an Offline Inbox
 
-**Settings → Offline Inbox → Host an inbox → Host an Offline Inbox** lets your device hold other people's encrypted offline messages.
+Offline Inbox hosting lives in **Ratspeak Core → Hosting → Offline Inbox** (or follow the **Host an Offline Inbox** link in **Ratspeak → Settings → Offline Inbox**).
 
-- Unavailable for desktop hardware-key (YubiKey) identities.
-- Wait for the hosting status to show ready before relying on it.
-- **Stamp cost** sets the work senders do before your inbox stores a message.
-- Turning hosting off stops serving new requests; it does not erase already-stored messages.
-- Prefer an always-on desktop over a phone, since mobile OS battery management stops background services. For dedicated 24/7 server hosting, run [`lxmd-rs`](../deployment/offline-inbox-lxmd.md).
+There you can configure **Stamp cost** (13–26, default **22.5**) and, with Developer mode enabled, **Stamp tolerance** (0–6, default **3**). See [Ratspeak Core hosting](../ratspeak-core/hosting.md) for setup details. For dedicated 24/7 server hosting, run [`lxmd-rs`](../deployment/offline-inbox-lxmd.md).
 
 ## Next steps
 

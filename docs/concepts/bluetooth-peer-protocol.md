@@ -1,11 +1,11 @@
 ---
 sidebar_label: Bluetooth Peer protocol
-description: Wire protocol for Ratspeak's Bluetooth Peer interface. Covers the GATT service, advertising, framing and fragmentation, keepalives, identity, and what a compatible implementation needs.
+description: Wire protocol for Ratspeak Core's Bluetooth Peer interface. Covers the GATT service, advertising, framing and fragmentation, keepalives, identity, and what a compatible implementation needs.
 ---
 
 # Bluetooth Peer protocol
 
-Bluetooth Peer carries Reticulum packets directly between nearby devices over Bluetooth Low Energy (BLE) GATT, with no radio or shared network in between. This page describes the protocol on the air: the GATT service, how packets are framed, and how Ratspeak manages connections. With it, another implementation can exchange packets with Ratspeak devices.
+Bluetooth Peer carries Reticulum packets directly between nearby devices over Bluetooth Low Energy (BLE) GATT, with no radio or shared network in between. This page describes the protocol on the air: the GATT service, how packets are framed, and how Ratspeak Core manages connections. With it, another implementation can exchange packets with devices running Ratspeak Core.
 
 The implementation is the `ble_peer` module of `rns-interface` in [rsReticulum](../developers/rsreticulum.md). The app-level guide is [Bluetooth interfaces](../networking/bluetooth-interfaces.md#bluetooth-peer).
 
@@ -40,7 +40,7 @@ Each device runs a GATT server with one primary service:
 
 ## Advertising and discovery
 
-- **What a device advertises:** the service UUID `13370001-c7cb-4de2-98de-5d87fa06443d`, and nothing else from Ratspeak. Ratspeak doesn't advertise a device name. A second 128-bit UUID would not fit in a 31-byte legacy advertisement.
+- **What a device advertises:** the service UUID `13370001-c7cb-4de2-98de-5d87fa06443d`, and nothing else from Ratspeak Core. Ratspeak Core doesn't advertise a device name. A second 128-bit UUID would not fit in a 31-byte legacy advertisement.
 - **What counts as a peer:** a device that advertises the service UUID. Linux and Windows builds also accept the UUID as a service-data key, because Windows sometimes reports it there instead.
 - **Addresses:** the operating system picks the device's BLE address, normally a private address that rotates. Nothing in the protocol depends on a stable address.
 
@@ -52,7 +52,7 @@ After connecting, the client:
 
 1. discovers the service and its RX and TX characteristics;
 2. subscribes to TX notifications by writing the Client Characteristic Configuration descriptor;
-3. may negotiate a larger ATT MTU (Ratspeak's Android client asks for 517);
+3. may negotiate a larger ATT MTU (Ratspeak Core's Android client asks for 517);
 4. starts sending. There is no handshake or hello message.
 
 ## Frames
@@ -61,7 +61,7 @@ A frame is the value of one write to RX, or of one TX notification.
 
 ### Write capacity
 
-The largest frame a link can carry is its *write capacity*: the negotiated ATT MTU minus 3, or 20 bytes before negotiation. Ratspeak reads it per link and per direction:
+The largest frame a link can carry is its *write capacity*: the negotiated ATT MTU minus 3, or 20 bytes before negotiation. Ratspeak Core reads it per link and per direction:
 
 | Path | Capacity used |
 |---|---|
@@ -110,16 +110,16 @@ A set always has at least two fragments, starting with START and ending with END
 
 - **Splitting:** cut the packet into pieces of write capacity minus 5 bytes. The first piece goes in START, the last in END, and any others in CONTINUE, with `seq` counting up from 0.
 - **Ordering:** send a set's fragments in order. On one link in one direction, don't start a new packet until the previous packet's fragments are all sent. Different links are independent.
-- **Pacing:** Ratspeak waits 8 ms between fragments of one packet on Android, Linux, and Windows. On Apple platforms it sends as CoreBluetooth reports the link ready.
+- **Pacing:** Ratspeak Core waits 8 ms between fragments of one packet on Android, Linux, and Windows. On Apple platforms it sends as CoreBluetooth reports the link ready.
 
 ### Receiving
 
-Ratspeak (rsReticulum 1.5.3 and later) keeps one packet in progress for each connected device and each direction. Frames a device writes to RX are never joined with notifications received from that same device. For each frame:
+Ratspeak Core (`rsReticulum` 1.6.0; behavior since 1.5.3) keeps one packet in progress for each connected device and each direction. Frames a device writes to RX are never joined with notifications received from that same device. For each frame:
 
 1. **Ignore** an empty frame or a frame that is the single byte `0x00`.
 2. **A whole packet:** a frame with no valid header (see the table above) is one complete packet, and it ends any packet in progress. That includes any frame shorter than 5 bytes, and any frame whose first byte isn't `0x01`–`0x03`.
 3. **START** always begins a new packet, dropping any packet in progress.
-4. **CONTINUE or END** must continue the packet in progress: the same `total`, and the next `seq`. Anything else drops the packet in progress, and Ratspeak treats the frame as a whole packet, so a sender must never rely on a missing START.
+4. **CONTINUE or END** must continue the packet in progress: the same `total`, and the next `seq`. Anything else drops the packet in progress, and Ratspeak Core treats the frame as a whole packet, so a sender must never rely on a missing START.
 5. **Completion:** the packet is complete when its END arrives in order. The payloads, joined in order, are the packet.
 6. **Limits:** a packet in progress is dropped 30 seconds after its START, or once it passes 1,000 bytes (twice the interface MTU).
 
@@ -152,19 +152,19 @@ A 400-byte packet is cut into pieces of 177 bytes (182 − 5), giving three frag
 
 A keepalive is a frame that is the single byte `0x00`. Receivers ignore it.
 
-On Linux and Windows, Ratspeak's client writes a keepalive to RX after 15 seconds without a notification from that device. After three failed keepalive writes in a row, it closes the connection; a successful write or a received notification resets the count. A failed data write also closes it. Android and Apple clients rely on the platform's link supervision and send no keepalives.
+On Linux and Windows, Ratspeak Core's client writes a keepalive to RX after 15 seconds without a notification from that device. After three failed keepalive writes in a row, it closes the connection; a successful write or a received notification resets the count. A failed data write also closes it. Android and Apple clients rely on the platform's link supervision and send no keepalives.
 
 ## Identity
 
 The protocol has no identity exchange. A connection carries Reticulum packets from its first write, and Reticulum's own addressing and encryption apply as on any other interface.
 
-To show who a connection belongs to, Ratspeak watches its incoming packets for an announce that the device sent itself. The announce must meet all of these:
+To show who a connection belongs to, Ratspeak Core watches its incoming packets for an announce that the device sent itself. The announce must meet all of these:
 
 - it is a Reticulum announce with a hop count of 0 as received;
 - its signature verifies;
 - its destination is the announcing identity's `lxmf.delivery` destination.
 
-Ratspeak then labels the connection with that LXMF address. To let the other side do the same, it sends its own announce as soon as it subscribes to a device, and repeats it at a low rate until that device's announce arrives. The label is for display only: routing never depends on it.
+Ratspeak Core then labels the connection with that LXMF address. To let the other side do the same, it sends its own announce as soon as it subscribes to a device, and repeats it at a low rate until that device's announce arrives. The label is for display only: routing never depends on it.
 
 ## How Bluetooth Peer appears in Reticulum
 
@@ -174,17 +174,17 @@ All Bluetooth Peer connections share one Reticulum interface:
 - **Hardware MTU:** 500 bytes, the Reticulum MTU.
 - **Bitrate figure:** 250 kbit/s.
 - **Announces:** repeated back out the same interface, because peers connected to one device often can't hear each other.
-- **Outgoing packets:** go to every connected device, in both roles. Ratspeak doesn't send a packet back to the device it came from, where it can tell. Linux builds can't always match a device's two roles, so a device may get its own packet back; Reticulum then drops it as a duplicate.
+- **Outgoing packets:** go to every connected device, in both roles. Ratspeak Core doesn't send a packet back to the device it came from, where it can tell. Linux builds can't always match a device's two roles, so a device may get its own packet back; Reticulum then drops it as a duplicate.
 
-## Ratspeak's connection policy
+## Ratspeak Core's connection policy
 
-These are Ratspeak's choices, not protocol requirements:
+These are Ratspeak Core's choices, not protocol requirements:
 
 - **Signal floor:** Android and Apple connect only to devices heard at −85 dBm or stronger; Linux and Windows have no floor. `min_rssi` sets it for a configured interface.
-- **Connection cap:** up to 7 connections that Ratspeak opens itself, by default (`max_peers`). Connections other devices open to it are not capped.
+- **Connection cap:** up to 7 connections that Ratspeak Core opens itself, by default (`max_peers`). Connections other devices open to it are not capped.
 - **Already connected:** Android and Apple don't open a connection to a device that is already connected to them.
 - **Backoff:** a device is skipped for 5 minutes after 3 failed connection attempts, or after 3 connections in a row that each end within 20 seconds.
-- **Scan timing:** scans run every 5 seconds while there is a device to connect to, and every 30 seconds otherwise. On a phone with Ratspeak in the background, they run every 60 seconds.
+- **Scan timing:** scans run every 5 seconds while there is a device to connect to, and every 30 seconds otherwise. On a phone with Ratspeak Core in the background, they run every 60 seconds.
 
 ## Security and privacy
 
@@ -194,12 +194,12 @@ These are Ratspeak's choices, not protocol requirements:
 
 ## Versions and compatibility
 
-- **Service UUID change:** Ratspeak 1.1.0 moved Bluetooth Peer to the `13370001-…` service. Ratspeak 1.0.44 and earlier used different UUIDs and can't reach newer devices over Bluetooth Peer.
-- **Columba is a different protocol:** Columba and `ble-reticulum` use their own service, an identity characteristic, a 16-byte identity handshake, and a header on every packet. Ratspeak doesn't speak that protocol. Earlier Ratspeak builds also registered Columba's service, though the two apps never exchanged traffic over it; current builds don't.
+- **Service UUID change (historical):** Legacy Ratspeak 1.1.0 moved Bluetooth Peer to the `13370001-…` service, which Ratspeak Core 1.0.0 continues to use. Legacy Ratspeak 1.0.44 and earlier used different UUIDs and can't reach newer devices over Bluetooth Peer.
+- **Columba is a different protocol:** Columba and `ble-reticulum` use their own service, an identity characteristic, a 16-byte identity handshake, and a header on every packet. Ratspeak Core doesn't speak that protocol. Earlier builds also registered Columba's service, though the two apps never exchanged traffic over it; current builds don't.
 
 ## Building a compatible peer
 
-A device works with Ratspeak's Bluetooth Peer when it:
+A device works with Ratspeak Core's Bluetooth Peer when it:
 
 - **as a server:**
   - serves service `13370001-c7cb-4de2-98de-5d87fa06443d` with a writable RX characteristic (`…0002`) and a notifying TX characteristic (`…0003`);

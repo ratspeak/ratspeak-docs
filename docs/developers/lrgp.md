@@ -1,12 +1,13 @@
 ---
 sidebar_position: 7
+description: Lightweight Reticulum Gaming Protocol (LRGP) wire format, session validation, built-in games, and embedding guidance for lrgp-rs 0.4.3 and lrgp-py.
 ---
 
 # LRGP
 
 LRGP, the Lightweight Reticulum Gaming Protocol, carries game actions in LXMF messages. Its built-in games are **Tic-Tac-Toe, Chess and Four in a Row**. If you want to play in Ratspeak, use the [Games guide](../using-ratspeak/games.md); the details below are for application and game developers.
 
-The standalone Rust release is [**lrgp-rs 0.4.3**](https://github.com/ratspeak/lrgp-rs/releases/tag/v0.4.3). The Python source package identifies itself as **0.4.0** at the [documented revision](https://github.com/ratspeak/lrgp-py/tree/6b9938342832be6b98eab940ac38679588e02b5e). Package versions are separate from the wire marker, which remains `lrgp.v1`. Ratspeak 1.1.0 pins its own Rust source commit in the app dependency manifest (`release/dependency-set.json`).
+The standalone Rust release is [**lrgp-rs 0.4.3**](https://github.com/ratspeak/lrgp-rs/releases/tag/v0.4.3). The Python source package identifies itself as **0.4.0** at the [documented revision](https://github.com/ratspeak/lrgp-py/tree/6b9938342832be6b98eab940ac38679588e02b5e). Package versions are separate from the wire marker, which remains `lrgp.v1`. Ratspeak Core **1.0.0** pins its exact `lrgp-rs` commit (version **0.4.3**) in `release/dependency-set.json`, and Ratspeak **2.0.0** plays games through Ratspeak Core.
 
 ## Wire format and delivery
 
@@ -72,4 +73,4 @@ python examples/chess_local.py
 
 On Windows, activate with `.venv\Scripts\Activate.ps1` in PowerShell instead. The optional `rns` extra adds the Reticulum/LXMF network bridge; the local game examples do not need a network.
 
-Both standalone implementations are MIT-licensed. LRGP's license does not change the license of the Ratspeak application that embeds it (see [Licenses](../reference/licenses.md)).
+Both standalone implementations are MIT-licensed. LRGP's license does not change the license of Ratspeak Core or Ratspeak (see [Licenses](../reference/licenses.md)).

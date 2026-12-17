@@ -1,12 +1,16 @@
 ---
 sidebar_position: 6
+sidebar_label: Licenses
+description: License terms, copyright notices, and third-party notices for Ratspeak, Ratspeak Core, and companion components.
 ---
 
 # Licenses
 
 | Component | License | Copyright |
 |---|---|---|
-| Ratspeak app | [Reticulum License](https://github.com/ratspeak/Ratspeak/blob/main/LICENSE) | Ratspeak LLC |
+| [Ratspeak](https://github.com/ratspeak/Ratspeak) | [Reticulum License](https://github.com/ratspeak/Ratspeak/blob/main/LICENSE) | Ratspeak LLC |
+| [Ratspeak Core](https://github.com/ratspeak/ratspeak-core) (excluding the bridge crates below) | [Reticulum License](https://github.com/ratspeak/ratspeak-core/blob/main/LICENSE) | Copyright (c) 2026 Ratspeak LLC |
+| Ratspeak Core bridge (`crates/ratspeak-bridge`, `crates/ratspeak-bridge-runtime`) | [PolyForm Noncommercial License 1.0.0](https://github.com/ratspeak/ratspeak-core/blob/main/crates/ratspeak-bridge/LICENSE.md) | Copyright (c) 2026 Ratspeak LLC |
 | ratspeak-handheld firmware, launcher, and tools | [Reticulum License](https://github.com/ratspeak/ratspeak-handheld/blob/main/LICENSE) | Ratspeak LLC |
 | rsNode firmware and tools | Reticulum License | Ratspeak LLC |
 | [rsReticulum](https://github.com/ratspeak/rsReticulum) | [Reticulum License](https://github.com/ratspeak/rsReticulum/blob/main/LICENSE) | Mark Qvist, unless otherwise noted; additions and modifications Ratspeak LLC |
@@ -17,15 +21,15 @@ sidebar_position: 6
 | [lrgp-rs](https://github.com/ratspeak/lrgp-rs), [lrgp-py](https://github.com/ratspeak/lrgp-py), [lxmface](https://github.com/ratspeak/lxmface) | MIT | Ratspeak |
 | RNode firmware bundled in ratspeak-handheld | GPL-3.0-or-later | Mark Qvist and contributors |
 | microReticulum, used by the legacy handheld firmware | Apache-2.0 | its author |
-| [jsQR](https://github.com/cozmo/jsQR) 1.4.0, which reads contact-card QR codes in the Ratspeak app | Apache-2.0 | its authors |
-| [Outfit](https://github.com/Outfitio/Outfit-Fonts), the Ratspeak app's interface typeface | SIL Open Font License 1.1 | The Outfit Project Authors |
-| [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono), the Ratspeak app's typeface for addresses and codes | SIL Open Font License 1.1 | The JetBrains Mono Project Authors |
+| [jsQR](https://github.com/cozmo/jsQR) 1.4.0, which reads contact-card QR codes in Ratspeak and Ratspeak Core | Apache-2.0 | its authors |
+| [Outfit](https://github.com/Outfitio/Outfit-Fonts), the interface typeface in Ratspeak and Ratspeak Core | SIL Open Font License 1.1 | The Outfit Project Authors |
+| [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono), the typeface for addresses and codes in Ratspeak and Ratspeak Core | SIL Open Font License 1.1 | The JetBrains Mono Project Authors |
 | Other third-party components | Their own licenses, listed in each repository's third-party notices | |
 
 Each repository's `LICENSE` file is the binding text. Repositories that bundle other
-components list them in `NOTICE` or `third_party/`. The Ratspeak app ships the jsQR
-and font license texts next to those files, and shows its notices under
-**Settings → About → Licenses**.
+components list them in `NOTICE` or `third_party/`. **Ratspeak** and **Ratspeak Core**
+ship the jsQR and font license texts next to those files, and both apps show their
+notices under **Settings → About → Policies → Licenses**.
 
 ## Reticulum License
 
@@ -69,3 +73,14 @@ permitted. The Reticulum License's permission to sell covers the rest of the
 software; no builds or software outside of Ratspeak-owned projects are allowed
 to utilize rsLXST in any form.
 ```
+
+## Ratspeak Core bridge
+
+The phone-access bridge crates in **Ratspeak Core** (`crates/ratspeak-bridge` and
+`crates/ratspeak-bridge-runtime`) are licensed under the
+[PolyForm Noncommercial License 1.0.0](https://github.com/ratspeak/ratspeak-core/blob/main/crates/ratspeak-bridge/LICENSE.md),
+not the Reticulum License.
+
+`Required Notice: Copyright (c) 2026 Ratspeak LLC (https://ratspeak.org)`
+
+For commercial use, contact `mail@ratspeak.org`.
