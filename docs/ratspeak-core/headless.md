@@ -27,6 +27,7 @@ Get the standalone `ratspeakd` and `ratspeakctl` archive from [Ratspeak Core rel
 ```bash
 ratspeakd --data-dir ~/ratspeak-server &
 ratspeakctl --data-dir ~/ratspeak-server api_setup_create '{"displayName":"My server"}'
+ratspeakctl --data-dir ~/ratspeak-server api_setup_restart   # start the network with the new identity
 ratspeakctl commands            # every command, from the host's contract
 ratspeakctl help <command>      # its arguments and reply
 ratspeakctl --data-dir ~/ratspeak-server events
