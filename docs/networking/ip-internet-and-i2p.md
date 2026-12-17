@@ -153,7 +153,7 @@ Ratspeak Core also recognizes the legacy endpoint `rns.ratspeak.org:4242` as Eme
 
 Diamond has stricter protection than Ruby and Emerald. Having 50 remote peers connected through you, or more than 20 connections from the same IP address, gets you banned: 24 hours the first time, 7 days the next, and 30 days each time after that. Staying within these limits brings it back down. Ratspeak Core shows this before you join Diamond.
 
-In Ratspeak Core's **Network → Internet** card, these three come first. Community servers, run by third parties, are listed under **Unofficial**: Apollo RNS, Beleth, MichMesh, One-Big-Network, RMAP, Swiss RNS, UTN Oregon, and Washmesh. Their operators can see your IP address. **Add your own server** connects to any other address and port.
+In Ratspeak Core's **Network → Internet** card, these three come first. Community servers, run by third parties, are listed under **Unofficial**: Apollo RNS, MichMesh, One-Big-Network, RMAP, Swiss RNS, UTN Oregon, and Washmesh. Their operators can see your IP address. **Add your own server** connects to any other address and port.
 
 Other public Reticulum hubs are independent of Ratspeak:
 
