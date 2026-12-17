@@ -21,7 +21,7 @@ Your identity is a Reticulum cryptographic keypair. Ratspeak Core derives your *
 - PIN-protected software keys and their stored recovery phrase are encrypted in `identity.enc`.
 - Desktop hardware-key identities store metadata in `identity.hwid`; the private key stays on the YubiKey and cannot be exported.
 
-Select an identity under **Identities** to manage **Profile → Status**, **Share address** (copies or shares your address as text — your QR contact card lives in Ratspeak's **Profile**), **Rename**, **Switch to this identity**, and **Security and backup**.
+Select an identity under **Identities** to see **Share address** (copies or shares your address as text — your QR contact card lives in Ratspeak's **Profile**) and **Security and backup**. The identity in use also has **Profile → Status** and **Rename**; the others have **Switch to this identity**.
 
 ## Names and multiple identities
 
@@ -38,7 +38,7 @@ New software identities derive from a **12-word BIP-39 recovery phrase**. Write 
 A recovery phrase restores **your identity and LXMF address only — not your message history, contacts, or app settings**. Anyone with those 12 words can impersonate your identity on the network.
 :::
 
-- **View again:** Under **Security and backup**, choose **Recovery phrase → View** (enter your PIN first if the identity is PIN-protected). Hardware-key identities have no stored phrase in the app.
+- **View again:** Switch to the identity, then under **Security and backup** choose **Recovery phrase → View** (enter its PIN first if it is PIN-protected). Hardware-key identities have no stored phrase in the app.
 - **Legacy keys:** Identities created before BIP-39 support have no recovery phrase. Back them up with a PIN-encrypted **Ratspeak backup** (`.rsi`) or a full profile folder backup.
 
 ## PIN protection and Auto-lock
@@ -50,11 +50,11 @@ A PIN encrypts your on-disk identity key and stored recovery phrase (`identity.e
 - **PIN length:** 6–128 characters. Manage your PIN under **Security and backup**.
 - **Wrong-PIN limit:** Entering **10 wrong PINs in a row across restarts erases the identity**. Keep your 12-word recovery phrase (or a separate `.rsi` backup) outside the device.
 - **Forgotten PINs cannot be recovered.**
-- **Auto-lock:** Choose **Off**, **5 min**, **15 min**, **30 min**, or **1 hour** for a PIN-protected identity. Locked identities hide their messages and contacts until you enter your PIN again.
+- **Auto-lock:** On a PIN-protected or hardware-key identity, choose **Off**, **5 minutes**, **15 minutes**, **30 minutes**, or **1 hour**. The setting applies to all your protected identities. Locked identities hide their messages and contacts until you enter your PIN again.
 
 ## Hardware keys (desktop)
 
-On desktop, you can back an identity with a supported **YubiKey 5 PIV** token. Select **Add identity → Add hardware key** and choose:
+On desktop, you can back an identity with a **YubiKey 5** (firmware 5.7.0 or newer). Select **Add identity → Add hardware key**, then **Set up a new key** (or **Use an existing key** for one already provisioned). For a new key, choose:
 
 - **Recoverable** — derived from a 12-word recovery phrase you write down.
 - **Key only** — no backup; losing the token loses the identity.

@@ -30,25 +30,20 @@ Store the folder copy on encrypted storage. It contains your message database as
 
 1. Confirm Ratspeak 1.x is completely quit.
 2. Download and install **Ratspeak Core** (1.0.0) from [ratspeak.org/download.html#desktop](https://ratspeak.org/download.html#desktop). See [Install and platform setup](./install-and-platform-setup.md) for package names and checksums.
-3. Open **Ratspeak Core**. It adopts your existing `org.ratspeak.desktop` folder in place (`ratspeakd --adopt`).
+3. Open **Ratspeak Core** and accept its agreement. It updates your existing `org.ratspeak.desktop` folder in place (**Updating your data for Ratspeak 2**). If Ratspeak 1.1 is still running, Ratspeak Core shows **Ratspeak 1.1 is still open**; quit it (on macOS, select **Quit Ratspeak 1.1**) and the update continues.
 4. Download and install **Ratspeak** (2.0.0) from [ratspeak.org/download.html#desktop](https://ratspeak.org/download.html#desktop). If no messenger has connected when desktop setup finishes, Ratspeak Core shows **Ratspeak Core is on** with **Get Ratspeak** (which opens the download page) and **Not now**.
 5. Open **Ratspeak** while Ratspeak Core is running, and verify that your identities, contacts, and message history are present.
 
 ## What changes in your data
 
 - **Same profile folder:** Shared profile data stays in `org.ratspeak.desktop` (or `RATSPEAK_DATA_DIR`).
-- **7-day safety copy:** Adoption (`ratspeakd --adopt`) writes a verified copy to `<data root>/.ratspeak/backups/before-2/` and keeps it for 7 days.
+- **7-day safety copy:** After a verified update, Ratspeak Core keeps a copy of your Ratspeak 1.x database and identities (not attachments) in `<data root>/.ratspeak/backups/before-2/` and deletes it after 7 days. If the update fails its own check, Ratspeak Core puts this copy back automatically.
 - **Core app preferences:** Ratspeak Core stores its own app preferences separately under `org.ratspeak.core`.
 - **Where controls live:** Ratspeak Core now owns your database, identities, connections, backups, and hosting. Ratspeak is the messenger.
 
-## Returning to Ratspeak 1.x
+## Going back to Ratspeak 1.x
 
-If you need to revert to Ratspeak 1.x after upgrading:
-
-1. Quit Ratspeak and stop Ratspeak Core completely using **Turn off Ratspeak Core…** / **Close Ratspeak Core** from the menu bar or system tray.
-2. Move the updated `org.ratspeak.desktop` folder aside instead of deleting it.
-3. Restore the `org.ratspeak.desktop` backup copy you made before upgrading. If you do not have one, check `<data root>/.ratspeak/backups/before-2/` inside the 7-day retention window for the verified pre-adoption copy.
-4. Reinstall and open Ratspeak 1.x.
+Going back to Ratspeak 1.x is not supported. Ratspeak 2.0 installs in place of Ratspeak 1.x, Ratspeak 1.x can't open updated data, and Ratspeak Core updates a Ratspeak 1.x profile again each time it starts. Keep your recovery phrases and Ratspeak backups: they restore your identities in Ratspeak Core.
 
 ## Android, iPhone, and iPad
 

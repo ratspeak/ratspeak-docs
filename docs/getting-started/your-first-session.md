@@ -16,10 +16,10 @@ Set up **Ratspeak Core** first, connect to the network, then open **Ratspeak** t
 ## First run on desktop
 
 1. Open **Ratspeak Core** from Applications, Start, or your application menu.
-2. Follow setup to create a new identity, restore an existing identity, or (on desktop) set up a hardware key (see [Ratkey](../developers/ratkey.md)).
-3. Write down your 12-word recovery phrase in order and store it offline. Confirm you saved it, copy your 32-character LXMF address, and add an optional display name.
-4. Add your first connection in [Network](#add-your-first-connection) below.
-5. Finish setup. If no messenger has connected yet, Ratspeak Core shows **Ratspeak Core is on** with **Get Ratspeak** (opens the desktop download page) and **Not now**. If you already installed Ratspeak, choose **Not now** and open **Ratspeak**.
+2. Choose **Create identity**, **Restore an identity**, or **Use a hardware key** (see [Ratkey](../developers/ratkey.md)), then accept Ratspeak Core's agreement.
+3. Write down your 12-word recovery phrase in order, store it offline, and check **I wrote down all 12 words.** On **Your identity**, copy your 32-character LXMF address and add an optional display name.
+4. Select **Start the network**. If no messenger has connected yet, Ratspeak Core shows **Ratspeak Core is on** with **Get Ratspeak** (opens the desktop download page) and **Not now**. If you already installed Ratspeak, choose **Not now** and open **Ratspeak**.
+5. Add your first connection in [Network](#add-your-first-connection) below.
 
 Ratspeak Core stays running in the macOS menu bar or the Windows and Linux system tray and starts at login by default, so you remain reachable when you close Ratspeak.
 
@@ -34,12 +34,12 @@ The recovery phrase restores **your identity only** — not your message history
 Make sure both **Ratspeak Core** and **Ratspeak** are installed first.
 
 1. Open **Ratspeak Core** (not Ratspeak).
-2. Create a new identity and write down your 12-word recovery phrase, or restore an existing identity.
-3. Allow background networking when prompted so Ratspeak Core stays active while you switch to Ratspeak:
-   - **Android:** Allow the persistent foreground-service notification (`Ratspeak Core` / `Keeping Ratspeak connected`), plus Bluetooth or USB permissions if you use them. See [Android](../ratspeak-core/android.md).
-   - **iPhone and iPad:** Allow the system VPN permission (`NEPacketTunnelProvider`) when prompted. Ratspeak Core uses it to keep the network running in the background. See [iPhone and iPad](../ratspeak-core/iphone-and-ipad.md).
-4. Add your first connection in [Network](#add-your-first-connection) below.
-5. Open **Ratspeak**. On iPhone and iPad, if Ratspeak is already installed when setup finishes, Ratspeak Core shows **Open Ratspeak**.
+2. Choose **Create identity** or **Restore an identity**, and accept Ratspeak Core's agreement.
+3. Allow background networking when asked:
+   - **Android:** Allow notifications so the foreground-service notification (`Ratspeak Core` / `Keeping Ratspeak connected`) can show, plus Bluetooth or USB permissions if you use them. See [Android](../ratspeak-core/android.md).
+   - **iPhone and iPad:** After the agreement, iOS asks to add Ratspeak Core's VPN; choose **Allow**. Ratspeak Core uses it to keep the network running in the background. See [iPhone and iPad](../ratspeak-core/iphone-and-ipad.md).
+4. Write down your 12-word recovery phrase, then select **Start the network**. On iPhone and iPad, Ratspeak Core then offers **Turn on notifications** so it can show Ratspeak's message and call alerts.
+5. Add your first connection in [Network](#add-your-first-connection) below, then open **Ratspeak**. On iPhone and iPad, if Ratspeak is already installed, Ratspeak Core shows **Open Ratspeak**.
 
 ## Add your first connection \{#add-your-first-connection}
 
@@ -53,7 +53,6 @@ Open **Network** in **Ratspeak Core** and enable the connection that matches you
 | **Radio** | Turn on **Radio**, choose **Set up a radio**, pick **Bluetooth**, **USB** (not iOS), or **Wi-Fi**, select your radio, and connect. | Compatible RNode hardware and matching radio settings. |
 
 - For two devices on the same LAN, turn on **Local Network** on both. Guest Wi-Fi and some managed networks block multicast; if discovery fails, join an internet server instead.
-- On desktop, default builds omit `rnode-tcp`, so the **Wi-Fi** RNode option reports `"RNode TCP unsupported on this build"` unless built with `rnode-tcp`. Android and iOS builds enable it.
 - On Windows, Bluetooth Peer cannot advertise yet. On Linux, it requires BlueZ with GATT server and LE advertising support.
 - For LoRa, match the frequency and preset used by the peers you want to reach, and use your regional settings. Boot any handheld acting as an RNode into RNode mode. See [LoRa and RNode](../networking/lora-and-rnode.md) and [Network](../ratspeak-core/network.md).
 

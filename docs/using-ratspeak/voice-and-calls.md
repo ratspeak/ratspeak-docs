@@ -24,7 +24,7 @@ Finish or discard a recording before switching conversations or leaving the app 
 
 ## Voice calls (experimental)
 
-Ratspeak provides the call UI while the host in **Ratspeak Core** runs `rsLXST` (on Android, Ratspeak supplies microphone and speaker audio). When **Ratspeak Core** is off, Ratspeak shows **Turn on Ratspeak Core to call**.
+Ratspeak provides the call UI while the host in **Ratspeak Core** runs `rsLXST` (on Android, iPhone, and iPad, Ratspeak supplies microphone and speaker audio). When **Ratspeak Core** is off, Ratspeak shows **Turn on Ratspeak Core to call**.
 
 Live calls require a working Reticulum path between both devices at the same time. Calls do not fall back to Offline Inbox.
 
@@ -32,7 +32,7 @@ Live calls require a working Reticulum path between both devices at the same tim
 
 - **Place a call:** Open a conversation, contact, or peer and select **Call**. Wait for **In call** — **Calling** or **Ringing** means the audio link is not established yet. Select **Hang up** to end or cancel.
 - **Receive a call:** Incoming calls open the call strip (or incoming-call sheet on mobile). Choose **Answer** or **Reject**.
-- **Call alerts:** Enable **Settings → Notifications → Hide callers** to hide caller details on incoming call alerts. On Android, use **Settings → Notifications → Show calls on the lock screen** to control whether incoming calls appear while the screen is locked.
+- **Call alerts:** Enable **Settings → Notifications → Hide callers** to hide caller details on incoming call alerts. On Android, if **Settings → Notifications** shows **Show calls on the lock screen**, choose **Allow** so calls ring over the lock screen.
 
 ### Who can ring you
 

@@ -39,11 +39,11 @@ Open **Ratspeak Core** to manage the host (`ratspeakd`), connections, hosting, l
 
 ## Quick gestures and everyday actions
 
-- **Manual announce:** Tap and hold **Menu** on mobile, or select **Announce** at the top of **Ratspeak Core → Network**.
+- **Manual announce:** Select **Announce** on **Home** (desktop) or tap and hold the bottom bar (mobile). **Ratspeak Core → Network** also has **Announce** at the top.
 - **Choose a delivery method for one message:** Hold **Send** to pick **Opportunistic**, **Direct**, **Offline Inbox**, or **Paper**. A regular tap always uses **Automatic**.
 - **Conversation actions:** Right-click (desktop) or press and hold (mobile) a conversation row to **Mute**, **Unmute**, or **Delete…**. Press and hold or right-click a message for reactions, **Reply**, **Copy**, or **Select**.
 - **Multiple threads with one person:** Open **Conversation options → New conversation** to start a named side thread shown as a chip under the header.
-- **Quit the app:** On desktop, select **Quit Ratspeak** at the bottom of **Settings**; enable **Also turn off Ratspeak Core** if you want to stop the background host as well. On Android, select **Shut down** at the bottom of **Settings**.
+- **Quit the app:** On desktop, select **Quit Ratspeak** at the bottom of **Settings**, then choose **Quit Ratspeak** (Ratspeak Core keeps running) or **Also turn off Ratspeak Core**. On Android, **Shut down** closes Ratspeak and turns off Ratspeak Core too.
 
 ## Next steps
 

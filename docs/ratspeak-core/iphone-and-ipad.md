@@ -29,16 +29,16 @@ Reopening Ratspeak Core alone leaves it off until you tap **Turn on** inside Rat
 On iOS, Ratspeak Core hides **Turn off Ratspeak Core** in Settings. Use the iOS VPN toggle to stop it instead.
 
 :::note[Only one personal VPN at a time]
-iOS allows only one active personal VPN tunnel at a time. If another VPN takes the slot, Ratspeak shows **Another VPN is on** with `Turning on Ratspeak Core turns it off.`
+iOS allows only one active personal VPN tunnel at a time. If another VPN takes the slot, Ratspeak Core shows **Another VPN is on** with `Turning on Ratspeak Core turns it off.` Tap **Turn on** to take the slot back.
 :::
 
 ## Memory limit and platform differences
 
 iOS enforces roughly a **50 MiB** memory limit on `NEPacketTunnelProvider` extensions and restricts hardware access. On iOS, Ratspeak Core differs from desktop as follows:
 
-- **Radios:** There is no general USB serial access. Connect RNode radios over **Bluetooth** or **Wi-Fi** (`tcp://`).
+- **Radios:** There is no general USB serial access. Connect RNode radios over **Bluetooth** or **Wi-Fi** (enter the radio's address).
 - **Activity:** **Activity** is **off** by default on iOS, and **High** detail is not available (see [Activity](./activity.md)).
-- **Unavailable features:** iOS Core cannot host **Servers**, **Offline Inbox** (also called a propagation node), **Relay for other devices** (transport), **Channel hub** (desktop-only), **Phone access** (desktop-only), or shared local instances. Image re-encoding and firmware transfers are also disabled.
+- **Unavailable features:** Ratspeak Core on iPhone and iPad cannot host **Servers**, **Offline Inbox** (also called a propagation node), **Relay for other devices** (transport), **Channel hub** (desktop-only), **Phone access** (desktop-only), or shared local instances. Image re-encoding and firmware transfers are also disabled.
 
 ## Pairing with a computer \{#your-devices}
 

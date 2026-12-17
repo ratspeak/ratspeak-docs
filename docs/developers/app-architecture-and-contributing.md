@@ -93,7 +93,7 @@ Contributors changing storage or host lifecycle code must preserve three invaria
 
 - **Single-instance profile lock (`.ratspeak-host.lock`):** One host holds the lock per data root, paired with `.ratspeak-host.owner` (`{app, version, pid, phase}`). A second host refuses to open a locked profile so two writers never touch the same database.
 - **WAL mode and `r2d2` pooling:** `ratspeak.db` runs in SQLite WAL mode (`ratspeak.db-wal` and `ratspeak.db-shm`). Keep blocking SQLite calls on dedicated worker threads rather than Tokio executor threads. Never delete `-wal` files from under a profile.
-- **Sequential, one-way migrations (`SCHEMA_VERSION`):** `SCHEMA_VERSION` in `ratspeak-db/src/db.rs` is **`100`** in Ratspeak Core 1.0.0. Profiles below schema `100` (from Ratspeak 1.x) require `ratspeakd --adopt`, which verifies free space and writes a backup copy under `.ratspeak/backups/before-2/` before adopting in one transaction. Opening a profile with a newer schema fails closed with `newer_schema` in `.ratspeak-host.failure`.
+- **Sequential, one-way migrations (`SCHEMA_VERSION`):** `SCHEMA_VERSION` in `ratspeak-db/src/db.rs` is **`100`** in Ratspeak Core 1.0.0. Profiles below schema `100` (from Ratspeak 1.x) are adopted once: Ratspeak Core does it at first start, and a headless host does it with `ratspeakd --adopt`. Adoption verifies free space and writes a backup copy under `.ratspeak/backups/before-2/` (kept for seven days) before updating in one transaction. Opening a profile with a newer schema fails closed with `newer_schema` in `.ratspeak-host.failure`.
 
 ## 5. Cargo feature gates (`ratspeak-host`)
 
@@ -105,7 +105,7 @@ Contributors changing storage or host lifecycle code must preserve three invaria
 | `hardware` | On (desktop) | Experimental YubiKey 5 PIV identities via `rns-ratkey/hardware` (implies `seed`). Disabled on mobile. |
 | `lxst-voice` | On (desktop, mobile) | Experimental voice calls via `rsLXST` (**non-commercial LXST License**). |
 | `web-gateway` | On (desktop) | Local web gateway dependencies in `ratspeak-host`. Disabled on mobile. |
-| `rnode-tcp` | On (mobile only) | RNode-over-TCP support. Omitted from default desktop builds in `ratspeak-host/Cargo.toml`; enabled by default in `ratspeak-host-android` and `ratspeak-host-ios`. |
+| `rnode-tcp` | On (mobile only) | RNode-over-TCP for builds without `serial`; desktop builds get it through `serial`. Enabled by default in `ratspeak-host-android` and `ratspeak-host-ios`. |
 | `mobile-throttle` | On (mobile only) | Slows background poll, tick, and scan loops while backgrounded on mobile. |
 | `bridge-phone` | On (iOS only) | Userspace TCP stack and phone-bridge support in `ratspeak-host-ios`. |
 
@@ -123,13 +123,12 @@ cargo build --release -p ratspeak-host --bin ratspeakd --bin ratspeakctl
 # On Windows and Linux, also stage the debug sidecar before `cargo tauri dev`:
 bash src-tauri/scripts/build-host-sidecar.sh --debug
 
-# 2. Run Ratspeak Core (rebuild CSS after editing dashboard/static/css/)
-bash dashboard/build-css.sh
+# 2. Run Ratspeak Core (src-tauri/build.rs regenerates dashboard/static/style.css on each build)
 (cd src-tauri && cargo tauri dev)
 
-# 3. In another terminal, run Ratspeak against the running host
+# 3. In another terminal, run Ratspeak against the same throwaway profile
 cd ../Ratspeak/src-tauri
-cargo tauri dev
+RATSPEAK_DATA_DIR=/tmp/ratspeak-dev cargo tauri dev
 
 # 4. Run targeted or workspace tests
 cd ../../ratspeak-core && cargo test -p ratspeak-db

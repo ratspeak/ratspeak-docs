@@ -16,7 +16,7 @@ At the top of **Network**, use these controls and counters:
 - **Traffic** — Live traffic summary.
 - **Active peers** — Count of currently active peers.
 - **Last announce** — Time of your most recent announce.
-- **Pause all** / **Resume all** — Temporarily pause or resume all enabled connections without removing them.
+- **Pause all** / **Resume all** (in the **Connectivity** header) — pause or resume every connection without removing it.
 
 ## Internet
 
@@ -34,7 +34,7 @@ Turn on **Internet** to connect to Reticulum over TCP. You can join one or more 
 
 - **Unofficial** — Browse and join listed community servers.
 - **Add your own server** — Enter a server's address and port manually.
-- **Use Backbone** (desktop only) — Connect using the Backbone interface option on desktop builds.
+- **Use Backbone** (desktop only) — a switch in **Add your own server**. Experimental, and faster for always-on servers.
 
 See [IP, LAN and I2P](../networking/ip-internet-and-i2p.md) for how TCP and Backbone connections behave.
 
@@ -70,15 +70,11 @@ Turn on **Radio** and choose **Set up a radio** to connect a compatible RNode ov
 - **USB** (not available on iPhone and iPad, which do not support general USB serial)
 - **Wi-Fi** (RNode TCP bridge)
 
-:::note[Wi-Fi RNode on desktop]
-Default desktop builds omit the `rnode-tcp` feature, so choosing **Wi-Fi** reports `"RNode TCP unsupported on this build"` unless you build Ratspeak Core with `rnode-tcp`. Android and iOS builds enable it. See [Building from source](../reference/building-from-source.md).
-:::
-
 Ratspeak Core does not include UI for raw Serial, KISS, UDP, or I2P interfaces. See [LoRa and RNode](../networking/lora-and-rnode.md), [Serial and packet radio](../networking/serial-and-packet-radio.md), and [IP, LAN and I2P](../networking/ip-internet-and-i2p.md) for details.
 
 ## Discover servers
 
-Choose **Find more → Discover servers** to browse servers announced through network discovery.
+Under **Find more**, turn on **Discover servers** to find servers announced through network discovery, then choose **See all** to browse them.
 
 If you host discoverable interfaces yourself, Ratspeak Core keeps a fixed transport identity automatically whenever any enabled interface is discoverable. A device appears in network discovery only if it relays traffic for other devices or keeps a fixed transport identity.
 
@@ -95,12 +91,12 @@ Advanced network controls live in [Settings](./settings.md):
 - **Settings → Network:**
   - **Relay for other devices** (`Automatic`, `On`, or `Off`; default `Off`) — controls whether your device forwards network traffic for others.
   - **Discovery** — network discovery options.
-  - **Private network** — isolate connections to a private network.
+  - **Private network** — create, import, or share a network ID so only people who have it can find servers you host.
   - **Links → Link MTU discovery** — path MTU discovery for links.
 - **Settings → Developer:** attach to another Reticulum instance (see also [Shared instances and topologies](../networking/shared-instances-and-topologies.md)).
 
 ## Next steps
 
-- View discovered peers inside the messenger in [Network and peers](../using-ratspeak/network-and-peers.md).
+- View discovered peers in Ratspeak in [Network and peers](../using-ratspeak/network-and-peers.md).
 - Host your own server or Offline Inbox in [Hosting](./hosting.md).
 - Adjust relay and private network options in [Settings](./settings.md).

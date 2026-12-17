@@ -18,7 +18,7 @@ Use the toolbar controls to inspect or pause the stream:
 - **Search activity** — filter displayed events by text.
 - **Detail** — switch between **Normal** and **High** (**High detail · 10 min**). **High** detail is not available on iOS.
 - **Pause** — pause incoming entries while you read the stream.
-- **More** (`⋯`) — choose **Clear events** to empty the list, or **Turn off Activity** to stop collecting events.
+- **More** (`⋯`) — choose **Clear events** to empty the list, or **Turn off Activity** to stop collecting and clear the events.
 
 ## Filter by area
 
@@ -41,7 +41,7 @@ Proof-of-work stamp activity appears under the subject `Stamp`, covering both `l
 
 ## Jump from Ratspeak
 
-Select **Show in Activity** on a message in Ratspeak to jump directly to Activity in Ratspeak Core.
+Open a message's **Delivery details** in Ratspeak (from the message menu, or by tapping its delivery mark), then choose **Open in Ratspeak Core** to jump to that message in Activity.
 
 ## Privacy
 

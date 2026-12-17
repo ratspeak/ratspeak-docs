@@ -5,7 +5,7 @@ description: Enable, configure, and moderate a Ratspeak channel hub from Ratspea
 
 # Hosting a channel hub
 
-Channel hosting is desktop-only and runs inside **Ratspeak Core** (not in Ratspeak the messenger, on mobile, or in `rnsd-rs`). Keep the host awake and connected over an interface participants can reach. See [Ratspeak Core hosting](../ratspeak-core/hosting.md).
+Channel hosting is desktop-only and runs inside **Ratspeak Core** (not in the Ratspeak app, on mobile, or in `rnsd-rs`). Keep the host awake and connected over an interface participants can reach. See [Ratspeak Core hosting](../ratspeak-core/hosting.md).
 
 :::warning[Hub trust boundary]
 A channel hub terminates participants' links and **can read every message it forwards**. Tell participants who operates the hub and what moderation rules apply. Private channels, invitations, and join keys restrict admission — they do not provide end-to-end encryption between participants.

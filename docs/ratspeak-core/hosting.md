@@ -18,14 +18,14 @@ Open **Hosting** in Ratspeak Core to run network services from your device. Keep
 
 ## Servers
 
-Use **Servers** to accept incoming connections from other devices. (Not available on iOS Ratspeak Core.)
+Use **Servers** to accept incoming connections from other devices. (Not available in Ratspeak Core on iPhone and iPad.)
 
-Choose **Add a server** and pick **Standard TCP** (or **Backbone** on desktop). Configure the server using these options:
+Choose **Add a server**. On desktop, pick **Standard** or **Backbone** under **Server type**; elsewhere the server is Standard (TCP). Set the **Port**, then configure discovery:
 
 - **Show in discovery** — Advertise the server in network discovery. Ratspeak Core keeps a fixed transport identity automatically whenever any enabled interface is discoverable.
 - **Address others use** — The public hostname or IP address other users connect to.
-- **Share access in discovery** — Include connection access details when advertising in discovery.
-- **Private network** — Restrict access to a private network.
+- **Share access in discovery** — Include the network name and passphrase in the listing, so people join without typing them.
+- **Private network** — List the server in discovery only for people who have your private network (**Settings → Network → Private network**).
 
 If you accept connections from the internet, check firewall and router port-forwarding rules. See [Running servers](../deployment/overview.md) and [Hardening, firewalls, and anti-flood](../deployment/hardening-firewalls-and-anti-flood.md).
 
@@ -37,7 +37,7 @@ A channel hub forwards messages between participants and can read every message 
 
 ## Offline Inbox
 
-An **Offline Inbox** (also called a propagation node) stores sealed LXMF messages for recipients until they come back online. Hosting an Offline Inbox is unavailable on hardware-key identities and on iOS Ratspeak Core.
+An **Offline Inbox** (also called a propagation node) stores sealed LXMF messages for recipients until they come back online. Hosting an Offline Inbox is unavailable on hardware-key identities and in Ratspeak Core on iPhone and iPad.
 
 Turn on **Host an Offline Inbox**, then adjust these settings as needed:
 
@@ -57,9 +57,10 @@ Hosting an Offline Inbox lives in **Ratspeak Core**. Choosing which Offline Inbo
 
 **Phone access** is available on desktop only. Use it to pair your iPhone or iPad with your desktop Ratspeak Core.
 
-1. Choose **Add a phone**. Ratspeak Core displays a 5-minute QR code and a 6-digit code.
-2. On your iPhone or iPad, open Ratspeak Core → **Network → Your devices → Add a device** and scan the QR code (or complete pairing with the code).
-3. Use the **Can change settings** toggle to control whether the paired phone can change settings on your desktop Ratspeak Core.
+1. Turn on **Phone access**, then choose **Add a phone**. Ratspeak Core shows a QR code (and **Code as text**) that expires after 5 minutes.
+2. On your iPhone or iPad, open Ratspeak Core → **Network → Your devices → Computers → Add a device** and scan the QR code, or paste the code text.
+3. When the phone asks to pair, check that both screens show the same six-digit code, then select **Approve**.
+4. Under **Your phones**, use **Can change settings** to choose whether that phone can change settings on your computer's Ratspeak Core.
 
 See [Network](./network.md) and [iPhone and iPad](./iphone-and-ipad.md) for the phone side of pairing.
 

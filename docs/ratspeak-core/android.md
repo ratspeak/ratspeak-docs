@@ -25,8 +25,8 @@ Ratspeak Core runs a persistent foreground service with the notification `Ratspe
 To keep Android from stopping the service:
 
 1. Open **Settings → Network service** in Ratspeak Core.
-2. Turn on **Start when the phone starts**.
-3. Open **Background battery access** and allow unrestricted background execution (exact wording depends on your device).
+2. Keep **Start when the phone starts** on (it is on by default).
+3. Next to **Background battery access**, select **Review** and allow unrestricted background use (exact wording depends on your device).
 
 To stop the host cleanly, select **Turn off Ratspeak Core** at the bottom of **Settings**.
 
@@ -40,7 +40,7 @@ Android supports:
 - **Local Network** — reach peers on the same local network.
 - **Bluetooth Peer** — communicate directly with nearby peers over Bluetooth.
 
-Use **Settings → Network → Reconnect radios** to help reconnect radios automatically. See [Network](./network.md) for setup details.
+**Settings → Network → Reconnect radios** (on by default) reconnects Bluetooth radios on their own. See [Network](./network.md) for setup details.
 
 ## Hosting on Android
 

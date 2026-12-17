@@ -46,10 +46,6 @@ Bluetooth Peer connects compatible nearby devices without a radio or Wi-Fi route
 
 An RNode provides the LoRa radio while Ratspeak Core manages the link and Ratspeak provides messaging. Connect an RNode in Ratspeak Core under **Network → Radio → Set up a radio** over **Bluetooth**, **USB** (not available on iPhone and iPad), or **Wi-Fi**.
 
-:::note[Wi-Fi RNode on desktop]
-Default desktop builds omit the `rnode-tcp` feature, so choosing **Wi-Fi** reports `"RNode TCP unsupported on this build"` unless you build with `rnode-tcp`. Android and iOS builds enable it.
-:::
-
 T-Deck Plus, T-Pager, and Cardputer Adv can also run the RNode mode included in Ratspeak Handheld. Boot them into RNode mode when Ratspeak Core controls their radio. See [LoRa and RNode](../networking/lora-and-rnode.md) and [supported boards](../hardware/rnode-and-supported-boards.md).
 
 ## Standalone handhelds \{#just-an-rsdeck-or-rscardputer}

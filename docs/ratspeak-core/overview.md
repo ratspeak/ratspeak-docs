@@ -21,7 +21,7 @@ You can close Ratspeak while leaving Ratspeak Core running in the background so 
 Ratspeak Core organizes its window into five top-level sections, in this order:
 
 1. **[Network](./network.md)** — Turn on and manage connections (**Internet**, **Bluetooth Peer**, **Local Network**, and **Radio**), send announces, inspect traffic and active peers, discover servers, and (on iPhone and iPad) manage **Your devices**.
-2. **[Hosting](./hosting.md)** — Run a TCP or Backbone server, a **Channel hub** (desktop only), an **Offline Inbox** (also called a propagation node), and **Phone access** (desktop only).
+2. **[Hosting](./hosting.md)** — Run a server (TCP, or Backbone on desktop), a **Channel hub** (desktop only), an **Offline Inbox** (also called a propagation node), and **Phone access** (desktop only). iPhone and iPad can't host servers or an Offline Inbox.
 3. **[Activity](./activity.md)** — View network and service activity.
 4. **[Identity](./identity.md)** — Create, restore, switch, and back up identities; manage 12-word recovery phrases, **PIN** protection, and desktop hardware keys; use **Share address** to share your address as text. (For a QR contact card, open **Profile** in Ratspeak.)
 5. **[Settings](./settings.md)** — Configure **Network** options (relaying, discovery, private network, and link MTU discovery), app preferences, and **Developer** options.
@@ -40,7 +40,7 @@ Ratspeak Core organizes its window into five top-level sections, in this order:
 
 On desktop, Ratspeak Core starts at login by default and stays in the macOS menu bar or the Windows and Linux system tray. Opening the icon displays:
 
-- A **status line** showing whether Ratspeak Core is running
+- A **status line** showing the network's state (for example **Online**, **Connecting…**, or **Network is off**)
 - **Open Ratspeak Core**
 - **Turn on Ratspeak Core** (shown when Ratspeak Core is off)
 - **Settings…**

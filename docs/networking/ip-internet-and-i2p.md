@@ -59,7 +59,7 @@ Failure modes are predictable: managed switches that drop multicast, hotel/capti
 
 ## BackboneInterface — high-throughput WAN
 
-Backbone is HDLC-framed TCP with connection management intended for infrastructure. It can communicate with ordinary Reticulum TCP peers using the same framing. Capacity depends on hardware, OS limits and traffic; there is no fixed supported peer count in this guide. It runs on **Linux, macOS, and Windows desktop**; Linux additionally gets `TCP_USER_TIMEOUT` for fast detection of stuck connections. Mobile builds (Android, iPhone, and iPad) hide Backbone in Ratspeak Core's UI — use `TCPClientInterface` there (note that iPhone and iPad do not support hosting servers; see [Ratspeak Core on iPhone and iPad](../ratspeak-core/iphone-and-ipad.md)).
+Backbone is HDLC-framed TCP with connection management intended for infrastructure. It can communicate with ordinary Reticulum TCP peers using the same framing. Capacity depends on hardware, OS limits and traffic; there is no fixed supported peer count in this guide. It runs on **Linux, macOS, and Windows desktop**; Linux additionally gets `TCP_USER_TIMEOUT` for fast detection of stuck connections. Mobile builds (Android, iPhone, and iPad) hide Backbone in Ratspeak Core's UI — use a standard TCP connection there (iPhone and iPad cannot host servers; see [Ratspeak Core on iPhone and iPad](../ratspeak-core/iphone-and-ipad.md)).
 
 ```ini
 [[Backbone]]

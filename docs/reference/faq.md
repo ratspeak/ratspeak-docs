@@ -79,7 +79,7 @@ An announce broadcasts your destination so peers learn a route back to you. Auto
 Ruby, Emerald, and Diamond are transport entrypoints into Reticulum over IP — not accounts you sign into. You can join them, use community hubs under **Unofficial**, or [run your own server](../deployment/vps-and-backbone.md).
 
 ### Can I run Ratspeak headless or run my own Offline Inbox?
-Yes. To run **Ratspeak Core** without a desktop window, run `ratspeakd` and control it with `ratspeakctl` — see [Headless setup](../ratspeak-core/headless.md). For always-on standalone servers, run **`rnsd-rs`** (relay/transport) and **`lxmd-rs`** (Offline Inbox) — see [Infrastructure overview](../deployment/infrastructure-and-ops.md). On desktop, you can also enable **Ratspeak Core → Hosting → Offline Inbox → Host an Offline Inbox**.
+Yes. To run **Ratspeak Core** without a desktop window, run `ratspeakd` and control it with `ratspeakctl` — see [Headless setup](../ratspeak-core/headless.md). For always-on standalone servers, run **`rnsd-rs`** (relay/transport) and **`lxmd-rs`** (Offline Inbox) — see [Infrastructure overview](../deployment/infrastructure-and-ops.md). You can also turn on **Ratspeak Core → Hosting → Offline Inbox → Host an Offline Inbox** (not on iPhone and iPad).
 
 ---
 

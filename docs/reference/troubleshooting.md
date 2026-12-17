@@ -13,14 +13,14 @@ These checks cover **Ratspeak Core 1.0.0+** and **Ratspeak 2.0.0+**. Note both a
 |---|---|
 | Ratspeak says Ratspeak Core is off, missing, or needs setup | [Ratspeak Core](#ratspeak-core) |
 | iPhone or iPad VPN was switched off, or another VPN is on | [Ratspeak Core](#ratspeak-core) |
-| Version mismatch, Android apps can't see each other, or RNode TCP error | [Ratspeak Core](#ratspeak-core) |
-| Upgrading from Ratspeak 1.x failed or need the pre-upgrade copy | [Ratspeak Core](#ratspeak-core) |
+| Version mismatch, or Android apps can't see each other | [Ratspeak Core](#ratspeak-core) |
+| Upgrading from Ratspeak 1.x doesn't finish | [Ratspeak Core](#ratspeak-core) |
 | Won't open, Gatekeeper/SmartScreen, blank Linux window, double title bar, tray icon | [Launching & OS warnings](#launching-and-os-warnings) |
 | No peers showing, can't reach public server, Bluetooth Peer sees nothing | [Connecting & peers](#connecting-and-peers) |
 | USB or Bluetooth RNode not detected or stuck initializing | [Radios & Bluetooth](#radios-and-bluetooth) |
 | Messages stuck/failing, path not found, slow LoRa, service unavailable | [Messaging & delivery](#messaging-and-delivery) |
 | No Call button, mic denied, calls don't ring, connected with no audio | [Voice calls & audio](#voice-calls-and-audio) |
-| Lost identity, "Ratspeak is already open", newer profile version, database locked | [Identity & database](#identity-and-database) |
+| Lost identity, "Ratspeak 1.1 is still open", newer profile version, database locked | [Identity & database](#identity-and-database) |
 | T-Deck, T-Pager, Cardputer Adv, ThinkNode M9 issues | [Ratspeak Handheld](#ratspeak-handheld) |
 | Need logs to file a bug report | [Collecting diagnostic logs](#still-stuck) |
 
@@ -50,7 +50,7 @@ If you switch the Ratspeak Core VPN off in iOS Settings, iOS and Ratspeak Core t
 If you see `Another VPN is on` (`Turning on Ratspeak Core turns it off.`), another VPN currently holds iOS's single active VPN slot. Turning on Ratspeak Core replaces that VPN. See [iPhone and iPad](../ratspeak-core/iphone-and-ipad.md).
 
 ### Phone running without Ratspeak Core (limited mode)
-If you opened Ratspeak on Android, iPhone, or iPad without Ratspeak Core installed, it runs in a limited mode: internet only, only while the app is open, with no radios, no nearby-device connections, and no backups or recovery phrase. Install **Ratspeak Core** to move your data over — Android shows `Moving your data to Ratspeak Core`, and iPhone and iPad show `Move to Ratspeak Core`.
+If you chose to use Ratspeak without Ratspeak Core on Android, iPhone, or iPad, it runs in a limited mode: internet only, only while the app is open, with no radios, no nearby-device connections, and no backups or recovery phrase. Install **Ratspeak Core** to move your data over — Android shows `Moving your data to Ratspeak Core`, and iPhone and iPad show `Move to Ratspeak Core`.
 
 ### Version mismatch
 If you see `Ratspeak Core needs an update`, `Ratspeak needs an update`, or `Ratspeak and Ratspeak Core need updates`, update the app named in the message (or both) to the latest release. Within API 1.x, compatibility covers the current minor version and one minor version behind (`N-1`).
@@ -58,11 +58,8 @@ If you see `Ratspeak Core needs an update`, `Ratspeak needs an update`, or `Rats
 ### Android: apps can't see each other (signing key)
 **Ratspeak Core** and **Ratspeak** must be signed with the same Android signing key to connect to each other. Do not mix official release APKs with self-signed or third-party APKs. Back up your identity if needed, uninstall the mismatched build, and install both APKs from the same source.
 
-### Desktop: RNode over Wi-Fi says "RNode TCP unsupported on this build"
-Default desktop builds omit the `rnode-tcp` feature (Android and iOS builds enable it). On desktop, connect your RNode over USB or Bluetooth, or build `ratspeak-host` with the `rnode-tcp` feature enabled (see [Building from source](building-from-source.md)).
-
-### Upgrading from Ratspeak 1.x fails or you need the pre-upgrade copy
-Upgrading a Ratspeak 1.x profile runs one-way in place through **Ratspeak Core** (or `ratspeakd --adopt`) and keeps a 7-day verified copy at `<data root>/.ratspeak/backups/before-2/` (where `<data root>` is `~/Library/Application Support/org.ratspeak.desktop` on macOS, `%APPDATA%\org.ratspeak.desktop` on Windows, `~/.local/share/org.ratspeak.desktop` on Linux, or `RATSPEAK_DATA_DIR`). Follow [Upgrading from Ratspeak 1.x](../getting-started/upgrading-from-ratspeak-1x.md) if the upgrade fails or before restoring that copy.
+### Upgrading from Ratspeak 1.x doesn't finish
+If the update can't finish, Ratspeak and Ratspeak Core show `Your data wasn’t changed`: nothing changed, and Ratspeak 1.1 can still open it. If it asks you to free up space, do that, then select **Try again** in Ratspeak Core (**Copy details** copies the reason for a bug report). If it shows `Ratspeak 1.1 is still open`, quit Ratspeak 1.1 and the update continues. See [Upgrading from Ratspeak 1.x](../getting-started/upgrading-from-ratspeak-1x.md).
 
 ---
 
@@ -77,7 +74,7 @@ Verify the `-windows-x64-setup.exe` installer checksum against the official rele
 Make the downloaded `.AppImage` executable (`chmod +x <file>.AppImage`) for both Ratspeak Core and Ratspeak, and ensure FUSE 3 (`fuse3`, providing `fusermount3`) is installed (`sudo apt install fuse3`, `sudo dnf install fuse3`, or `sudo pacman -S fuse3`). Where FUSE is unavailable (containers), pass `--appimage-extract-and-run` (or set `APPIMAGE_EXTRACT_AND_RUN=1`).
 
 ### Gray, blank, or missing window on Linux
-Use current releases of **Ratspeak Core** and **Ratspeak** (historically, native Wayland AppImage support was added in 1.0.40+). Run the renderer diagnostic first:
+Use current releases of **Ratspeak Core** and **Ratspeak**. Run the renderer diagnostic first:
 
 ```bash
 ratspeak-core --webview-diag
@@ -95,7 +92,7 @@ Adjust **Window decorations** (**Automatic**, **On**, or **Off**) and restart th
 In **Ratspeak Core**, closing the window hides it to the tray when **Settings → Network service → Stop on close** is off and your desktop provides a tray (GNOME requires an AppIndicator extension). In **Ratspeak**, check **Settings → General → Window → Tray icon**. Closing **Ratspeak** does not stop **Ratspeak Core**.
 
 ### Voice memos or ringtones are silent in the AppImage
-Use a current AppImage (historically, required GStreamer plugins were bundled starting in 1.0.40+) or use the `.deb` or `.rpm` package.
+Use a current AppImage, or use the `.deb` or `.rpm` package.
 
 ### App is slow to start the first time
 Let **Ratspeak Core** and **Ratspeak** finish their initial startup before retrying. If startup stalls repeatedly after reopening, capture logs under [Collecting diagnostic logs](#still-stuck).
@@ -135,7 +132,7 @@ Open **Ratspeak Core → Network → Set up a radio** and check these platform r
 Use current releases (which include the in-app RNode PIN prompt). Put the radio into pairing mode, enter its PIN, and pause any competing reconnecting radio in **Ratspeak Core → Network** before adding another.
 
 ### Bluetooth Peer sees nothing
-- Both devices must run **Ratspeak Core 1.0.0+** (or legacy 1.1.0+; historically, 1.0.44 and earlier used a different BLE service UUID and cannot pair with newer builds).
+- Both devices must run **Ratspeak Core 1.0.0+** (or Ratspeak 1.1.0 or later; Ratspeak 1.0.44 and earlier use a different Bluetooth service and can't pair with them).
 - Grant OS Bluetooth permissions to **Ratspeak Core** and bring devices close together.
 - Windows builds do not advertise as BLE peripherals; have the other device advertise.
 - On Linux, verify `systemctl status bluetooth` and BlueZ LE peripheral support.
@@ -162,7 +159,7 @@ Confirm **Ratspeak Core** is running (otherwise Calls shows **Turn on Ratspeak C
 
 ### Microphone permission was denied
 Re-enable microphone access in OS settings:
-- **macOS:** System Settings → Privacy & Security → Microphone — enable **Ratspeak Core** (it records audio for desktop calls and voice messages).
+- **macOS:** System Settings → Privacy & Security → Microphone — enable **Ratspeak Core Host** (Ratspeak Core records audio for desktop calls and voice messages).
 - **Windows:** Settings → Privacy & security → Microphone → **Let desktop apps access your microphone**.
 - **Linux:** Verify PulseAudio/PipeWire sources (`pactl list short sources`).
 - **Android / iOS:** System App Settings → Ratspeak → Microphone.
@@ -179,11 +176,11 @@ Confirm both sides granted microphone permission, check OS default input/output 
 ### I lost my identity
 Restore it in **Ratspeak Core** via **Restore an identity** (setup) or **Identity → Import or restore** using your 12-word recovery phrase, `.rsi` backup, or raw Reticulum key. Entering the wrong PIN 10 times wipes the encrypted identity; restore it from a backup or recovery phrase. Without a backup or phrase, a lost private key cannot be recovered. See [Identity and backups](../ratspeak-core/identity.md).
 
-### "Ratspeak is already open" \{#ratspeak-is-already-open}
-Only one **Ratspeak Core** host (`ratspeakd`) or instance can open a profile directory (`org.ratspeak.desktop`) at once. Turn off **Ratspeak Core** (from the menu bar or system tray **Turn off Ratspeak Core…**, **Ratspeak Core → Settings → Turn off Ratspeak Core**, or `ratspeakctl stop`) and quit any other copy before relaunching.
+### "Ratspeak 1.1 is still open" \{#ratspeak-is-already-open}
+Ratspeak 1.x and Ratspeak Core can't use your profile (`org.ratspeak.desktop`) at the same time. Quit Ratspeak 1.1 (on macOS, select **Quit Ratspeak 1.1**), and Ratspeak Core picks up your data by itself.
 
-### "Update Ratspeak"
-Your profile was saved by a newer version (for example, a profile updated by Ratspeak Core 1.0.0 cannot be opened by legacy 1.x builds, and historically 1.1.0+ could not be opened by 1.0.44). Install the latest release of **Ratspeak Core** and **Ratspeak** to open it safely.
+### "Ratspeak Core needs an update"
+Your data was saved by a newer Ratspeak Core. Ratspeak shows `Ratspeak Core needs an update`, and Ratspeak Core shows **Update Ratspeak Core** with **Get the update**. Install the latest **Ratspeak Core** and **Ratspeak**. Ratspeak 1.x can't open data that Ratspeak Core has updated.
 
 ### "Database is locked"
 Turn off **Ratspeak Core** — do not just quit **Ratspeak** — and stop any remaining `ratspeakd` process or other instance sharing the profile, then relaunch.
@@ -210,7 +207,7 @@ For **Ratspeak Handheld 2.4.0 beta**, start with the [Handheld guide](../hardwar
 ## Collecting diagnostic logs \{#still-stuck}
 File bug reports in the matching repository:
 - **Ratspeak (messenger bugs):** [github.com/ratspeak/Ratspeak/issues](https://github.com/ratspeak/Ratspeak/issues)
-- **Ratspeak Core (network, host, or Core bugs):** [github.com/ratspeak/ratspeak-core/issues](https://github.com/ratspeak/ratspeak-core/issues)
+- **Ratspeak Core (network, connection, hosting, or `ratspeakd` bugs):** [github.com/ratspeak/ratspeak-core/issues](https://github.com/ratspeak/ratspeak-core/issues)
 
 Include both app versions (**Ratspeak Core** and **Ratspeak**), OS, device or radio model, connection type, and exact error. **Never include recovery phrases, private keys, PINs, or shared-instance control keys.**
 

@@ -5,7 +5,7 @@ description: Use BLE RNode bridges and Bluetooth Peer in Ratspeak Core and stand
 
 # Bluetooth interfaces
 
-[Ratspeak Core](../ratspeak-core/network.md) **1.0.0** has two Bluetooth paths (Bluetooth interfaces are configured in Ratspeak Core, not in Ratspeak the messenger):
+[Ratspeak Core](../ratspeak-core/network.md) **1.0.0** has two Bluetooth paths (Bluetooth interfaces are configured in Ratspeak Core, not in Ratspeak):
 
 - **Bluetooth RNode** connects Ratspeak Core to a compatible LoRa radio. Bluetooth replaces the USB cable; the radio still sends over LoRa.
 - **Bluetooth Peer** connects nearby devices running Ratspeak Core (or standalone `rnsd-rs`) directly, without a LoRa radio or shared Wi-Fi network.
@@ -48,7 +48,7 @@ The bridge carries radio commands, Reticulum packets and their framing. Private 
 
 Bluetooth Peer uses BLE GATT to carry Reticulum traffic. Where the platform permits, it scans and advertises; a platform may support only the central/scanning role. Ratspeak Core binds a discovered peer identity from a directly received, signature-verified LXMF announce. It does not require manual Bluetooth bonding or a shared room password.
 
-The service UUID is `13370001-c7cb-4de2-98de-5d87fa06443d`. Older pre-1.1 builds use a different service UUID, so they do not find or connect to Ratspeak Core over Bluetooth Peer; update both devices. Normal setup does not require editing UUIDs. For the GATT service, framing, and what a compatible implementation needs, see [Bluetooth Peer protocol](../concepts/bluetooth-peer-protocol.md).
+The service UUID is `13370001-c7cb-4de2-98de-5d87fa06443d`. Ratspeak 1.0.44 and earlier use a different service UUID, so they do not find or connect to Ratspeak Core over Bluetooth Peer; update both devices. Normal setup does not require editing UUIDs. For the GATT service, framing, and what a compatible implementation needs, see [Bluetooth Peer protocol](../concepts/bluetooth-peer-protocol.md).
 
 ### Enabling it
 

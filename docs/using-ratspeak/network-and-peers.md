@@ -30,13 +30,13 @@ To host a server, an Offline Inbox, or a Channel Hub (desktop), open **Ratspeak 
 
 ## Announcing yourself
 
-An **announce** advertises your destination so peers learn a route to you. Configure automatic announces in **Ratspeak → Settings → Privacy and blocking → Announces → Auto-announce**: **Never**, **15 min**, **30 min**, **1 hour** (default), or **Custom** (1–48 hours).
+An **announce** advertises your destination so peers learn a route to you. Configure automatic announces in **Ratspeak → Settings → Privacy and blocking → Announces → Auto-announce**: **Never**, **15 minutes**, **30 minutes**, **1 hour** (default), or **Custom…** (1–48 hours).
 
-Shorter intervals speed up discovery after switching networks, but they use more LoRa airtime and battery. To send a manual announce at any time, tap and hold **Menu** on mobile, or select **Announce** at the top of **Ratspeak Core → Network**.
+Shorter intervals speed up discovery after switching networks, but they use more LoRa airtime and battery. To send a manual announce at any time, select **Announce** on **Home** (desktop), tap and hold the bottom bar (mobile), or select **Announce** at the top of **Ratspeak Core → Network**.
 
 ## Activity
 
-The device-only event log for network traffic, messages, stamps, channels, calls, and automatic spam drops lives in **Ratspeak Core → Activity**. Selecting **Show in Activity** on a failed message in Ratspeak opens it there directly. See [Ratspeak Core Activity](../ratspeak-core/activity.md).
+The device-only event log for network traffic, messages, stamps, channels, calls, and automatic spam drops lives in **Ratspeak Core → Activity**. In Ratspeak, a message's delivery details have **Open in Ratspeak Core**, which opens that message's events there directly. See [Ratspeak Core Activity](../ratspeak-core/activity.md).
 
 ## Relay for other devices \{#transport-mode}
 

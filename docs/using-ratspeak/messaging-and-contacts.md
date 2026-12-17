@@ -13,7 +13,7 @@ Use **Messages** for private end-to-end encrypted LXMF conversations and **Conta
 2. Faster option: open **Peers**, tap any discovered peer, and select **Message**.
 3. Type your message and press **Send** (supports bold, lists, code, links, and spoilers; see [Formatting messages](formatting-messages.md)).
 
-If **Ratspeak Core** is off, you can choose **Continue anyway** (unless your identity is locked) to read saved messages. New messages you send wait with `Waiting for Ratspeak Core` until you turn **Ratspeak Core** back on.
+If **Ratspeak Core** is off, Ratspeak's start screen can offer **Continue anyway** (not for an identity protected by a PIN or hardware key) so you can read saved messages. New messages you send wait with `Waiting for Ratspeak Core` until you turn **Ratspeak Core** back on.
 
 ## Conversations
 
@@ -40,11 +40,9 @@ Every outgoing message displays a mark reporting its observable delivery state:
 | Hourglass | **Waiting to send** | Network unavailable; retries automatically for up to 24 hours (**Try now** / **Stop trying**). |
 | Cross | **Sending cancelled** | Local delivery work stopped (cannot recall packets already transmitted). |
 | — | **Rejected** | The recipient rejected the message. |
-| Exclamation | **Not delivered** | Delivery failed; tap for **Retry…** or **Show in Activity** (opens [Ratspeak Core → Activity](../ratspeak-core/activity.md)). |
+| Exclamation | **Not delivered** | Delivery failed; tap the mark for **Retry…** or **Open in Ratspeak Core** to see the message in [Ratspeak Core → Activity](../ratspeak-core/activity.md). |
 
 While Ratspeak prepares a proof-of-work stamp, the sending indicator's title reads `Sending, preparing a stamp` for direct delivery, or `Sending, preparing a stamp for the Offline Inbox` for Offline Inbox delivery. Detailed stamp events appear in [Ratspeak Core → Activity](../ratspeak-core/activity.md).
-
-If **Ratspeak Core** is off when you send a message, the message waits with `Waiting for Ratspeak Core` until **Ratspeak Core** starts.
 
 ### Automatic delivery & LXMF modes
 

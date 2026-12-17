@@ -71,7 +71,7 @@ cd ratspeak-core
 node scripts/release/source-integrity.mjs verify-local
 ```
 
-See `ratspeak-core`'s [source-packaging guide](https://github.com/ratspeak/ratspeak-core/blob/v1.0.0/docs/source-packaging.md) for `checkout-release-source.mjs` and Nix packaging details. Keep every workspace lockfile intact (`ratspeak-core/Cargo.lock`, `ratspeak-core/src-tauri/Cargo.lock`, `ratspeak-core/crates/ratspeak-shell/Cargo.lock`, and the corresponding lockfiles in `Ratspeak`).
+See `ratspeak-core`'s [source-packaging guide](https://github.com/ratspeak/ratspeak-core/blob/v1.0.0/docs/source-packaging.md) for `checkout-release-source.mjs` and Nix packaging details. Keep every workspace lockfile intact (`ratspeak-core/Cargo.lock`, `ratspeak-core/src-tauri/Cargo.lock`, `ratspeak-core/crates/ratspeak-shell/Cargo.lock`, and every `Cargo.lock` in `Ratspeak`: `src-tauri/`, `android/alerts/`, and the messenger crate under `crates/`).
 
 ## Common prerequisites
 
@@ -183,6 +183,8 @@ On **Windows and Linux**, stage the debug host sidecar from the `ratspeak-core` 
 bash src-tauri/scripts/build-host-sidecar.sh --debug
 ```
 
+On **macOS**, point the development app at the host you built: run `cargo tauri dev` from `src-tauri` with `RATSPEAK_HOST_BIN="$PWD/../target/release/ratspeakd"`.
+
 Then build the stylesheet and run or package the Ratspeak Core desktop app:
 
 ```bash
@@ -195,7 +197,6 @@ cargo tauri build -- --locked
 ```
 
 :::note[Default desktop host features]
-- Default desktop builds omit the `rnode-tcp` feature in `ratspeak-host/Cargo.toml` (only `ratspeak-host-android` and `ratspeak-host-ios` enable it by default). Add `--features rnode-tcp` if you need RNode-over-TCP on desktop.
 - To build `ratspeak-host` without the non-commercial `rsLXST` voice feature, pass `--no-default-features` and list the remaining desktop features you need (for example `--features serial,seed,ble,hardware,web-gateway`). Keep `rsLXST` in the sibling layout either way.
 :::
 
@@ -216,7 +217,7 @@ cargo tauri build -- --locked
 Desktop installers are built and shipped separately for each app; Ratspeak does not package Ratspeak Core. Bundle outputs land under each repository's `src-tauri/target/release/bundle/`:
 
 - **macOS:** `.app` and `.dmg`
-- **Windows:** NSIS installer (`-windows-x64-setup.exe`)
+- **Windows:** NSIS installer (`bundle/nsis/*-setup.exe`; Ratspeak's local build also writes an `.msi` under `bundle/msi/`). Official releases ship only the `-windows-x64-setup.exe` installer.
 - **Linux:** `.AppImage`, `.deb`, and `.rpm`
 
 Local builds do not inherit official release signing credentials.
@@ -239,11 +240,10 @@ Both APKs — **`org.ratspeak.core`** (Ratspeak Core) and **`org.ratspeak.androi
 
    ```bash
    bash dashboard/build-css.sh
-   cd src-tauri
-   cargo tauri android build --debug --target aarch64 --apk -- --locked
+   bash scripts/release/build-android-natives.sh
    ```
 
-   Configure matching signing keys in both Android projects for release builds, or use `cargo tauri android dev` during local development.
+   The script builds Ratspeak's alerts library, then a debug arm64 APK through the Tauri CLI. Configure matching signing keys in both Android projects for release builds.
 
 ## Build for iOS
 

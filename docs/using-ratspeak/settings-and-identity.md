@@ -11,16 +11,16 @@ description: Overview of the eight Ratspeak Settings sections, plus how Profile 
 
 | Section | What it controls |
 |---|---|
-| **General** | **Profile** shortcut; **Messages** (**Keep trying to send**, **Limit incoming messages to 1 MB**, **Paper messages**, **Message titles**); **Channels** (**Channel hosting** link to Ratspeak Core on desktop); **Starting up** (**Start at login**, **Start Ratspeak Core automatically**); **Vibration** (mobile); **Window** (**Tray icon**, **Close button**, and **Window decorations** on Linux); **Help** (**Replay the welcome tour**). |
+| **General** | **Profile** shortcut; **Messages** (**Keep trying to send**, **Limit incoming messages to 1 MB**, **Paper messages**, **Message titles**); **Channels** (**Channel hosting** link to Ratspeak Core on desktop); **Starting up** (desktop: **Start at login**, **Start Ratspeak Core automatically**); **Vibration** (mobile); **Window** (**Tray icon** and **Window decorations** on Linux, **Close button** on Windows); **Help** (**Replay the welcome tour**). |
 | **Appearance** | **Color mode**, the same 10 themes available in [Ratspeak Core](../ratspeak-core/settings.md), **Text size**, and **Conversations → Background** (**None**, **Polka dots**, **Radio**, or **Ratspeak**). |
-| **Notifications** | **Notifications**, iOS **Turn on alerts in Ratspeak Core**, **Previews** (**Name and message**, **Name only**, or **Neither** [default]), **Hide callers**, and Android **Show calls on the lock screen**. |
+| **Notifications** | **Notifications**, iOS **Turn on alerts in Ratspeak Core**, **Previews** (**Name and message**, **Name only**, or **Neither** [default]), **Hide callers**, and, on Android, **Show calls on the lock screen** when Android hasn't allowed it. |
 | **Privacy and blocking** | **Auto-announce**, **Announce Ratspeak features**, **Blocked people**, **Hide known spam peers**, and **Trusted websites**. |
 | **Network** | Connection status, quick controls, and a link to **Ratspeak Core**. |
 | **Offline Inbox** | Mode (**Off**, **Automatic**, or **Manual**), **Prefer Ratspeak inboxes**, **Check now**, **Stamp protection** (**Require stamps** and **Required work**), and a **Host an Offline Inbox** link to [Ratspeak Core hosting](../ratspeak-core/hosting.md); see [Offline Inbox](offline-inbox.md). |
 | **Storage** | Delete all messages, delete all contacts, or delete both; links to **Ratspeak Core** for caches (**Clear routes**, **Clear peers**) and **Reset everything**. |
-| **About** | Versions for both Ratspeak and Ratspeak Core, **Check for updates**, and **Policies → Licenses** ([Licenses](../reference/licenses.md)). |
+| **About** | Versions for both Ratspeak and Ratspeak Core, **Check for updates** (desktop), and **Policies → Licenses** ([Licenses](../reference/licenses.md)). |
 
-At the bottom of **Settings**, choose **Quit Ratspeak** on desktop (which also offers **Also turn off Ratspeak Core**) or **Shut down** on Android.
+At the bottom of **Settings**, choose **Quit Ratspeak** on desktop (its dialog also offers **Also turn off Ratspeak Core**) or **Shut down** on Android (this turns off Ratspeak Core too).
 
 ## Profile vs. Ratspeak Core Identity
 
@@ -35,9 +35,9 @@ At the bottom of **Settings**, choose **Quit Ratspeak** on desktop (which also o
   - **Paper messages (off by default):** Adds **Open a paper message** to the **New message** menu; see [Paper messages](messaging-and-contacts.md#paper-messages).
   - **Message titles (off by default):** Adds a **Title** field above the message box (incoming titles always display in bold).
 - **Channels:** On desktop, **Channel hosting** opens **Ratspeak Core → Hosting → Channel hub**; see [Ratspeak Core hosting](../ratspeak-core/hosting.md).
-- **Starting up:** Control **Start at login** and **Start Ratspeak Core automatically**.
+- **Starting up** (desktop): Control **Start at login** and **Start Ratspeak Core automatically**.
 - **Vibration:** Toggle haptic feedback on mobile.
-- **Window:** Configure **Tray icon**, **Close button**, and **Window decorations** (Linux).
+- **Window:** Configure **Tray icon** and **Window decorations** (Linux) or **Close button** (Windows).
 - **Help:** Select **Replay the welcome tour** to run the introductory tour again.
 
 ## Notifications
@@ -46,11 +46,11 @@ At the bottom of **Settings**, choose **Quit Ratspeak** on desktop (which also o
 - **Turn on alerts in Ratspeak Core** (iOS) prompts you to enable alerts in **Ratspeak Core**.
 - **Previews** chooses how much content alerts display: **Name and message**, **Name only**, or **Neither** (default).
 - **Hide callers** hides caller details on incoming call alerts.
-- **Show calls on the lock screen** (Android) controls whether incoming calls appear while the screen is locked.
+- **Show calls on the lock screen** (Android) appears when Android hasn't allowed calls over the lock screen; **Allow** opens the system setting.
 
 ## Privacy and blocking
 
-- **Auto-announce:** Under **Announces**, set how often Ratspeak announces your destination — **Never**, **15 min**, **30 min**, **1 hour** (default), or **Custom** (1–48 hours). See [Network and peers](network-and-peers.md).
+- **Auto-announce:** Under **Announces**, set how often Ratspeak announces your destination — **Never**, **15 minutes**, **30 minutes**, **1 hour** (default), or **Custom…** (1–48 hours). See [Network and peers](network-and-peers.md).
 - **Announce Ratspeak features:** Controls whether announces advertise call and LRGP game capabilities (turning it off does not make public announces anonymous).
 - **Blocked people:** Review and unblock contacts or network-blocked identities.
 - **Hide known spam peers:** Hides unsaved bridge-style IDs from **Peers**.

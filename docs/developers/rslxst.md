@@ -5,7 +5,7 @@ description: rsLXST 0.6.0 experimental voice component, running inside Ratspeak 
 
 # rsLXST
 
-`rsLXST` is Ratspeak's voice component: the Rust port of LXST behind voice calls (running inside **Ratspeak Core's host**, while **Ratspeak** renders the call UI) and voice memos on Ratspeak Handheld. Its author licenses the port for use in Ratspeak only, for non-commercial use, with no derivatives or use outside Ratspeak; it is not offered as a library for other applications. If you want to make a call in Ratspeak, start with [Voice & calls](../using-ratspeak/voice-and-calls.md); this page documents the component for Ratspeak development.
+`rsLXST` is Ratspeak's voice component: the Rust port of LXST behind voice calls and voice messages (running inside **Ratspeak Core's host**, while **Ratspeak** renders the call and voice-message UI) and voice memos on Ratspeak Handheld. Its author licenses the port for use in Ratspeak only, for non-commercial use, with no derivatives or use outside Ratspeak; it is not offered as a library for other applications. If you want to make a call in Ratspeak, start with [Voice & calls](../using-ratspeak/voice-and-calls.md); this page documents the component for Ratspeak development.
 
 The current release is [**0.6.0**](https://github.com/ratspeak/rsLXST/releases/tag/v0.6.0), which targets LXST **0.6.0** and builds on `rsReticulum` 1.6.0. See the [changelog](https://github.com/ratspeak/rsLXST/blob/main/CHANGELOG.md) for each release, and use `ratspeak-core`'s [dependency manifest](../reference/building-from-source.md) for app builds. It has no standalone `rnphone-rs` application.
 
