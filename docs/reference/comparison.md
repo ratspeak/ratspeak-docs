@@ -1,4 +1,5 @@
 ---
+title: Reticulum vs Meshtastic, Sideband & NomadNet Comparison
 sidebar_label: Ratspeak vs other clients
 description: Honest comparison of Ratspeak with Sideband, NomadNet, Meshtastic, Signal, and Briar so you can pick the right tool.
 ---

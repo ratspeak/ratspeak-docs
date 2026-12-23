@@ -1,6 +1,7 @@
 ---
 sidebar_position: 1
 sidebar_label: Overview
+description: Prerequisites and tool setup for building Ratspeak Handheld firmware from source or installing upstream RNode images with rnodeconf.
 ---
 
 # Firmware tools and source builds

@@ -1,4 +1,6 @@
 ---
+title: Reticulum Network Interfaces — LoRa, Wi-Fi, Bluetooth, TCP & I2P
+sidebar_label: Network interfaces
 sidebar_position: 1
 description: How Reticulum interfaces work in Ratspeak Core and standalone rsReticulum, including interface families, modes, IFAC, and announce caps.
 ---

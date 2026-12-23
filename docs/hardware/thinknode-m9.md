@@ -1,4 +1,5 @@
 ---
+title: Elecrow ThinkNode M9 Reticulum & LoRa Firmware
 sidebar_label: ThinkNode M9
 description: Elecrow ThinkNode M9 specs, flashing, keyboard controls, storage, and Standalone-only scope for Ratspeak Handheld v2.4.0.
 ---

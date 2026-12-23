@@ -1,4 +1,5 @@
 ---
+title: Supported LoRa Boards, RNodes & Reticulum Handhelds
 sidebar_label: Buying guide & boards
 description: Compare supported Ratspeak Handheld devices, RNode transceivers, and what to check before buying LoRa radio hardware.
 ---

@@ -3,7 +3,204 @@ sidebar_label: FAQ
 description: Frequently asked questions covering Ratspeak, Ratspeak Core, encryption, delivery, servers, hardware, voice, games, and licensing.
 ---
 
+import Head from '@docusaurus/Head';
+
 # Frequently asked questions
+
+<Head>
+  <script type="application/ld+json">
+    {JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'What is Ratspeak?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Ratspeak is a desktop and mobile messaging app built on Reticulum and LXMF in Rust (Ratspeak 2.0.0 running with Ratspeak Core 1.0.0). Private messages travel over internet, LAN, Bluetooth, or LoRa radio without a phone number or central account. The app also includes hub-hosted Channels, voice messages, experimental voice calls, and turn-based games.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'What is Ratspeak Core?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Ratspeak Core is the network service and companion app that runs Reticulum and LXMF on your device. It manages identities, PIN lock, network connections and radios, live Activity, and optional Hosting (Servers, Channel hub, Offline Inbox, and Phone access), and stays running when you close Ratspeak so messages continue to arrive.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Do I need both apps?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Yes. Install both Ratspeak Core and Ratspeak on every platform (desktop and mobile). Ratspeak Core handles the network, radios, hosting, and identities; Ratspeak is the messaging app for chats, Channels, voice calls, and games.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Do I need the internet to use it?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'No. Local networks (Wi-Fi/Ethernet), Bluetooth Peer, and LoRa RNode radios work completely off-grid as long as a physical or relayed path exists between peers.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'What hardware do I need?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Any supported computer or phone works over internet or LAN right away. For off-grid LoRa, add a compatible RNode radio or a standalone Ratspeak Handheld.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'What are Reticulum and LXMF?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Reticulum provides cryptographic identities, mesh routing, and encrypted links across any physical medium. LXMF provides store-and-forward messaging on top of Reticulum. Ratspeak exchanges LXMF messages with compatible clients such as Sideband and NomadNet.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'How is it encrypted? Who can read my messages?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Private LXMF messages are end-to-end encrypted for the recipient; transport nodes and Offline Inboxes forward or store sealed blobs without plaintext access (though they can observe timing, sizes, and connection metadata). In Channels, the hub operator can read and forward messages.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Is Ratspeak anonymous?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'It is pseudonymous, not anonymous by default. Addresses derive from cryptographic keys rather than phone numbers, but TCP hubs see your connecting IP, public announces broadcast display names, and RF/timing metadata can be observed.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'What is my identity, and how do I move it?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Your identity is a cryptographic keypair deriving your LXMF address, managed in Ratspeak Core under Identity. New software identities have a 12-word BIP-39 recovery phrase; desktop users can also use a YubiKey 5 PIV token. Move your identity via your 12-word phrase or a PIN-encrypted .rsi export (neither restores message history).',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'How long do messages take to deliver?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Typical delivery times are under 1 second on local LAN (AutoInterface), 1 to 5 seconds over internet TCP or Backbone, 2 to 15 seconds for short text over direct LoRa (Medium Fast), 10 to 60+ seconds over multi-hop or slower LoRa presets, or held in an Offline Inbox until the recipient reconnects and syncs.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'What happens if the recipient is offline?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Automatic delivery tries live delivery first; if that fails and an Offline Inbox is configured and reachable, Ratspeak stores the encrypted message there. Otherwise Keep trying to send queues retries for up to 24 hours.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'What are stamps?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'A stamp is a small proof of work attached to announces, path requests, links, and messages to an Offline Inbox to make spam and floods expensive. Ratspeak generates stamps automatically; no coins are mined, and stamps are not a currency.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'What is the maximum attachment size?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Ratspeak has a default 1 MB receiver cap (Limit incoming messages to 1 MB). Offline Inboxes and slow LoRa links impose tighter practical limits, so keep radio attachments small and use the photo-resize dialog.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Where are my settings stored?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Your shared profile (preferences, contacts, message history in SQLite, and per-identity Reticulum interface configs) lives inside .ratspeak/ under org.ratspeak.desktop (or RATSPEAK_DATA_DIR). Ratspeak Core stores its own app preferences separately under org.ratspeak.core.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'What is auto-announce, and what is the default?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'An announce broadcasts your destination so peers learn a route back to you. Auto-announce defaults to 1 hour under Settings -> Privacy and blocking -> Announces -> Auto-announce in Ratspeak, or choose Never and announce manually.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Why are the public Ratspeak servers TCP addresses?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Ruby, Emerald, and Diamond are transport entrypoints into Reticulum over IP, not accounts you sign into. You can join them, use community hubs under Unofficial, or run your own server.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Can I run Ratspeak headless or run my own Offline Inbox?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Yes. Run ratspeakd controlled by ratspeakctl for headless Ratspeak Core, or run standalone rnsd-rs (transport) and lxmd-rs (Offline Inbox) servers. You can also turn on Host an Offline Inbox in Ratspeak Core Hosting on desktop and Android.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Can I make voice calls?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Yes — experimental one-to-one live calls over rsLXST work over any live Reticulum path (constrained links switch to Hold to talk), and you can send recorded LXMF voice messages that support Offline Inbox.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'What games are built in, and do they work with Sideband/NomadNet?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Chess, Tic-Tac-Toe, and Four in a Row run peer-to-peer over LXMF via LRGP with no game server. Non-LRGP clients show readable fallback text such as [LRGP TTT] Move 3 instead of an interactive board.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'How do I get the mobile apps?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Install both Ratspeak Core and Ratspeak from ratspeak.org/download.html#mobile: iPhone and iPad apps install from the App Store (iOS 17.0+ for Ratspeak Core, iOS 15.0+ for Ratspeak), and Android APKs (Android 9+ / API 28) can be downloaded from ratspeak.org/download.html#mobile or GitHub releases.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Is my YubiKey or Nitrokey supported?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Experimental desktop hardware-key identities in Ratspeak Core target YubiKey 5-class PIV tokens. Do not assume other PIV tokens are supported; mobile uses software identities.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Is Ratspeak free and open source?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Yes — Ratspeak, Ratspeak Core, rsReticulum, rsLXMF, and ratspeak-handheld are published under the Reticulum License. Voice builds include rsLXST under Mark Qvist non-commercial LXST terms, and the Ratspeak Core phone-access bridge crates are under the PolyForm Noncommercial License 1.0.0.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Where can I get help?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Start with Troubleshooting in the docs or ratspeak.org/support.html. Include your Ratspeak Core and Ratspeak versions, OS, and reproduction steps, and never share recovery phrases, private keys, PINs, or RPC control keys.',
+          },
+        },
+      ],
+    })}
+  </script>
+</Head>
 
 ## Basics
 

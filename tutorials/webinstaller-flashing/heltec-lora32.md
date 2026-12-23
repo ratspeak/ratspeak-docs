@@ -1,6 +1,7 @@
 ---
 sidebar_position: 1
 sidebar_label: Heltec LoRa32
+description: Flash and provision upstream RNode firmware on a Heltec LoRa32 board in Chrome or Edge over USB using the Ratspeak browser flasher.
 ---
 
 # Flash upstream RNode on Heltec LoRa32

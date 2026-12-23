@@ -1,4 +1,6 @@
 ---
+title: Reticulum Protocol Architecture, Addressing & Mesh Routing
+sidebar_label: Protocol architecture
 sidebar_position: 4
 description: How Reticulum addresses destinations, propagates announces, routes packets, enforces IFAC, and sizes packets on the wire.
 ---

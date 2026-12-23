@@ -1,6 +1,7 @@
 ---
 sidebar_position: 2
 sidebar_label: LilyGO T-Deck Plus
+description: Flash Ratspeak Handheld Reticulum and LoRa firmware onto a LilyGO T-Deck Plus directly from Chrome or Edge over USB, with backup and recovery steps.
 ---
 
 # Flash Ratspeak Handheld on T-Deck Plus

@@ -1,4 +1,6 @@
 ---
+title: How to Build a Community LoRa & Reticulum Mesh Network
+sidebar_label: Community mesh
 sidebar_position: 3
 description: Coordinate radio settings, configure an rnsd-rs LoRa-to-IP gateway, choose gateway vs. boundary modes, and monitor a community mesh.
 ---

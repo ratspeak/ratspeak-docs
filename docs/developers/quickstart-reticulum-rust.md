@@ -1,6 +1,6 @@
 ---
 sidebar_label: Reticulum in Rust
-description: "Build a Reticulum application in Rust using rns_runtime::prelude: destinations, announces, Links, Requests, Buffers, explicit shared-instance policies, and CI-verified examples."
+description: "Build a Reticulum app in Rust with rns_runtime::prelude: destinations, announces, Links, Requests, Buffers, shared-instance policies, and examples."
 ---
 
 # Build a Reticulum app in Rust

@@ -9,18 +9,6 @@ const siteUrl = 'https://docs.ratspeak.org';
 const siteDescription =
   'Guides for using Ratspeak, Ratspeak Core, Reticulum, LoRa, hardware devices, deployment, and private mesh networking.';
 const docsImage = 'https://ratspeak.org/assets/seo/og-docs.png';
-const docsSchema = JSON.stringify({
-  '@context': 'https://schema.org',
-  '@type': 'WebPage',
-  name: 'Ratspeak Docs',
-  url: siteUrl,
-  description: siteDescription,
-  isPartOf: {
-    '@type': 'WebSite',
-    name: 'Ratspeak',
-    url: 'https://ratspeak.org',
-  },
-});
 const site = 'https://ratspeak.org';
 const ext = '<span aria-hidden="true">&nbsp;↗</span>';
 const mark = readFileSync('static/img/ratspeak-mark-band.svg', 'utf8').trim()
@@ -51,6 +39,7 @@ const config = {
 
   future: {
     v4: true,
+    experimental_vcs: 'default-v1',
   },
 
   markdown: {
@@ -221,20 +210,6 @@ const config = {
           'Ratspeak Docs — Guides for Reticulum, LoRa, hardware, deployment, and private mesh networking.',
       },
     },
-    {
-      tagName: 'meta',
-      attributes: {
-        name: 'twitter:title',
-        content: 'Ratspeak Docs',
-      },
-    },
-    {
-      tagName: 'script',
-      attributes: {
-        type: 'application/ld+json',
-      },
-      innerHTML: docsSchema,
-    },
   ],
 
   i18n: {
@@ -259,6 +234,10 @@ const config = {
           rehypePlugins: [wrapTables],
         },
         blog: false,
+        sitemap: {
+          lastmod: 'date',
+          ignorePatterns: ['/search', '/search/**'],
+        },
         theme: {
           customCss: './src/css/custom.css',
         },
@@ -398,16 +377,6 @@ const config = {
         },
       },
       image: docsImage,
-      metadata: [
-        {
-          name: 'description',
-          content: siteDescription,
-        },
-        {
-          name: 'twitter:description',
-          content: siteDescription,
-        },
-      ],
       navbar: {
         title: 'ratspeak',
         logo: {alt: '', href: `${site}/`, target: '_self', src: 'img/ratspeak-mark-band.svg'},

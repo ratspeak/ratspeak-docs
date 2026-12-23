@@ -1,4 +1,6 @@
 ---
+title: Reticulum Links & LXMF Messaging Protocol Explained
+sidebar_label: Links and LXMF
 sidebar_position: 6
 description: How Reticulum links, channels, buffers, resources, and LXMF delivery modes, Offline Inboxes, stamps, and tickets work.
 ---

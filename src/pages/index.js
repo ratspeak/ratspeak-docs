@@ -1,4 +1,5 @@
 import React from 'react';
+import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
 import SearchBar from '@theme/SearchBar';
@@ -73,9 +74,45 @@ const HELP = [
   {href: 'https://github.com/ratspeak', label: 'GitHub', desc: 'Source, issues, and contributions.'},
 ];
 
+const HUB_DESCRIPTION =
+  'Guides for Ratspeak, Ratspeak Core, Reticulum, LoRa radios, handhelds, servers, and Rust protocol libraries.';
+
+const HUB_SCHEMA = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': 'https://docs.ratspeak.org/#website',
+    name: 'Ratspeak Docs',
+    url: 'https://docs.ratspeak.org/',
+    description: HUB_DESCRIPTION,
+    inLanguage: 'en-US',
+    publisher: {
+      '@type': 'Organization',
+      name: 'Ratspeak',
+      url: 'https://ratspeak.org/',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Ratspeak Docs',
+    url: 'https://docs.ratspeak.org/',
+    description: HUB_DESCRIPTION,
+    inLanguage: 'en-US',
+    isPartOf: {
+      '@id': 'https://docs.ratspeak.org/#website',
+    },
+  },
+];
+
 export default function Hub() {
   return (
-    <Layout description="Guides for Ratspeak, Ratspeak Core, Reticulum, LoRa radios, handhelds, servers, and Rust protocol libraries.">
+    <Layout description={HUB_DESCRIPTION}>
+      <Head>
+        <meta name="twitter:title" content="Ratspeak Docs" />
+        <meta name="twitter:description" content={HUB_DESCRIPTION} />
+        <script type="application/ld+json">{JSON.stringify(HUB_SCHEMA)}</script>
+      </Head>
       <main className="hub">
         <section className="hub-hero">
           <div className="hub-in">

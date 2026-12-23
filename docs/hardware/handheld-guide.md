@@ -1,6 +1,7 @@
 ---
 sidebar_position: 2.5
 sidebar_label: Handheld use and recovery
+description: Daily use, messaging, stamps, SD folders, and factory recovery for Ratspeak Handheld v2.4.0 on T-Deck Plus, T-Pager, Cardputer Adv, and ThinkNode M9.
 ---
 
 # Handheld use and recovery

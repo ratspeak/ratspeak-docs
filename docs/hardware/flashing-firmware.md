@@ -1,4 +1,5 @@
 ---
+title: Flash Reticulum LoRa Handheld & RNode Firmware
 sidebar_label: Flashing & backups
 description: Flash Ratspeak Handheld v2.4.0 or RNode firmware via browser, esptool, bmorcelli's Launcher, or source, and back up/restore flash safely.
 ---

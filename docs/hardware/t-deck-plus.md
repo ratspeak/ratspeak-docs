@@ -1,4 +1,5 @@
 ---
+title: LilyGO T-Deck Plus Reticulum & LoRa Mesh Firmware
 sidebar_label: T-Deck Plus
 description: LilyGO T-Deck Plus specs, flashing, controls, radio settings, Wi-Fi bridging, and build instructions for Ratspeak Handheld v2.4.0.
 ---

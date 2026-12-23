@@ -1,5 +1,8 @@
 ---
+title: rsLXMF — Rust LXMF Messaging Library & Daemon
+sidebar_label: rsLXMF
 sidebar_position: 5
+description: Pure-Rust LXMF messaging library (lxmf-core) and lxmd-rs propagation daemon for encrypted direct, opportunistic, and store-and-forward delivery.
 ---
 
 # rsLXMF

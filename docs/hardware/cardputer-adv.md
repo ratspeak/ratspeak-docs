@@ -1,4 +1,5 @@
 ---
+title: M5Stack Cardputer Adv Reticulum & LoRa Firmware
 sidebar_label: Cardputer Adv
 description: M5Stack Cardputer Adv (with Cap LoRa-1262) specs, flashing, keyboard controls, and storage for Ratspeak Handheld v2.4.0.
 ---

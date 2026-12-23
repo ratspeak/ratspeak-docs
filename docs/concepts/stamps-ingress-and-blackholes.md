@@ -1,6 +1,6 @@
 ---
 sidebar_label: Stamps, ingress & blackholes
-description: How stamps work, and how Reticulum 1.6.2 and LXMF 1.3.2 resist floods and spam with proof-of-work stamps, ingress control, packet filters, and opt-in blackhole lists.
+description: How Reticulum 1.6.2 and LXMF 1.3.2 resist floods and spam using proof-of-work stamps, ingress control, packet filters, and opt-in blackhole lists.
 ---
 
 # Stamps, ingress control, and blackholes

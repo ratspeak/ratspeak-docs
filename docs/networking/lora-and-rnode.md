@@ -1,4 +1,6 @@
 ---
+title: LoRa & RNode Radio Setup for Reticulum Mesh Networks
+sidebar_label: LoRa radio interfaces
 sidebar_position: 2
 description: Connect RNode LoRa radios in Ratspeak Core and standalone rsReticulum, choose presets, configure regional bands and airtime limits, and use RNode over TCP.
 ---

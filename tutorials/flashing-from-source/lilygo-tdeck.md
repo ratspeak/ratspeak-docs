@@ -1,6 +1,7 @@
 ---
 sidebar_position: 3
 sidebar_label: LilyGO T-Deck Plus
+description: Build Ratspeak Handheld v2.4.0 firmware from source for the LilyGO T-Deck Plus on Linux or macOS using Python 3.12 and Arduino CLI.
 ---
 
 # Build Ratspeak Handheld for T-Deck Plus

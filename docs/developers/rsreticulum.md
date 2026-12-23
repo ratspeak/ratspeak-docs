@@ -1,5 +1,8 @@
 ---
+title: rsReticulum — Pure-Rust Reticulum Network Stack
+sidebar_label: rsReticulum
 sidebar_position: 4
+description: Pure-Rust Reticulum network stack with standalone node tools (rnsd-rs, rnstatus-rs, rnpath-rs, rnodeconf-rs) and embeddable crates.
 ---
 
 # rsReticulum

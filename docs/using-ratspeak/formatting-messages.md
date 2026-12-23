@@ -1,5 +1,6 @@
 ---
 sidebar_position: 1.5
+description: Format private LXMF messages in Ratspeak with Markdown, including bold, italics, inline code, spoilers, and desktop keyboard shortcuts.
 ---
 
 # Formatting messages

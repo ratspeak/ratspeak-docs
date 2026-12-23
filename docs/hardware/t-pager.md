@@ -1,4 +1,5 @@
 ---
+title: LilyGO T-Pager Reticulum & LoRa Mesh Firmware
 sidebar_label: T-Pager
 description: LilyGO T-Pager (SX1262) specs, flashing, scroll-encoder controls, power buttons, and storage for Ratspeak Handheld v2.4.0.
 ---

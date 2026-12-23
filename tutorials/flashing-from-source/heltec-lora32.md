@@ -1,6 +1,7 @@
 ---
 sidebar_position: 2
 sidebar_label: "Heltec: rnodeconf (prebuilt)"
+description: Install prebuilt upstream RNode firmware on a Heltec LoRa32 board using rnodeconf or rnodeconf-rs over USB for Reticulum LoRa networking.
 ---
 
 # Installing Heltec firmware with rnodeconf

@@ -1,4 +1,6 @@
 ---
+title: What is Reticulum? Cryptographic Mesh Networking Explained
+sidebar_label: What is Reticulum?
 sidebar_position: 2
 description: Plain-language introduction to Reticulum destinations, announces, links, and how Ratspeak Core and Ratspeak use the stack.
 ---

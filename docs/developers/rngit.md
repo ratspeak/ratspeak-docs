@@ -1,6 +1,7 @@
 ---
 sidebar_position: 4.5
 sidebar_label: Git over Reticulum
+description: Host, clone, push, and sign Git repositories over Reticulum using rngit-rs, git-remote-rns, and rngcs-rs with rns:// destination URLs.
 ---
 
 # Git over Reticulum

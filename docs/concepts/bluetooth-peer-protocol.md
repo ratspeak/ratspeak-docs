@@ -1,6 +1,6 @@
 ---
 sidebar_label: Bluetooth Peer protocol
-description: Wire protocol for Ratspeak Core's Bluetooth Peer interface. Covers the GATT service, advertising, framing and fragmentation, keepalives, identity, and what a compatible implementation needs.
+description: "Wire protocol for Ratspeak Core's Bluetooth Peer interface: BLE GATT service, advertising, packet framing, fragmentation, keepalives, and identity."
 ---
 
 # Bluetooth Peer protocol

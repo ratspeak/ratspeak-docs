@@ -1,4 +1,6 @@
 ---
+title: Off-Grid & Emergency LoRa Mesh Messaging with Reticulum
+sidebar_label: Off-grid and emergency
 sidebar_position: 4
 description: Plan hardware, power budgets, LoRa presets, regulations, transport relays, and IFAC for off-grid and emergency messaging.
 ---
