@@ -18,7 +18,7 @@ flowchart TB
 
     Apps["<b>Applications &amp; Devices</b><br/>Ratspeak Core &amp; Ratspeak (Desktop / Mobile) · Handheld (ESP32-S3) · CLI Tools"]:::rsAccent
     Mid["<b>Messaging, Voice &amp; Games</b><br/>rsLXMF / Lite · rsLXST (Voice) · LRGP (Games) · LXMFace"]
-    Net["<b>Reticulum Transport &amp; Crypto</b><br/>rsReticulum / Lite · Identities · Links · Resources · Stamps"]
+    Net["<b>Reticulum Transport &amp; Cryptography</b><br/>rsReticulum / Lite · Identities · Links · Resources · Stamps"]
     Phys["<b>Physical &amp; Overlay Carriers</b><br/>LoRa (RNode) · LAN · TCP / Backbone · Bluetooth · Serial · I2P"]:::rsMuted
 
     Apps --> Mid --> Net --> Phys
