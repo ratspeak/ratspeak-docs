@@ -7,7 +7,7 @@ description: Plain-language introduction to Reticulum destinations, announces, l
 
 # What is Reticulum?
 
-Reticulum is the networking layer underneath Ratspeak. It is not a chat app, a radio firmware, a server, or one specific public network. It is a cryptography-based stack for building local and wide-area networks over whatever carriers are available: LoRa, serial links, packet radio, Wi-Fi, Ethernet, TCP, UDP, I2P, Bluetooth, or custom interfaces.
+[Reticulum](https://reticulum.network/) is the networking layer underneath Ratspeak. It is not a chat app, a radio firmware, a server, or one specific public network. It is a cryptography-based stack for building local and wide-area networks over whatever carriers are available: LoRa, serial links, packet radio, Wi-Fi, Ethernet, TCP, UDP, I2P, Bluetooth, or custom interfaces.
 
 The important idea is simple: Reticulum gives applications a way to reach cryptographic destinations without depending on IP addresses, DNS, accounts, phone numbers, or a central service provider.
 
