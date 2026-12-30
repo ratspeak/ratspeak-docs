@@ -8,40 +8,81 @@
 // is slid off-screen). `inert` keeps the panel visible but makes its whole
 // subtree non-interactive — which is invisible to CSS — so the nav links looked
 // fine but couldn't be tapped. Because we show both panels at once, neither
-// should be inert. Strip it whenever React adds it.
+// should be inert. Strip it only when the mobile drawer is open (without a
+// permanent document.body subtree MutationObserver).
 
 import ExecutionEnvironment from '@docusaurus/ExecutionEnvironment';
 
-if (ExecutionEnvironment.canUseDOM) {
-  const stripInert = (root) => {
-    if (root.nodeType !== 1) return;
-    if (root.matches?.('.navbar-sidebar__item[inert]')) root.removeAttribute('inert');
-    root.querySelectorAll?.('.navbar-sidebar__item[inert]').forEach((el) => el.removeAttribute('inert'));
-  };
+let observedNavbar = null;
+let navObserver = null;
+let inertObserver = null;
 
-  const observer = new MutationObserver((mutations) => {
+function stripPanelInert(navbar) {
+  const panels = navbar.querySelectorAll('.navbar-sidebar__item');
+  for (const panel of panels) {
+    if (panel.hasAttribute('inert')) {
+      panel.removeAttribute('inert');
+    }
+  }
+  return panels;
+}
+
+function syncDrawer() {
+  if (!inertObserver) return;
+  inertObserver.disconnect();
+
+  if (!observedNavbar || !observedNavbar.isConnected) return;
+  if (!observedNavbar.classList.contains('navbar-sidebar--show')) return;
+
+  const panels = stripPanelInert(observedNavbar);
+  for (const panel of panels) {
+    inertObserver.observe(panel, {
+      attributes: true,
+      attributeFilter: ['inert'],
+    });
+  }
+}
+
+function attach() {
+  const navbar = document.querySelector('.navbar');
+  if (!navbar) {
+    if (navObserver) navObserver.disconnect();
+    if (inertObserver) inertObserver.disconnect();
+    observedNavbar = null;
+    return;
+  }
+
+  if (navbar !== observedNavbar) {
+    navObserver.disconnect();
+    observedNavbar = navbar;
+    navObserver.observe(navbar, {
+      attributes: true,
+      attributeFilter: ['class'],
+    });
+  }
+
+  syncDrawer();
+}
+
+export function onRouteDidUpdate() {
+  if (!ExecutionEnvironment.canUseDOM) return;
+  attach();
+}
+
+if (ExecutionEnvironment.canUseDOM) {
+  inertObserver = new MutationObserver((mutations) => {
     for (const m of mutations) {
-      if (m.type === 'attributes') {
-        const t = m.target;
-        if (t.nodeType === 1 && t.matches?.('.navbar-sidebar__item') && t.hasAttribute('inert')) {
-          t.removeAttribute('inert');
-        }
-      } else if (m.type === 'childList') {
-        m.addedNodes.forEach(stripInert);
+      if (m.target.nodeType === 1 && m.target.hasAttribute('inert')) {
+        m.target.removeAttribute('inert');
       }
     }
   });
 
-  const start = () => {
-    stripInert(document.body);
-    observer.observe(document.body, {
-      subtree: true,
-      childList: true,
-      attributes: true,
-      attributeFilter: ['inert'],
-    });
-  };
+  navObserver = new MutationObserver(syncDrawer);
 
-  if (document.body) start();
-  else document.addEventListener('DOMContentLoaded', start);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', attach, {once: true});
+  } else {
+    attach();
+  }
 }

@@ -13,12 +13,17 @@ For LXMF message construction, signing, serialization, unpacking, and signature 
 
 ## 1. Add dependencies to `Cargo.toml`
 
-Match the `rsLXMF` and `rsReticulum` release line:
+`rsLXMF` builds against the `rsReticulum` folder beside it, so clone both next to your project:
+
+```bash
+git clone --branch v1.6.2 https://github.com/ratspeak/rsReticulum.git
+git clone --branch v1.6.2 https://github.com/ratspeak/rsLXMF.git
+```
 
 ```toml
 [dependencies]
-lxmf-core  = { git = "https://github.com/ratspeak/rsLXMF.git", tag = "v1.6.0" }
-rns-crypto = { git = "https://github.com/ratspeak/rsReticulum.git", tag = "v1.6.0" }
+lxmf-core  = { path = "../rsLXMF/crates/lxmf-core" }
+rns-crypto = { path = "../rsReticulum/crates/rns-crypto" }
 ```
 
 ## 2. Construct, sign, unpack, and verify a message

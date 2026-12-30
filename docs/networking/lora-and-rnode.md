@@ -7,7 +7,7 @@ description: Connect RNode LoRa radios in Ratspeak Core and standalone rsReticul
 
 # LoRa radio interfaces
 
-An RNode is a compatible radio running the RNode control protocol. Check the exact board, radio chip, firmware, and connection mode; a LoRa-capable board alone is not enough. This page covers [Ratspeak Core](../ratspeak-core/network.md) **1.0.0** and Ratspeak Handheld **2.4.0** defaults. Radio interfaces live in **Ratspeak Core**, not in Ratspeak.
+An RNode is a compatible radio running the RNode control protocol. Check the exact board, radio chip, firmware, and connection mode; a LoRa-capable board alone is not enough. This page covers [Ratspeak Core](../ratspeak-core/network.md) and Ratspeak Handheld **2.4.0** defaults. Radio interfaces live in **Ratspeak Core**, not in Ratspeak.
 
 LoRa can provide a radio path without internet or cellular service. Range and throughput depend on the radio settings, antenna, terrain, interference and network load. Test a short direct exchange before adding hops or larger transfers.
 

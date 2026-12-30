@@ -8,7 +8,7 @@ import TabItem from '@theme/TabItem';
 
 # Install and platform setup
 
-Install **Ratspeak Core** (1.0.0) and **Ratspeak** (2.0.0) together on every computer, phone, or tablet, then follow [Your first session](your-first-session.md).
+Install **Ratspeak Core** and **Ratspeak** together on every computer, phone, or tablet, then follow [Your first session](your-first-session.md).
 
 ## Download and requirements
 
@@ -19,8 +19,8 @@ Download official packages from [ratspeak.org/download.html](https://ratspeak.or
 | **macOS** | macOS 13.0+ (both apps) | Separate `.dmg` installers from [download.html#desktop](https://ratspeak.org/download.html#desktop) |
 | **Windows** | 64-bit (`x64`) | Separate NSIS `.exe` installers from [download.html#desktop](https://ratspeak.org/download.html#desktop) |
 | **Linux** | `x86_64` (and `arm64` `.deb`) | Separate packages from [download.html#desktop](https://ratspeak.org/download.html#desktop) |
-| **Android** | Android 9+ / API 28 (both apps) | APKs from [download.html#mobile](https://ratspeak.org/download.html#mobile) or GitHub releases |
-| **iPhone and iPad** | iOS 17.0+ (Ratspeak Core); iOS 15.0+ (Ratspeak) | App Store via [download.html#mobile](https://ratspeak.org/download.html#mobile) |
+| **Android** | Android 9+ / API 28 (both apps) | Google Play or APKs, both from [download.html#mobile](https://ratspeak.org/download.html#mobile) |
+| **iPhone and iPad** | iOS 17.0+ (Ratspeak Core); iOS 15.0+ (Ratspeak) | TestFlight, from [download.html#mobile](https://ratspeak.org/download.html#mobile) |
 
 :::note[iPhone and iPad version requirement]
 Ratspeak Core requires iOS 17.0 or later, and Ratspeak requires iOS 15.0 or later. Running both apps together requires iOS 17.0 or later.
@@ -28,7 +28,7 @@ Ratspeak Core requires iOS 17.0 or later, and Ratspeak requires iOS 15.0 or late
 
 ## Platform installation \{#platform-installation}
 
-<span id="android" />
+<span id="android" /><span id="ios" />
 
 <Tabs groupId="os">
 <TabItem value="macos" label="macOS" default>
@@ -105,16 +105,16 @@ Bluetooth Peer on Linux requires BlueZ with GATT server and LE advertising suppo
 </TabItem>
 <TabItem value="android" label="Android">
 
-Android requires Android 9 or later (API 28). Download APKs for both **Ratspeak Core** (`org.ratspeak.core`) and **Ratspeak** (`org.ratspeak.android`) from [ratspeak.org/download.html#mobile](https://ratspeak.org/download.html#mobile) or each app's GitHub releases.
+You need Android 9 or later (API 28). Install **Ratspeak Core** and **Ratspeak** from Google Play, linked from [ratspeak.org/download.html#mobile](https://ratspeak.org/download.html#mobile), or use the APKs below.
 
-Pick the ABI matching your device (`arm64` for most current phones):
+For APKs, pick the ABI matching your device (`arm64` for most current phones):
 
 - **Ratspeak Core:** `RatspeakCore-*-android-arm64.apk`, `RatspeakCore-*-android-armv7.apk`, or `RatspeakCore-*-android-x86_64.apk` from [Ratspeak Core releases](https://github.com/ratspeak/ratspeak-core/releases)
 - **Ratspeak:** `Ratspeak-*-android-arm64.apk`, `Ratspeak-*-android-armv7.apk`, or `Ratspeak-*-android-x86_64.apk` from [Ratspeak releases](https://github.com/ratspeak/Ratspeak/releases)
 - **Checksums:** `checksums-android.txt` in each release
 
-1. Install the **Ratspeak Core** APK first. Allow your browser or file manager to install apps if prompted.
-2. Install the **Ratspeak** APK. Both APKs must be signed with the same key, which is true for official releases.
+1. Install **Ratspeak Core** first. For an APK, allow your browser or file manager to install apps if prompted.
+2. Install **Ratspeak** from the same source as Ratspeak Core.
 3. Open **Ratspeak Core**, allow its foreground service notification (`Ratspeak Core` / `Keeping Ratspeak connected`), and grant Bluetooth or USB permissions as needed.
 
 USB radios require a data-capable USB cable or OTG adapter and Android USB Host support. See [Android](../ratspeak-core/android.md) for details.
@@ -122,9 +122,9 @@ USB radios require a data-capable USB cable or OTG adapter and Android USB Host 
 </TabItem>
 <TabItem value="ios" label="iPhone & iPad">
 
-Install both apps from [ratspeak.org/download.html#mobile](https://ratspeak.org/download.html#mobile):
+The iPhone and iPad apps are in beta on Apple's **TestFlight**. Open [ratspeak.org/download.html#mobile](https://ratspeak.org/download.html#mobile) on your device:
 
-1. Install **Ratspeak Core** and **Ratspeak** (listed as **Ratspeak: Messenger**) from the App Store.
+1. Install **Ratspeak Core** and **Ratspeak** (listed as **Ratspeak: Messenger**) from their TestFlight links. If you don't have the TestFlight app, Apple's page offers it first.
 2. Open **Ratspeak Core** first. Allow the system VPN setting (`NEPacketTunnelProvider`) when prompted so Ratspeak Core can keep the network running in the background. When setup finishes and Ratspeak is already installed, Ratspeak Core shows **Open Ratspeak**.
 
 iPhone and iPad do not support general USB serial radios. Connect a LoRa radio over **Bluetooth** or a **Wi-Fi** TCP bridge. See [iPhone and iPad](../ratspeak-core/iphone-and-ipad.md) for details.
@@ -175,13 +175,13 @@ Quit Ratspeak and stop Ratspeak Core (**Turn off Ratspeak Core…** / **Close Ra
 
 ## Upgrading from Ratspeak 1.x \{#upgrading-from-ratspeak-1x}
 
-Installing Ratspeak Core 1.0.0 on desktop adopts your existing `org.ratspeak.desktop` folder in place. The upgrade is one-way; Ratspeak 1.x cannot open the updated data. Adoption keeps a 7-day verified copy at `<data root>/.ratspeak/backups/before-2/`.
+Installing Ratspeak Core on desktop adopts your existing `org.ratspeak.desktop` folder in place. The upgrade is one-way; Ratspeak 1.x cannot open the updated data. Adoption keeps a 7-day verified copy at `<data root>/.ratspeak/backups/before-2/`.
 
 Back up your identities, 12-word recovery phrases, and `org.ratspeak.desktop` folder before upgrading. Follow the full steps in [Upgrading from Ratspeak 1.x](./upgrading-from-ratspeak-1x.md).
 
 ## Updating
 
-Check [ratspeak.org/download.html](https://ratspeak.org/download.html) or each app's GitHub releases for newer versions of both Ratspeak Core and Ratspeak. On iPhone and iPad, update both from the App Store.
+Check [ratspeak.org/download.html](https://ratspeak.org/download.html) or each app's GitHub releases for newer versions of both Ratspeak Core and Ratspeak. On iPhone and iPad, update both in TestFlight.
 
 Before updating, back up your identity and read the release notes. On desktop, quit Ratspeak and close Ratspeak Core, then install the newer packages over the existing ones without wiping your data folder.
 

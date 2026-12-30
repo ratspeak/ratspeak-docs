@@ -16,8 +16,8 @@
     "social",
     "utilities"
   ],
-  "theme_color": "#1838ed",
-  "background_color": "#0a0f2e",
+  "theme_color": "#111b2e",
+  "background_color": "#111b2e",
   "icons": [
     {
       "src": "/favicon-32x32.png",

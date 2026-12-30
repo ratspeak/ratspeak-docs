@@ -7,7 +7,7 @@ description: How Reticulum addresses destinations, propagates announces, routes 
 
 # Protocol architecture
 
-This page explains how Reticulum addresses, discovers, and forwards traffic. Packet constants below match `rsReticulum` 1.6.0 (Reticulum 1.6.2), used by Ratspeak Core 1.0.0 and Ratspeak 2.0.0; standalone configuration examples target `rsReticulum` 1.6.0. It is the technical follow-up to **What is Reticulum?**, but it still focuses on the concepts operators and advanced users need rather than implementation internals.
+This page explains how Reticulum addresses, discovers, and forwards traffic. Packet constants below match `rsReticulum` 1.6.2 (Reticulum 1.6.2); standalone configuration examples target `rsReticulum` 1.6.2. It is the technical follow-up to **What is Reticulum?**, but it still focuses on the concepts operators and advanced users need rather than implementation internals.
 
 ## Destination-Based Addressing
 

@@ -34,7 +34,7 @@ Open **Ratspeak Core** to manage the host (`ratspeakd`), connections, hosting, l
 | **Network** | Manage **Internet**, **Bluetooth Peer**, **Local Network**, and **Radio** connections, send announces, and discover servers. | [Network](../ratspeak-core/network.md) |
 | **Hosting** | Host servers, a **Channel hub** (desktop), an **Offline Inbox**, or **Phone access** (desktop). | [Hosting](../ratspeak-core/hosting.md) |
 | **Activity** | Local diagnostic event feed for network traffic, messages, stamps, channels, calls, and automatic spam drops. | [Activity](../ratspeak-core/activity.md) |
-| **Identity** | Active identity, 12-word recovery phrase, PIN, Auto-lock, YubiKey (desktop), and backups. | [Identity](../ratspeak-core/identity.md) |
+| **Identity** | Active identity, 12-word recovery phrase, YubiKey (desktop), and backups. | [Identity](../ratspeak-core/identity.md) |
 | **Settings** | Host preferences, Developer mode, cache clearing, and **Reset everything**. | [Settings](../ratspeak-core/settings.md) |
 
 ## Quick gestures and everyday actions

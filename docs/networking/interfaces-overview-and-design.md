@@ -9,7 +9,7 @@ description: How Reticulum interfaces work in Ratspeak Core and standalone rsRet
 
 An interface connects Reticulum to a carrier such as TCP, Bluetooth, or LoRa. A node can use several interfaces, subject to platform support and hardware limits. The routing layer can then reach destinations through different media.
 
-This overview distinguishes [Ratspeak Core](../ratspeak-core/network.md) **1.0.0** controls from standalone rsReticulum **1.6.0** configuration. On desktop and mobile, install both **Ratspeak Core** and **Ratspeak**; network interfaces live in Ratspeak Core, while Ratspeak connects to it as a client. A protocol driver existing in the library does not mean every app or platform exposes a setup form for it.
+This overview distinguishes [Ratspeak Core](../ratspeak-core/network.md) controls from standalone rsReticulum **1.6.2** configuration. On desktop and mobile, install both **Ratspeak Core** and **Ratspeak**; network interfaces live in Ratspeak Core, while Ratspeak connects to it as a client. A protocol driver existing in the library does not mean every app or platform exposes a setup form for it.
 
 ## What an interface is
 
@@ -71,7 +71,7 @@ Mode selection can affect reachability, not just efficiency. Start with the docu
 
 **IFAC (Interface Access Codes)** authenticates packets at an interface using matching network-name/passphrase settings. Use a secret passphrase for restricted access. It does not make radio energy or TCP connections invisible, replace a firewall, or replace recipient encryption.
 
-Leave the IFAC size at its class default unless you need an explicit interoperable value. rsReticulum **1.6.0** (and `1.5.x`) reads `ifac_size` in a configuration file as **bits**, as Python Reticulum does; rsReticulum 1.3.0 read it as bytes. Ratspeak Core's **IFAC size** field is in bytes. See [Configuration reference](../reference/configuration-reference.md) before moving a config between implementations or versions.
+Leave the IFAC size at its class default unless you need an explicit interoperable value. rsReticulum **1.5.0** and later reads `ifac_size` in a configuration file as **bits**, as Python Reticulum does; rsReticulum 1.3.0 read it as bytes. Ratspeak Core's **IFAC size** field is in bytes. See [Configuration reference](../reference/configuration-reference.md) before moving a config between implementations or versions.
 
 **Announce caps** budget announce traffic. In a config, `announce_cap = 2` means **2 percent**, not a fraction of `0.02`. The cap helps constrain routing traffic on slow links; it does not prevent interference, collisions or application congestion.
 

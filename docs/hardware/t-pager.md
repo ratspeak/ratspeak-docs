@@ -21,7 +21,7 @@ Attach a suitable LoRa antenna matched to your region's band before powering the
 
 ## Install & modes
 
-Download from [v2.4.0 releases](https://github.com/ratspeak/ratspeak-handheld/releases/tag/v2.4.0) or flash via the [download page](https://ratspeak.org/download.html#tpager) (`pager-full.bin`, `pager-standalone.bin`, `pager-rnode.bin`, or `pager-standalone-launcher.bin` for [bmorcelli's Launcher](flashing-firmware.md#bmorcellis-launcher)).
+Download from [v2.4.0 releases](https://github.com/ratspeak/ratspeak-handheld/releases/tag/v2.4.0) or use the [web flasher](https://ratspeak.org/flash.html?device=tpager) (`pager-full.bin`, `pager-standalone.bin`, `pager-rnode.bin`, or `pager-standalone-launcher.bin` for [bmorcelli's Launcher](flashing-firmware.md#bmorcellis-launcher)).
 
 :::warning[Back up first]
 Compatible web flasher updates preserve identity, messages, and settings; a factory `esptool` flash wipes internal storage (16 MB = `16,777,216` bytes). [Back up first](flashing-firmware.md#back-up-an-existing-handheld).

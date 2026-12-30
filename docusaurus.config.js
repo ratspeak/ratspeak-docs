@@ -16,18 +16,18 @@ const mark = readFileSync('static/img/ratspeak-mark-band.svg', 'utf8').trim()
 const footerMarkup = `
   <div class="foot-main">
     <div class="foot-brand">
-      <div class="brand"><a class="brand" href="${site}/letter.html" aria-label="A letter to the community">${mark}</a><a class="brand" href="${site}/" aria-label="Ratspeak home"><span class="brand-word">ratspeak</span></a></div>
+      <div class="brand"><a class="brand" href="${site}/" aria-label="Ratspeak home">${mark}<span class="brand-word">ratspeak</span></a></div>
       <p>Built on <a href="/docs/concepts/what-is-reticulum">Reticulum</a></p>
     </div>
     <nav class="foot-cols" aria-label="Footer">
       <div><h2>Product</h2><ul><li><a href="${site}/download.html">Download</a></li><li><a href="/">Docs</a></li><li><a href="${site}/map.html">Map</a></li><li><a href="${site}/portal.html">Holder portal</a></li></ul></div>
-      <div><h2>Source</h2><ul><li><a href="https://github.com/ratspeak">GitHub${ext}</a></li><li><a href="https://github.com/ratspeak/Ratspeak">Ratspeak${ext}</a></li><li><a href="https://github.com/ratspeak/ratspeak-core">Ratspeak Core${ext}</a></li><li><a href="https://github.com/ratspeak/ratspeak-handheld">Handheld firmware${ext}</a></li><li><a href="https://github.com/ratspeak/ratspeak-docs">These docs${ext}</a></li></ul></div>
-      <div><h2>Community</h2><ul><li><a href="${site}/discord">Discord${ext}</a></li><li><a href="${site}/telegram">Telegram${ext}</a></li><li><a href="${site}/community-guidelines.html">Guidelines</a></li><li><a href="${site}/token.html">Community token</a></li></ul></div>
-      <div><h2>Help &amp; legal</h2><ul><li><a href="${site}/support.html">Support</a></li><li><a href="/docs/reference/licenses">Licenses</a></li><li><a href="${site}/privacy.html">Privacy</a></li><li><a href="${site}/terms.html">Terms</a></li></ul></div>
+      <div><h2>Source</h2><ul><li><a href="https://github.com/ratspeak">GitHub${ext}</a></li><li><a href="https://github.com/ratspeak/Ratspeak">Ratspeak${ext}</a></li><li><a href="https://github.com/ratspeak/ratspeak-core">Ratspeak Core${ext}</a></li><li><a href="https://github.com/ratspeak/ratspeak-handheld">Handheld firmware${ext}</a></li><li><a href="https://github.com/ratspeak/rsReticulum">Reticulum in Rust${ext}</a></li><li><a href="https://github.com/ratspeak/ratspeak-docs">These docs${ext}</a></li></ul></div>
+      <div><h2>Community</h2><ul><li><a href="${site}/discord">Discord${ext}</a></li><li><a href="${site}/telegram">Telegram${ext}</a></li><li><a href="${site}/community-guidelines.html">Guidelines</a></li><li><a href="${site}/token.html">Community token</a></li><li><a href="${site}/zen.html">Zen of Reticulum</a></li></ul></div>
+      <div><h2>Help &amp; legal</h2><ul><li><a href="${site}/support.html">Support</a></li><li><a href="${site}/privacy.html">Privacy</a></li><li><a href="${site}/terms.html">Terms</a></li></ul></div>
     </nav>
   </div>
   <div class="foot-bar">
-    <p>© 2026 Ratspeak LLC</p>
+    <p>© 2026 Ratspeak LLC - <a href="/docs/reference/licenses">Licenses</a></p>
   </div>
 `;
 
@@ -35,7 +35,6 @@ const footerMarkup = `
 const config = {
   title: 'Ratspeak Docs',
   tagline: siteDescription,
-  favicon: 'favicon.ico',
 
   future: {
     v4: true,
@@ -66,6 +65,33 @@ const config = {
     {
       tagName: 'link',
       attributes: {
+        rel: 'preload',
+        href: '/fonts/dm-sans.woff2',
+        as: 'font',
+        type: 'font/woff2',
+        crossorigin: 'anonymous',
+      },
+    },
+    {
+      tagName: 'link',
+      attributes: {
+        rel: 'preload',
+        href: '/fonts/dm-sans-bold.woff2',
+        as: 'font',
+        type: 'font/woff2',
+        crossorigin: 'anonymous',
+      },
+    },
+    {
+      tagName: 'style',
+      attributes: {},
+      innerHTML:
+        "@font-face{font-family:'DM Sans';src:url('/fonts/dm-sans.woff2') format('woff2');font-weight:400;font-display:swap}" +
+        "@font-face{font-family:'DM Sans';src:url('/fonts/dm-sans-bold.woff2') format('woff2');font-weight:700;font-display:swap}",
+    },
+    {
+      tagName: 'link',
+      attributes: {
         rel: 'icon',
         href: '/favicon.ico',
         sizes: 'any',
@@ -93,7 +119,7 @@ const config = {
       attributes: {
         rel: 'mask-icon',
         href: '/favicon.svg',
-        color: '#0a0f2e',
+        color: '#1838ed',
       },
     },
     {
@@ -114,7 +140,7 @@ const config = {
       tagName: 'meta',
       attributes: {
         name: 'theme-color',
-        content: '#121a45',
+        content: '#111b2e',
       },
     },
     {
@@ -135,7 +161,7 @@ const config = {
       tagName: 'meta',
       attributes: {
         name: 'msapplication-TileColor',
-        content: '#0a0f2e',
+        content: '#111b2e',
       },
     },
     {
@@ -149,7 +175,7 @@ const config = {
       tagName: 'meta',
       attributes: {
         name: 'color-scheme',
-        content: 'light dark',
+        content: 'dark light',
       },
     },
     {
@@ -255,7 +281,7 @@ const config = {
             headTags: [
               {
                 tagName: 'script',
-                innerHTML: `(()=>{try{const u=new URL(location.href),q=u.searchParams.get('theme');if(q==='light'||q==='dark'){try{if(q==='light')localStorage.setItem(${JSON.stringify(key)},'light');else localStorage.removeItem(${JSON.stringify(key)})}catch(e){}u.searchParams.delete('theme');history.replaceState(null,'',u.pathname+u.search+u.hash)}}catch(e){}})()`,
+                innerHTML: `(()=>{try{const k=${JSON.stringify(key)},u=new URL(location.href),q=u.searchParams.get('theme');let t;if(q==='light'||q==='dark'){t=q;try{if(q==='light')localStorage.setItem(k,'light');else localStorage.removeItem(k)}catch(e){}u.searchParams.delete('theme');history.replaceState(null,'',u.pathname+u.search+u.hash)}else{try{t=localStorage.getItem(k)}catch(e){}}const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#fbfcff':'#111b2e')}catch(e){}})()`,
               },
             ],
           };
@@ -344,23 +370,23 @@ const config = {
             padding: 14,
             nodeSpacing: 32,
             rankSpacing: 44,
-            wrappingWidth: 260,
-            useMaxWidth: true,
+            wrappingWidth: 240,
+            useMaxWidth: false,
           },
           state: {
             dividerMargin: 10,
             padding: 14,
-            useMaxWidth: true,
+            useMaxWidth: false,
           },
           sequence: {
-            width: 122,
+            width: 126,
             height: 46,
-            actorMargin: 24,
+            actorMargin: 28,
             messageMargin: 38,
             boxMargin: 8,
             noteMargin: 10,
             mirrorActors: false,
-            useMaxWidth: true,
+            useMaxWidth: false,
             actorFontFamily: "'DM Sans', system-ui, sans-serif",
             actorFontSize: 14,
             messageFontFamily: "'DM Sans', system-ui, sans-serif",
@@ -384,7 +410,8 @@ const config = {
           {
             type: 'html',
             position: 'left',
-            value: `<nav class="rs-nav" aria-label="Main navigation"><a href="${site}/map.html">Map</a><a href="/" data-section="docs">Docs</a><a href="${site}/#play">How it works</a><a href="${site}/token.html">Token</a></nav>`,
+            className: 'rs-nav-item',
+            value: `<nav class="rs-nav" aria-label="Main navigation"><a href="${site}/map.html">Map</a><a href="/" data-section="docs">Docs</a><a href="${site}/#reticulum">How it works</a><a href="${site}/token.html">Token</a></nav>`,
           },
           {type: 'html', position: 'right', className: 'rs-social-item', value: `<div class="rs-social">${socialLinksHtml}</div>`},
           {type: 'html', position: 'right', className: 'rs-download-item', value: `<a class="header-download" href="${site}/download.html">Download</a>`},

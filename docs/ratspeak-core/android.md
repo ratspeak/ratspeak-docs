@@ -9,7 +9,7 @@ Install **both** apps side by side on Android (Android 9+ / API 28): **Ratspeak 
 
 ## Install both apps
 
-Download the APKs for both apps from the [mobile downloads page](https://ratspeak.org/download.html#mobile), which links to each app's GitHub releases:
+Install both apps from Google Play, linked from the [mobile downloads page](https://ratspeak.org/download.html#mobile), or as APKs from each app's GitHub releases:
 
 - **Ratspeak Core** (`org.ratspeak.core`)
 - **Ratspeak** (`org.ratspeak.android`)

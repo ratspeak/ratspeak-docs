@@ -35,7 +35,7 @@ Inspect all defaults anytime with `lxmd-rs --exampleconfig`. A solid production 
   propagation_message_max_accepted_size = 256
   propagation_sync_max_accepted_size = 10240
 
-  # Spam & sync controls (rsLXMF 1.6.0 defaults)
+  # Spam & sync controls (rsLXMF 1.6.2 defaults)
   propagation_stamp_cost_target = 22.5
   propagation_stamp_cost_flexibility = 3.0
   propagation_stamp_throttle = 5
@@ -130,7 +130,7 @@ A message store from before `lxmd-rs` 1.4 needs a one-time offline migration bef
 lxmd-rs --config ~/.rsLXMF --migrate-propagation-store --propagation-writers-stopped
 ```
 
-`--propagation-writers-stopped` confirms that those writers are stopped. The old store is kept aside, and an interrupted run resumes with the same command. See the [propagation store migration guide](https://github.com/ratspeak/rsLXMF/blob/v1.6.0/api/migrations/relay-store-v2.md).
+`--propagation-writers-stopped` confirms that those writers are stopped. The old store is kept aside, and an interrupted run resumes with the same command. See the [propagation store migration guide](https://github.com/ratspeak/rsLXMF/blob/v1.6.2/api/migrations/relay-store-v2.md).
 
 ## Next steps
 

@@ -5,7 +5,7 @@ description: Back up your data and upgrade a Ratspeak 1.x desktop installation t
 
 # Upgrading from Ratspeak 1.x
 
-On desktop (macOS, Windows, and Linux), installing **Ratspeak Core** (1.0.0) adopts your existing Ratspeak 1.x data folder (`org.ratspeak.desktop`) in place. Install **Ratspeak** (2.0.0) beside it to message using your migrated data.
+On desktop (macOS, Windows, and Linux), installing **Ratspeak Core** adopts your existing Ratspeak 1.x data folder (`org.ratspeak.desktop`) in place. Install **Ratspeak** beside it to message using your migrated data.
 
 :::warning[This upgrade is one-way]
 Once Ratspeak Core adopts your `org.ratspeak.desktop` folder, Ratspeak 1.x cannot open the updated data. Back up your identities and data folder before you start.
@@ -29,9 +29,9 @@ Store the folder copy on encrypted storage. It contains your message database as
 ## Upgrade on desktop
 
 1. Confirm Ratspeak 1.x is completely quit.
-2. Download and install **Ratspeak Core** (1.0.0) from [ratspeak.org/download.html#desktop](https://ratspeak.org/download.html#desktop). See [Install and platform setup](./install-and-platform-setup.md) for package names and checksums.
+2. Download and install **Ratspeak Core** from [ratspeak.org/download.html#desktop](https://ratspeak.org/download.html#desktop). See [Install and platform setup](./install-and-platform-setup.md) for package names and checksums.
 3. Open **Ratspeak Core** and accept its agreement. It updates your existing `org.ratspeak.desktop` folder in place (**Updating your data for Ratspeak 2**). If Ratspeak 1.1 is still running, Ratspeak Core shows **Ratspeak 1.1 is still open**; quit it (on macOS, select **Quit Ratspeak 1.1**) and the update continues.
-4. Download and install **Ratspeak** (2.0.0) from [ratspeak.org/download.html#desktop](https://ratspeak.org/download.html#desktop). If no messenger has connected when desktop setup finishes, Ratspeak Core shows **Ratspeak Core is on** with **Get Ratspeak** (which opens the download page) and **Not now**.
+4. Download and install **Ratspeak** from [ratspeak.org/download.html#desktop](https://ratspeak.org/download.html#desktop). If no messenger has connected when desktop setup finishes, Ratspeak Core shows **Ratspeak Core is on** with **Get Ratspeak** (which opens the download page) and **Not now**.
 5. Open **Ratspeak** while Ratspeak Core is running, and verify that your identities, contacts, and message history are present.
 
 ## What changes in your data
@@ -52,5 +52,5 @@ On mobile, install both **Ratspeak Core** and **Ratspeak** using [Android](../ra
 ## Next steps
 
 - Tour the five sections of Ratspeak Core in [Ratspeak Core overview](../ratspeak-core/overview.md).
-- Manage exports, recovery phrases, and **PIN** protection in [Identity and backups](../ratspeak-core/identity.md).
+- Manage exports, recovery phrases, and the passcode in [Identity and backups](../ratspeak-core/identity.md). A PIN from Ratspeak 1.x becomes the passcode.
 - Check your connections in [Network](../ratspeak-core/network.md).

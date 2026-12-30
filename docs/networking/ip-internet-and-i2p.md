@@ -5,7 +5,7 @@ description: Configure TCP, AutoInterface, BackboneInterface, UDPInterface, I2PI
 
 # IP, LAN and I2P
 
-Use TCP for a known host, AutoInterface for local discovery, or I2P when you have an I2P router and want an overlay path. The examples below target **rsReticulum 1.6.0**. Add them under `[interfaces]`; configure app-managed interfaces through [Ratspeak Core's **Network** controls](../ratspeak-core/network.md) instead.
+Use TCP for a known host, AutoInterface for local discovery, or I2P when you have an I2P router and want an overlay path. The examples below target **rsReticulum 1.6.2**. Add them under `[interfaces]`; configure app-managed interfaces through [Ratspeak Core's **Network** controls](../ratspeak-core/network.md) instead.
 
 A listener alone does not forward for other nodes. Enable transport deliberately when building infrastructure, and check [Configuration reference](../reference/configuration-reference.md) for paths and defaults. The [Reticulum manual](https://reticulum.network/manual/interfaces.html) describes the Python implementation; version-specific Rust behavior can differ.
 

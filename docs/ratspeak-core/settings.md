@@ -42,6 +42,8 @@ Add servers, radios, and peer connections in [Network](./network.md). Global net
 
 ## Privacy
 
+- **Lock** — set, change, or turn off the [passcode](./identity.md#passcode) for Ratspeak and Ratspeak Core, choose **Auto-lock**, or **Lock now**.
+- **Keep the key in iCloud Keychain** *(iPhone and iPad)* — lets a new device restored from a backup open your data. When off, it needs your recovery phrase.
 - **Protect Activity identities** *(default on)* — masks and protects identities displayed in [Activity](./activity.md).
 - **Shared block lists** *(default off)* — fetches shared block lists hourly.
 

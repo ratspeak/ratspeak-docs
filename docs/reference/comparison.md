@@ -6,13 +6,13 @@ description: Honest comparison of Ratspeak with Sideband, NomadNet, Meshtastic, 
 
 # Ratspeak vs. other clients and meshes
 
-**Ratspeak** (2.0.0) and **Ratspeak Core** (1.0.0) are installed together on desktop and mobile as part of the wider Reticulum ecosystem, and interoperate directly with other Reticulum and LXMF apps. Here is how they compare to sibling clients and neighboring tools.
+**Ratspeak** and **Ratspeak Core** are installed together on desktop and mobile as part of the wider Reticulum ecosystem, and interoperate directly with other Reticulum and LXMF apps. Here is how they compare to sibling clients and neighboring tools.
 
 ## Reticulum & LXMF clients
 
 | Feature | **Ratspeak + Ratspeak Core** | **Sideband** | **NomadNet** |
 |---|---|---|---|
-| **Implementation** | Rust (`rsReticulum` 1.6.0 + `rsLXMF` 1.6.0 + Tauri 2) | Python (`RNS` + `LXMF` + Kivy) | Python (`RNS` + `LXMF` + terminal UI) |
+| **Implementation** | Rust (`rsReticulum` 1.6.2 + `rsLXMF` 1.6.2 + Tauri 2) | Python (`RNS` + `LXMF` + Kivy) | Python (`RNS` + `LXMF` + terminal UI) |
 | **Platforms** | macOS 13+, Linux (plus headless `ratspeakd`), Windows, Android 9+, iOS 17+ + Ratspeak Handheld 2.4.0 | Linux, macOS, Android | Linux, macOS, Termux, SSH/headless |
 | **LXMF Messaging** | Yes (interoperates with Sideband & NomadNet) | Yes | Yes |
 | **Telemetry / Mapping** | Basic peer/network map (in Ratspeak Core) | Full telemetry, sensor plugins & maps | Page/file browsing (Micron pages) |

@@ -44,6 +44,6 @@ In **Hub administration → Channels → Create channel**, pick a name (channel 
 
 ## When hosting fails
 
-- **Waiting for network:** Confirm at least one active connection in Ratspeak Core's **Network** screen and an active identity (enter your PIN in Ratspeak Core if it is locked).
+- **Waiting for network:** Confirm at least one active connection in Ratspeak Core's **Network** screen and an active identity (enter your passcode in Ratspeak Core if it is locked).
 - **No one can find it:** Verify the hub address, announce schedule, and that an external client actually has a Reticulum path to your host.
 - **Some channel changes are still waiting to be saved:** Leave the warning open, check disk/storage health, and refresh to confirm persistence before restarting.

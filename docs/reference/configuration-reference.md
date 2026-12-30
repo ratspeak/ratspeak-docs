@@ -5,7 +5,7 @@ description: Configuration reference for standalone rnsd-rs ([reticulum], [stamp
 
 # `rnsd-rs` configuration reference
 
-This reference covers standalone **`rsReticulum 1.6.0`**, which follows Reticulum 1.6.2. Keys added after 1.5.0 are marked with the release that added them. For standalone **`rsLXMF 1.6.0`** Offline Inbox (also called a propagation node) settings, see [`lxmd-rs` config reference](lxmd-configuration.md). For everyday app preferences, see [Ratspeak Core Settings](../ratspeak-core/settings.md) and [Ratspeak Settings](../using-ratspeak/settings-and-identity.md).
+This reference covers standalone **`rsReticulum 1.6.2`**, which follows Reticulum 1.6.2. Keys added after 1.5.0 are marked with the release that added them. For standalone **`rsLXMF 1.6.2`** Offline Inbox (also called a propagation node) settings, see [`lxmd-rs` config reference](lxmd-configuration.md). For everyday app preferences, see [Ratspeak Core Settings](../ratspeak-core/settings.md) and [Ratspeak Settings](../using-ratspeak/settings-and-identity.md).
 
 ## Config file locations
 
@@ -131,4 +131,4 @@ rnsd-rs --config ~/.rsReticulum config ifac-units --interface "Friend group" --s
 | **Standalone `rnsd-rs`** | `~/.rsReticulum/storage/transport_identity` + `~/.rsReticulum/config` (ports `37428`/`37429`). |
 | **Standalone `lxmd-rs`** | `~/.rsLXMF/identity` + `~/.rsLXMF/config` — see [`lxmd-rs` config reference](lxmd-configuration.md). |
 
-For **Ratspeak Core 1.0.0** and **Ratspeak 2.0.0**, `<data root>` is `~/Library/Application Support/org.ratspeak.desktop` on macOS, `%APPDATA%\org.ratspeak.desktop` on Windows, `~/.local/share/org.ratspeak.desktop` on Linux, or the path set in `RATSPEAK_DATA_DIR`. **Ratspeak Core** stores its own app preferences separately under `org.ratspeak.core`. On Linux, USB radio permissions use [`70-ratspeak-core.rules`](https://github.com/ratspeak/ratspeak-core/blob/main/src-tauri/resources/linux/70-ratspeak-core.rules) (installed to `/usr/lib/udev/rules.d/70-ratspeak-core.rules` by `.deb` and `.rpm` packages). See [Where your data lives](../getting-started/install-and-platform-setup.md#where-your-data-lives) and [Headless setup](../ratspeak-core/headless.md).
+For **Ratspeak Core** and **Ratspeak**, `<data root>` is `~/Library/Application Support/org.ratspeak.desktop` on macOS, `%APPDATA%\org.ratspeak.desktop` on Windows, `~/.local/share/org.ratspeak.desktop` on Linux, or the path set in `RATSPEAK_DATA_DIR`. **Ratspeak Core** stores its own app preferences separately under `org.ratspeak.core`. On Linux, USB radio permissions use [`70-ratspeak-core.rules`](https://github.com/ratspeak/ratspeak-core/blob/main/src-tauri/resources/linux/70-ratspeak-core.rules) (installed to `/usr/lib/udev/rules.d/70-ratspeak-core.rules` by `.deb` and `.rpm` packages). See [Where your data lives](../getting-started/install-and-platform-setup.md#where-your-data-lives) and [Headless setup](../ratspeak-core/headless.md).

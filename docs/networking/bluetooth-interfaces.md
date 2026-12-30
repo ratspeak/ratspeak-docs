@@ -5,7 +5,7 @@ description: Use BLE RNode bridges and Bluetooth Peer in Ratspeak Core and stand
 
 # Bluetooth interfaces
 
-[Ratspeak Core](../ratspeak-core/network.md) **1.0.0** has two Bluetooth paths (Bluetooth interfaces are configured in Ratspeak Core, not in Ratspeak):
+[Ratspeak Core](../ratspeak-core/network.md) has two Bluetooth paths (Bluetooth interfaces are configured in Ratspeak Core, not in Ratspeak):
 
 - **Bluetooth RNode** connects Ratspeak Core to a compatible LoRa radio. Bluetooth replaces the USB cable; the radio still sends over LoRa.
 - **Bluetooth Peer** connects nearby devices running Ratspeak Core (or standalone `rnsd-rs`) directly, without a LoRa radio or shared Wi-Fi network.
@@ -58,7 +58,7 @@ The interface can carry announces, links, resources and LXMF traffic. When a des
 
 ### Desktop requirements
 
-**Windows:** Bluetooth Peer cannot advertise yet. The peripheral/advertising implementation requires packaged-app Bluetooth capability, and Ratspeak Core **1.0.0** ships a Windows `.exe` installer with no MSIX package. Ratspeak Core reports that condition and continues central-only; the other device must advertise. Do not assume every Windows adapter supports both roles.
+**Windows:** Bluetooth Peer cannot advertise yet. The peripheral/advertising implementation requires packaged-app Bluetooth capability, and Ratspeak Core ships a Windows `.exe` installer with no MSIX package. Ratspeak Core reports that condition and continues central-only; the other device must advertise. Do not assume every Windows adapter supports both roles.
 
 **Linux:** BlueZ must be running, the user must be allowed to access it, and the adapter must support LE advertising and a local GATT server. Some BlueZ configurations need experimental features for the server path. Use your distribution's guidance and the exact reported error before changing service configuration. Scanning success alone does not establish advertising support.
 

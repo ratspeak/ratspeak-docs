@@ -1,6 +1,6 @@
 ---
 sidebar_position: 5
-description: Reticulum identity keys, PIN protection, YubiKey hardware keys, forward secrecy, ratchets, stamps, ingress control, blackholing, and IFAC.
+description: Reticulum identity keys, on-device encryption, the passcode, YubiKey hardware keys, forward secrecy, ratchets, stamps, ingress control, blackholing, and IFAC.
 ---
 
 # Cryptography and protection
@@ -26,9 +26,11 @@ The two roles stay separate. Signing material is not used for encryption, and ke
 
 The private key material is a bearer credential. If someone else copies it, they can impersonate that identity. There is no recovery server or central registry that can restore or revoke it for you.
 
-New software identities created in [Ratspeak Core](../ratspeak-core/identity.md) are recoverable: the 64-byte keyset is derived from a 12-word BIP-39 recovery phrase. That phrase is a second copy of the identity, so protect it like the key itself. Ratspeak Core can encrypt the local software key and stored phrase behind a **PIN** using Argon2id-derived authenticated encryption. The PIN protects this material at rest and is required to unlock the identity. Ten consecutive wrong PIN entries across restarts erase the local identity vault, so keep your recovery phrase offline. Software identities with a PIN can use Auto-lock: the timeout counts time since unlock, including time the device slept; active use does not reset it. Switching identities or restarting Ratspeak Core requires another unlock. Closing a window or locking the screen does not itself lock an unlocked session. On Android, Ratspeak Core's host can keep running in the background after task removal, subject to Auto-lock.
+New software identities created in [Ratspeak Core](../ratspeak-core/identity.md) are recoverable: the 64-byte keyset is derived from a 12-word BIP-39 recovery phrase. That phrase is a second copy of the identity, so protect it like the key itself.
 
-The PIN protects the stored identity key and recovery phrase, not the SQLite message history or attachment files managed by Ratspeak Core's host. Use your device's storage and account protections for that data. Identity backups do not include message history.
+Ratspeak Core encrypts messages, attachments, contacts, and identity keys on the device, with a key kept in the device's keystore. An optional [passcode](../ratspeak-core/identity.md#passcode), stretched with Argon2id, is then needed together with that key. Wrong passcodes lead to longer and longer waits, and nothing is erased. The recovery phrase of any software identity in the profile also opens the data, so keep it offline.
+
+Some files are not covered: Reticulum's routing data, its `config` file on computers, and anything you save outside Ratspeak. On a server with no keystore, the key is a private file beside the profile, so a copy of the whole folder includes it.
 
 Desktop hardware-key identities in **Ratspeak Core → Identity** use the same Reticulum identity shape on the wire, but the private operations happen on a YubiKey/PIV token instead of an extractable file. The token signs announces and performs ECDH locally after PIN unlock. Its public keys use the normal Reticulum format. See [Identity & backups](../ratspeak-core/identity.md).
 
@@ -70,7 +72,7 @@ Ratchets provide forward secrecy for link-less Single destination packets.
 
 When a destination has ratchets enabled, its announces include a rotating X25519 ratchet public key signed by the long-term identity. Senders that know the current ratchet encrypt to that ratchet key instead of the static identity encryption key. Once an old ratchet private key has been discarded, the long-term identity key alone cannot decrypt packets encrypted to that ratchet. Keeping copies of old ratchet keys defeats that protection.
 
-Defaults in `rsReticulum` 1.6.0 (used by Ratspeak Core 1.0.0):
+Defaults in `rsReticulum` 1.6.2:
 
 | Parameter | Default |
 |-----------|---------|

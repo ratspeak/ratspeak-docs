@@ -30,7 +30,7 @@ Download packages from [ratspeak.org/download.html](https://ratspeak.org/downloa
 
 ## Dedicated RNode boards & transceivers
 
-An **RNode** is an open Reticulum LoRa transceiver (raw LoRa modulation, **not** LoRaWAN). Upstream RNode firmware supports a wide range of ESP32 and nRF52 boards (LilyGO T-Beam / T3S3, Heltec LoRa32 V3/V4, RAK4631 WisBlock, LilyGO T-Echo, etc.). Verify your exact board revision with `rnodeconf-rs -a`, the upstream [RNode installer](https://github.com/markqvist/RNode_Firmware#getting-started-fast), or the **RNode** tab on the [Ratspeak advanced flasher](https://ratspeak.org/flash.html).
+An **RNode** is an open Reticulum LoRa transceiver (raw LoRa modulation, **not** LoRaWAN). Upstream RNode firmware supports a wide range of ESP32 and nRF52 boards (LilyGO T-Beam / T3S3, Heltec LoRa32 V3/V4, RAK4631 WisBlock, LilyGO T-Echo, etc.). Verify your exact board revision with `rnodeconf-rs -a`, the upstream [RNode installer](https://github.com/markqvist/RNode_Firmware#getting-started-fast), or the **RNode** tab of the [web flasher](https://ratspeak.org/flash.html#rnode).
 
 | Radio chip family | Typical bands | Notes |
 |---|---|---|

@@ -11,8 +11,8 @@ Ratspeak's Rust protocol stack is engineered and continuously tested for **byte-
 
 | Ratspeak Rust component | Reference protocol target | Interoperates with |
 |---|---|---|
-| **`rsReticulum` 1.6.0** | Python Reticulum `1.6.2` | `rnsd`, Sideband, NomadNet, MeshChat, Columba, any Reticulum node |
-| **`rsLXMF` 1.6.0** | Python LXMF `1.3.2` with Reticulum `1.6.2` | `lxmd` propagation nodes, Sideband, NomadNet, any LXMF client |
+| **`rsReticulum` 1.6.2** | Python Reticulum `1.6.2` | `rnsd`, Sideband, NomadNet, MeshChat, Columba, any Reticulum node |
+| **`rsLXMF` 1.6.2** | Python LXMF `1.3.2` with Reticulum `1.6.2` | `lxmd` propagation nodes, Sideband, NomadNet, any LXMF client |
 | **`rsLXST` 0.6.0** *(experimental)* | Python LXST `0.6.0` | Compatible LXST voice endpoints (Opus / Codec2) |
 | **`rsReticulumLite` / `rsLXMFLite` 0.2.0** | `no_std` port of `rsReticulum` 1.6.0 / `rsLXMF` 1.6.0 (Handheld `2.4.0`) | Full Reticulum & LXMF nodes (within the 3,659 B local Resource ceiling) |
 | **`lrgp-rs` / `lrgp-py`** | `lrgp.v1` over LXMF fields `0xFB`/`0xFD` | Ratspeak & LRGP-enabled clients (plain fallback text on other LXMF clients) |

@@ -13,7 +13,7 @@ Use **Messages** for private end-to-end encrypted LXMF conversations and **Conta
 2. Faster option: open **Peers**, tap any discovered peer, and select **Message**.
 3. Type your message and press **Send** (supports bold, lists, code, links, and spoilers; see [Formatting messages](formatting-messages.md)).
 
-If **Ratspeak Core** is off, Ratspeak's start screen can offer **Continue anyway** (not for an identity protected by a PIN or hardware key) so you can read saved messages. New messages you send wait with `Waiting for Ratspeak Core` until you turn **Ratspeak Core** back on.
+If **Ratspeak Core** is off, Ratspeak's start screen can offer **Continue anyway** (not for a hardware-key identity) so you can read saved messages. New messages you send wait with `Waiting for Ratspeak Core` until you turn **Ratspeak Core** back on.
 
 ## Conversations
 

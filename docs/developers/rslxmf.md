@@ -9,7 +9,7 @@ description: Pure-Rust LXMF messaging library (lxmf-core) and lxmd-rs propagatio
 
 rsLXMF implements LXMF messaging in Rust. Application developers use `lxmf-core`; operators use the `lxmd-rs` daemon for a local messaging destination or propagation node. Ordinary Ratspeak users already have LXMF in the app.
 
-The current release is [**1.6.0**](https://github.com/ratspeak/rsLXMF/releases/tag/v1.6.0), built with rsReticulum 1.6.0. It follows Python LXMF **1.3.2** with Reticulum **1.6.2**, and `lxmd-rs --version` names both. See the [changelog](https://github.com/ratspeak/rsLXMF/blob/main/CHANGELOG.md) for each release. The implementation remains experimental, and compatibility must be assessed for the fields and delivery flow being used.
+The current release is [**1.6.2**](https://github.com/ratspeak/rsLXMF/releases/tag/v1.6.2), built with rsReticulum 1.6.2. It follows Python LXMF **1.3.2** with Reticulum **1.6.2**, and `lxmd-rs --version` names both. See the [changelog](https://github.com/ratspeak/rsLXMF/blob/main/CHANGELOG.md) for each release. The implementation remains experimental, and compatibility must be assessed for the fields and delivery flow being used.
 
 ## Delivery methods
 
@@ -38,7 +38,7 @@ lxmd-rs --config ~/.rsLXMF --rnsconfig ~/.rsReticulum --propagation-node
 
 `lxmd-rs` reads its config as Python's `lxmd` does. It writes a default config on first run, and a malformed value, or a stamp cost of 100 or more, stops it instead of being replaced by a default. With no `loglevel` set, it logs at Notice.
 
-A propagation node follows LXMF 1.3.2 in storage limits, peering, and sync, and throttles peers that send messages with invalid stamps. Its announces carry and require the implementation name and version, and `--status` shows what each peer runs. As in LXMF 1.3.2, propagation stamps default to a cost of 22.5, peering to 23.2, and remote peering up to 31.5. The control commands, `--status`, `--peers`, `--sync`, and `--break`, wait for a path to the node within `--timeout`. The CLI also supports one-shot sending and delivery-method selection; see `lxmd-rs --help` and the [operator reference](https://github.com/ratspeak/rsLXMF/blob/v1.6.0/README.md#operating-lxmd-rs). Control authorization and the propagation-client allowlist are separate policies.
+A propagation node follows LXMF 1.3.2 in storage limits, peering, and sync, and throttles peers that send messages with invalid stamps. Its announces carry and require the implementation name and version, and `--status` shows what each peer runs. As in LXMF 1.3.2, propagation stamps default to a cost of 22.5, peering to 23.2, and remote peering up to 31.5. The control commands, `--status`, `--peers`, `--sync`, and `--break`, wait for a path to the node within `--timeout`. The CLI also supports one-shot sending and delivery-method selection; see `lxmd-rs --help` and the [operator reference](https://github.com/ratspeak/rsLXMF/blob/v1.6.2/README.md#operating-lxmd-rs). Control authorization and the propagation-client allowlist are separate policies.
 
 `--migrate-propagation-store` moves an older propagation store aside and sets up the current one. It needs `--propagation-writers-stopped`, which confirms that every program writing the old store, and any job that restarts one, has stopped.
 
@@ -56,7 +56,7 @@ Delivered message ids, stamp costs, and tickets are stored in `storage/lxmf/stat
 
 ## Using the library
 
-Start with **`lxmf_core::message_api`** for message construction and inspection. The [API guide](https://github.com/ratspeak/rsLXMF/blob/v1.6.0/api/README.md) identifies that application boundary, and the [message example](https://github.com/ratspeak/rsLXMF/blob/v1.6.0/crates/lxmf-core/examples/message.rs) demonstrates construction, signing, packing, and unpacking. Breaking changes are in the [1.6 migration guide](https://github.com/ratspeak/rsLXMF/blob/v1.6.0/api/migrations/1.6.md); use the `~1.6.0` line with rsReticulum `~1.6.0`.
+Start with **`lxmf_core::message_api`** for message construction and inspection. The [API guide](https://github.com/ratspeak/rsLXMF/blob/v1.6.2/api/README.md) identifies that application boundary, and the [message example](https://github.com/ratspeak/rsLXMF/blob/v1.6.2/crates/lxmf-core/examples/message.rs) demonstrates construction, signing, packing, and unpacking. Breaking changes are in the [1.6](https://github.com/ratspeak/rsLXMF/blob/v1.6.2/api/migrations/1.6.md) and [1.6.1](https://github.com/ratspeak/rsLXMF/blob/v1.6.2/api/migrations/1.6.1.md) migration guides; use the `~1.6.0` line with rsReticulum `~1.6.0`.
 
 Router and delivery ownership remain provisional APIs. An embedding application must drive the Reticulum/LXMF runtime, handle inbound events, persist its own user state, and distinguish queue acceptance from recipient proofs. The library does not supply a conversation UI or OS notifications. Message ids and signatures match Python LXMF for messages packed by any encoder. Display names in announces are passed through unchanged; use `presentation::sanitize_name` before showing one.
 

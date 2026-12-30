@@ -9,7 +9,7 @@ Hardware-backed Reticulum identities keep private-key operations on a PIV token.
 
 ## Using a hardware identity in Ratspeak Core
 
-In desktop **Ratspeak Core → Identity** (1.0.0), follow [Identity & backups](../ratspeak-core/identity.md). Desktop Ratspeak Core can create a hardware identity, add an existing one, restore its recoverable form, unlock it with a PIN, and manage its Auto-lock behavior. Mobile Ratspeak Core uses software identities.
+In desktop **Ratspeak Core → Identity**, follow [Identity & backups](../ratspeak-core/identity.md). Desktop Ratspeak Core can create a hardware identity, add an existing one, restore its recoverable form, unlock it with a PIN, and manage its Auto-lock behavior. Mobile Ratspeak Core uses software identities.
 
 Two provisioning choices have different backup properties:
 
@@ -30,11 +30,11 @@ PIV operations use system smart-card services, including PC/SC access on desktop
 
 ## For Rust developers
 
-`rns-ratkey` lives inside [rsReticulum](https://github.com/ratspeak/rsReticulum/tree/v1.6.0/crates/rns-ratkey). Ratspeak Core 1.0.0 uses `rns-ratkey` from `rsReticulum` **1.6.0** (pinned in `release/dependency-set.json`).
+`rns-ratkey` lives inside [rsReticulum](https://github.com/ratspeak/rsReticulum/tree/v1.6.2/crates/rns-ratkey). Ratspeak Core 1.0.3 uses `rns-ratkey` from `rsReticulum` **1.6.2** (pinned in `release/dependency-set.json`).
 
 The crate provides bound hardware identities, `.hwid` metadata, provisioning and restore operations, seed derivation, PIN/session handling, and mock transports for tests. Real PC/SC support is behind the `hardware` Cargo feature. An application must handle token removal, failed PIN checks, locking, and identity changes; wire compatibility does not provide that UI or lifecycle management for it.
 
-Use the crate source and the [rsReticulum API guide](https://github.com/ratspeak/rsReticulum/blob/v1.6.0/api/README.md) for the selected revision. The crate remains experimental and is not published to crates.io by this workspace.
+Use the crate source and the [rsReticulum API guide](https://github.com/ratspeak/rsReticulum/blob/v1.6.2/api/README.md) for the selected revision. The crate remains experimental and is not published to crates.io by this workspace.
 
 ## The Python Ratkey tool
 

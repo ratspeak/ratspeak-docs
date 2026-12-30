@@ -1,6 +1,6 @@
 ---
 sidebar_label: Identity & backups
-description: Manage identities, 12-word recovery phrases, PIN protection, Auto-lock, YubiKey hardware keys, and profile backups in Ratspeak Core.
+description: Manage identities, 12-word recovery phrases, encryption, the passcode, YubiKey hardware keys, and profile backups in Ratspeak Core.
 ---
 
 # Identity, security, and backups
@@ -17,9 +17,8 @@ Your identity is a Reticulum cryptographic keypair. Ratspeak Core derives your *
 <data>/.ratspeak/identities/<hash>/
 ```
 
-- Unprotected software keys are saved as `identity`.
-- PIN-protected software keys and their stored recovery phrase are encrypted in `identity.enc`.
-- Desktop hardware-key identities store metadata in `identity.hwid`; the private key stays on the YubiKey and cannot be exported.
+- Software keys and their recovery phrases are stored encrypted.
+- Desktop hardware-key identities store only metadata; the private key stays on the YubiKey and cannot be exported.
 
 Select an identity under **Identities** to see **Share address** (copies or shares your address as text — your QR contact card lives in Ratspeak's **Profile**) and **Security and backup**. The identity in use also has **Profile → Status** and **Rename**; the others have **Switch to this identity**.
 
@@ -35,22 +34,29 @@ Select an identity under **Identities** to see **Share address** (copies or shar
 New software identities derive from a **12-word BIP-39 recovery phrase**. Write the words down in order and keep them offline.
 
 :::warning[Recovery phrase scope]
-A recovery phrase restores **your identity and LXMF address only — not your message history, contacts, or app settings**. Anyone with those 12 words can impersonate your identity on the network.
+A recovery phrase restores **your identity and LXMF address only — not your message history, contacts, or app settings**. Anyone with those 12 words can impersonate your identity on the network, and can open a copy of your data folder.
 :::
 
-- **View again:** Switch to the identity, then under **Security and backup** choose **Recovery phrase → View** (enter its PIN first if it is PIN-protected). Hardware-key identities have no stored phrase in the app.
-- **Legacy keys:** Identities created before BIP-39 support have no recovery phrase. Back them up with a PIN-encrypted **Ratspeak backup** (`.rsi`) or a full profile folder backup.
+- **View again:** Switch to the identity, then under **Security and backup** choose **Recovery phrase → View** (enter your passcode first if you set one). Hardware-key identities have no stored phrase in the app.
+- **Legacy keys:** Identities created before BIP-39 support have no recovery phrase. Back them up with a **Ratspeak backup** (`.rsi`), locked with a PIN you choose.
 
-## PIN protection and Auto-lock
+## Encryption and passcode \{#passcode}
 
-:::warning[What a PIN protects — and does not protect]
-A PIN encrypts your on-disk identity key and stored recovery phrase (`identity.enc`). It does **not** encrypt the SQLite message database (`ratspeak.db`) or block someone using a session that is already open. Use OS full-disk encryption and a device screen lock to protect local history.
+Your messages, attachments, contacts, and identity keys are encrypted on your device. There is nothing to turn on.
+
+You can also set a **passcode**. It locks Ratspeak and Ratspeak Core together, with every identity in them. Without one, anyone using your unlocked device can open Ratspeak.
+
+To set it, open **Settings → Privacy** in Ratspeak Core and choose **Set passcode**. Use at least 6 characters.
+
+- **Face ID, Touch ID, or fingerprint** can unlock Ratspeak where your device supports it. You still need the passcode after the device restarts.
+- **Auto-lock** sets how soon it locks when you're away. **Lock now** locks it right away. You stay connected while it's locked, and messages keep arriving.
+- **After a restart**, the network connects and messages arrive once you enter the passcode.
+- **Wrong passcodes** lead to longer and longer waits, starting with 10 minutes after the third in a row. Nothing is erased.
+- **If you forget it**, choose **Forgot passcode?** and use your recovery phrase or an identity backup, then choose a new passcode. Without either, your data can't be opened.
+
+:::note[If you used a PIN before]
+Identity PINs became the passcode in Ratspeak Core 1.0.3. Enter your PIN once after updating, and it becomes the passcode for both apps.
 :::
-
-- **PIN length:** 6–128 characters. Manage your PIN under **Security and backup**.
-- **Wrong-PIN limit:** Entering **10 wrong PINs in a row across restarts erases the identity**. Keep your 12-word recovery phrase (or a separate `.rsi` backup) outside the device.
-- **Forgotten PINs cannot be recovered.**
-- **Auto-lock:** On a PIN-protected or hardware-key identity, choose **Off**, **5 minutes**, **15 minutes**, **30 minutes**, or **1 hour**. The setting applies to all your protected identities. Locked identities hide their messages and contacts until you enter your PIN again.
 
 ## Hardware keys (desktop)
 
@@ -59,7 +65,7 @@ On desktop, you can back an identity with a **YubiKey 5** (firmware 5.7.0 or new
 - **Recoverable** — derived from a 12-word recovery phrase you write down.
 - **Key only** — no backup; losing the token loses the identity.
 
-Hardware-key PINs are **6–8 characters**.
+Hardware-key PINs are **6–8 characters**. **Auto-lock** on the identity locks it again after 5, 15, or 30 minutes, or 1 hour.
 
 :::caution[YubiKey PIV reset wipes all PIV apps on the token]
 Resetting the PIV application removes **all** PIV user keys and certificates on that token — including those used by other software — and restores default PIV credentials. Check what else uses the token before proceeding. (On supported YubiKey 5 tokens, a PIV reset does not touch FIDO/passkey or OTP apps.)
@@ -77,7 +83,7 @@ Under **Security and backup**, select **Export…** to save a **Ratspeak backup*
 | **Ratspeak backup (`.rsi`, PIN-encrypted)** | Software identity, metadata, and stored phrase | Messages, contacts, settings |
 | **Reticulum identity file** | Reticulum identity key | Messages, contacts, settings |
 | **Reticulum key as text** | Reticulum identity key | Messages, contacts, settings |
-| **Full `.ratspeak` folder backup** | Complete local profile (database, contacts, identities, settings) | Attached hardware key, external daemon configs |
+| **Full `.ratspeak` folder backup** | Complete local profile (database, contacts, identities, settings) | Attached hardware key, external daemon configs. On another computer, it opens only with a recovery phrase or `.rsi` backup |
 
 ### Move your identity to a new device
 
@@ -94,7 +100,7 @@ Under **Security and backup**, select **Export…** to save a **Ratspeak backup*
    - **macOS:** `~/Library/Application Support/org.ratspeak.desktop`
    - **Windows:** `%APPDATA%\org.ratspeak.desktop`
    - **Linux:** `~/.local/share/org.ratspeak.desktop`
-4. Store the copy encrypted — an identity PIN does not encrypt `ratspeak.db`.
+4. Keep a recovery phrase or `.rsi` backup of an identity in that profile. The copy is encrypted, and another computer needs one of them to open it. A profile with only hardware-key identities can't be opened on another computer this way.
 
 Never copy a single identity subdirectory by hand in place of **Import or restore**. See [Where your data lives](../getting-started/install-and-platform-setup.md#where-your-data-lives) for full path details.
 

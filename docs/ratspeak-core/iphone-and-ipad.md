@@ -9,7 +9,7 @@ Install **both** apps on your iPhone or iPad: **Ratspeak Core** runs your Reticu
 
 ## Install both apps
 
-Install both apps from the App Store, linked from the [mobile downloads page](https://ratspeak.org/download.html#mobile):
+Install both apps from Apple's TestFlight, linked from the [mobile downloads page](https://ratspeak.org/download.html#mobile):
 
 - **Ratspeak Core** (iOS 17.0+)
 - **Ratspeak** (iOS 15.0+), listed as **Ratspeak: Messenger**

@@ -54,7 +54,7 @@ The signing key for a packet receipt proof depends on the proof sender's role. W
 
 ## Link Timers
 
-The defaults below match `rsReticulum` 1.6.0 (used by Ratspeak Core 1.0.0):
+The defaults below match `rsReticulum` 1.6.2:
 
 | Timer | Default behavior |
 |-------|------------------|

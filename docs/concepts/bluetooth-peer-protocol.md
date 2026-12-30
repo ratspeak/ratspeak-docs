@@ -114,7 +114,7 @@ A set always has at least two fragments, starting with START and ending with END
 
 ### Receiving
 
-Ratspeak Core (`rsReticulum` 1.6.0; behavior since 1.5.3) keeps one packet in progress for each connected device and each direction. Frames a device writes to RX are never joined with notifications received from that same device. For each frame:
+Ratspeak Core (`rsReticulum` 1.5.3 and later) keeps one packet in progress for each connected device and each direction. Frames a device writes to RX are never joined with notifications received from that same device. For each frame:
 
 1. **Ignore** an empty frame or a frame that is the single byte `0x00`.
 2. **A whole packet:** a frame with no valid header (see the table above) is one complete packet, and it ends any packet in progress. That includes any frame shorter than 5 bytes, and any frame whose first byte isn't `0x01`–`0x03`.
@@ -194,7 +194,7 @@ These are Ratspeak Core's choices, not protocol requirements:
 
 ## Versions and compatibility
 
-- **Service UUID change (historical):** Legacy Ratspeak 1.1.0 moved Bluetooth Peer to the `13370001-…` service, which Ratspeak Core 1.0.0 continues to use. Legacy Ratspeak 1.0.44 and earlier used different UUIDs and can't reach newer devices over Bluetooth Peer.
+- **Service UUID change (historical):** Legacy Ratspeak 1.1.0 moved Bluetooth Peer to the `13370001-…` service, which Ratspeak Core continues to use. Legacy Ratspeak 1.0.44 and earlier used different UUIDs and can't reach newer devices over Bluetooth Peer.
 - **Columba is a different protocol:** Columba and `ble-reticulum` use their own service, an identity characteristic, a 16-byte identity handshake, and a header on every packet. Ratspeak Core doesn't speak that protocol. Earlier builds also registered Columba's service, though the two apps never exchanged traffic over it; current builds don't.
 
 ## Building a compatible peer

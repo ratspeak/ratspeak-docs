@@ -1,70 +1,45 @@
 ---
 sidebar_position: 2
 sidebar_label: LilyGO T-Deck Plus
-description: Flash Ratspeak Handheld Reticulum and LoRa firmware onto a LilyGO T-Deck Plus directly from Chrome or Edge over USB, with backup and recovery steps.
+description: Install or update Ratspeak Handheld on a LilyGO T-Deck Plus from Chrome or Edge over USB.
 ---
 
 # Flash Ratspeak Handheld on T-Deck Plus
 
-Use this procedure to install **Ratspeak Handheld** on a **LilyGO T-Deck Plus**.
-Current firmware comes from the unified
-[ratspeak-handheld releases](https://github.com/ratspeak/ratspeak-handheld/releases).
-The older rsDeck releases have different layouts and their own recovery
-instructions.
+Install or update [Ratspeak Handheld](/docs/hardware/t-deck-plus) from your browser.
 
-## 1. Before you start
+## 1. Get ready
 
-Use Chrome or Edge on a computer and a USB data cable. Close other applications using the serial port.
+- Use Chrome or Edge on a computer, and a USB data cable.
+- Attach the LoRa antenna. Transmitting without one can damage the radio.
+- If the T-Deck already has messages or an identity you want to keep, [back it up](/docs/hardware/flashing-firmware#back-up-an-existing-handheld).
 
-:::warning[Attach the antenna and back up first]
-Attach a suitable LoRa antenna before transmitting. [Back up an existing handheld](/docs/hardware/flashing-firmware#back-up-an-existing-handheld) before changing firmware: compatible web updates preserve identity, settings, and messages, but an unidentified or incompatible installation may require **Erase and install**. Cancel if the data is not backed up.
-:::
+## 2. Choose the firmware
 
-## 2. Install with the browser
+Open the [web flasher](https://ratspeak.org/flash.html?device=tdeck) with **T-Deck Plus** selected, and pick one:
 
-1. Open the [Ratspeak download page](https://ratspeak.org/download.html#tdeck)
-   with **T-Deck Plus** selected. Under **Firmware**, choose a package, then
-   select **Flash in browser**.
+- **Messenger & radio:** both of the options below. Pick one each time the T-Deck starts.
+- **Messenger only:** send and read messages on the T-Deck itself.
+- **Radio for phone or computer:** use its LoRa radio with Ratspeak over USB or Bluetooth.
 
-   ![Ratspeak download page with T-Deck Plus selected among the supported devices](./img/td_select.png)
+![Web flasher with T-Deck Plus and Messenger & radio selected](./img/flasher-tdeck.png)
 
-2. Check the version and package. **Messenger and radio** (Full) includes the
-   Standalone messenger, RNode radio mode, and a startup launcher. **Messenger
-   only** (Standalone) and **Radio for your phone or computer** (RNode) install
-   only the selected mode.
+If the T-Deck already runs Ratspeak Handheld, the flasher updates the option you have. Picking a different one erases the T-Deck.
 
-   ![T-Deck Plus firmware package: Messenger and radio, Messenger only, or Radio for your phone or computer](./img/td_firmware.png)
+## 3. Flash it
 
-3. Connect USB. If the flasher cannot connect normally, switch the main power
-   off, hold the trackball button, switch the power on and release the button
-   after a few seconds. The screen may stay black in download mode.
-4. Choose **Select USB device** and select the board's serial port.
-5. Select **Install Ratspeak**. Read the device check and any installation notice.
-   Keep the cable connected and tab open until the flasher reports completion.
-   After writing, the flasher restarts the T-Deck and shows **Finding stamps…**
-   while your browser makes its announce stamp, usually in a few seconds. If the
-   board comes back on a new port, choose **Finish stamps** and pick it again.
+1. Plug in the T-Deck, click **Connect**, and choose its port.
+2. Click **Flash**. Leave the cable in and the tab open.
+3. Wait for the flasher to finish. It restarts the T-Deck and shows **Finding stamps…** for a few seconds. If it shows **Finish stamps**, click it and choose the port again.
 
-   ![Flash complete: 100% written and verified, ready to restart the T-Deck](./img/td_complete.png)
+**The T-Deck isn't listed:** switch it off, hold the trackball button, switch it on, and let go after a few seconds. The screen stays black. Then click **Connect** again.
 
-6. Restart the T-Deck if needed. A Full installation opens the mode launcher;
-   choose Standalone to use the on-device messenger.
+**It asks to erase:** updates keep your data, but a different or unrecognized firmware needs a fresh install. **Cancel** writes nothing.
 
-For a downloaded or locally built image, open the
-[advanced flasher](https://ratspeak.org/flash.html) and use its **Upload** tab.
-Use the complete `tdeck-full.bin`, `tdeck-standalone.bin`, or `tdeck-rnode.bin`.
-The upload action is labelled **Install firmware**. The `tdeck-standalone-launcher.bin` is for
-[bmorcelli's Launcher](/docs/hardware/flashing-firmware#bmorcellis-launcher),
-not this procedure.
+## 4. Check it
 
-## 3. Check the installation
+With **Messenger & radio**, pick **Standalone** at startup to use the messenger. Set your name, timezone, and radio settings, then send a message to someone nearby. **Settings → Identity → Stamps** should say **Ready**.
 
-In Standalone, check the name, timezone and radio settings. **Settings →
-Identity → Stamps** should read **Ready**. Announce and exchange a message with a
-known peer. In RNode mode, connect the host and configure its
-[RNode interface](/docs/networking/lora-and-rnode); the host supplies the radio
-settings.
+As a radio, [add it to Ratspeak Core as an RNode](/docs/networking/lora-and-rnode).
 
-If the board does not start, record the displayed error and chosen image before
-reflashing. See [download mode and recovery](/docs/hardware/flashing-firmware#recovery-download-mode)
-and the [handheld guide](/docs/hardware/handheld-guide).
+More: [Handheld guide](/docs/hardware/handheld-guide) · [Recovery and other install methods](/docs/hardware/flashing-firmware)

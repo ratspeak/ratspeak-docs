@@ -1,11 +1,11 @@
 ---
 sidebar_position: 3
-description: Build Ratspeak Core 1.0.0, Ratspeak 2.0.0, and the standalone rsReticulum 1.6.0 and rsLXMF 1.6.0 tools from source across desktop and mobile.
+description: Build Ratspeak Core 1.0.3, Ratspeak 2.0.3, and the standalone rsReticulum 1.6.2 and rsLXMF 1.6.2 tools from source across desktop and mobile.
 ---
 
 # Building from source
 
-Use this guide to build **Ratspeak Core 1.0.0** and **Ratspeak 2.0.0**, or the standalone **rsReticulum 1.6.0** and **rsLXMF 1.6.0** command-line tools. For ordinary installs, follow [Install & platform setup](../getting-started/install-and-platform-setup.md) and install both apps together on every platform. Desktop installers are strictly separate per app. For iPhone and iPad builds, see the [download page](https://ratspeak.org/download.html#mobile).
+Use this guide to build **Ratspeak Core 1.0.3** and **Ratspeak 2.0.3**, or the standalone **rsReticulum 1.6.2** and **rsLXMF 1.6.2** command-line tools. For ordinary installs, follow [Install & platform setup](../getting-started/install-and-platform-setup.md) and install both apps together on every platform. Desktop installers are strictly separate per app. For iPhone and iPad builds, see the [download page](https://ratspeak.org/download.html#mobile).
 
 ## Six-repository layout
 
@@ -23,12 +23,12 @@ git clone https://github.com/ratspeak/Ratspeak
 
 | Repository | Version | Role |
 |---|---|---|
-| [rsReticulum](https://github.com/ratspeak/rsReticulum) | `1.6.0` | Reticulum networking stack and standalone tools. |
-| [rsLXMF](https://github.com/ratspeak/rsLXMF) | `1.6.0` | LXMF messaging library and `lxmd-rs`. |
+| [rsReticulum](https://github.com/ratspeak/rsReticulum) | `1.6.2` | Reticulum networking stack and standalone tools. |
+| [rsLXMF](https://github.com/ratspeak/rsLXMF) | `1.6.2` | LXMF messaging library and `lxmd-rs`. |
 | [rsLXST](https://github.com/ratspeak/rsLXST) | `0.6.0` | Experimental voice stack (non-commercial license). |
 | [lrgp-rs](https://github.com/ratspeak/lrgp-rs) | `0.4.3` | Turn-based game protocol. |
-| [ratspeak-core](https://github.com/ratspeak/ratspeak-core) | `1.0.0` | Network host (`ratspeakd`), `ratspeakctl`, IPC crates, and Core app. |
-| [Ratspeak](https://github.com/ratspeak/Ratspeak) | `2.0.0` | Desktop and mobile messenger app; depends on `../ratspeak-core/crates/...`. |
+| [ratspeak-core](https://github.com/ratspeak/ratspeak-core) | `1.0.3` | Network host (`ratspeakd`), `ratspeakctl`, IPC crates, and Core app. |
+| [Ratspeak](https://github.com/ratspeak/Ratspeak) | `2.0.3` | Desktop and mobile messenger app; depends on `../ratspeak-core/crates/...`. |
 
 The resulting directory tree is:
 
@@ -50,14 +50,14 @@ Keep all siblings in place even when disabling optional features such as `lxst-v
 
 Each release provides a self-contained source archive with every repository at its pinned commit and vendored crates, plus SHA-256 hashes in `checksums-source.txt`:
 
-- `RatspeakCore-vX.Y.Z-source.tar.gz` (for Ratspeak Core, for example `v1.0.0`)
-- `Ratspeak-vX.Y.Z-source.tar.gz` (for Ratspeak, for example `v2.0.0`)
+- `RatspeakCore-vX.Y.Z-source.tar.gz` (for Ratspeak Core, for example `v1.0.3`)
+- `Ratspeak-vX.Y.Z-source.tar.gz` (for Ratspeak, for example `v2.0.3`)
 
 Verify the hash, extract the archive, and build offline with `--offline --locked`:
 
 ```bash
 sha256sum --strict -c checksums-source.txt
-tar -xzf RatspeakCore-v1.0.0-source.tar.gz
+tar -xzf RatspeakCore-v1.0.3-source.tar.gz
 ```
 
 GitHub's automatic source archive contains only one repository and omits sibling dependencies and vendored crates.
@@ -71,7 +71,7 @@ cd ratspeak-core
 node scripts/release/source-integrity.mjs verify-local
 ```
 
-See `ratspeak-core`'s [source-packaging guide](https://github.com/ratspeak/ratspeak-core/blob/v1.0.0/docs/source-packaging.md) for `checkout-release-source.mjs` and Nix packaging details. Keep every workspace lockfile intact (`ratspeak-core/Cargo.lock`, `ratspeak-core/src-tauri/Cargo.lock`, `ratspeak-core/crates/ratspeak-shell/Cargo.lock`, and every `Cargo.lock` in `Ratspeak`: `src-tauri/`, `android/alerts/`, and the messenger crate under `crates/`).
+See `ratspeak-core`'s [source-packaging guide](https://github.com/ratspeak/ratspeak-core/blob/v1.0.3/docs/source-packaging.md) for `checkout-release-source.mjs` and Nix packaging details. Keep every workspace lockfile intact (`ratspeak-core/Cargo.lock`, `ratspeak-core/src-tauri/Cargo.lock`, `ratspeak-core/crates/ratspeak-shell/Cargo.lock`, and every `Cargo.lock` in `Ratspeak`: `src-tauri/`, `android/alerts/`, and the messenger crate under `crates/`).
 
 ## Common prerequisites
 
@@ -272,10 +272,10 @@ For ordinary iOS installs, use the [download page](https://ratspeak.org/download
 Use a **separate source directory** for the standalone tools:
 
 ```bash
-mkdir reticulum-v1.6.0-source
-cd reticulum-v1.6.0-source
-git clone --branch v1.6.0 https://github.com/ratspeak/rsReticulum.git
-git clone --branch v1.6.0 https://github.com/ratspeak/rsLXMF.git
+mkdir reticulum-v1.6.2-source
+cd reticulum-v1.6.2-source
+git clone --branch v1.6.2 https://github.com/ratspeak/rsReticulum.git
+git clone --branch v1.6.2 https://github.com/ratspeak/rsLXMF.git
 cd rsReticulum
 cargo build --release --locked
 ```
@@ -294,7 +294,7 @@ Choose your configuration and interfaces using [Configuration reference](configu
 
 ## Build rsLXMF \{#build-rslxmf}
 
-In that same standalone source directory, `rsLXMF` depends on the sibling `rsReticulum` 1.6.0 checkout:
+In that same standalone source directory, `rsLXMF` depends on the sibling `rsReticulum` 1.6.2 checkout:
 
 ```bash
 cd ../rsLXMF
@@ -302,7 +302,7 @@ cargo build --release --locked
 ./target/release/lxmd-rs --exampleconfig
 ```
 
-The daemon is `target/release/lxmd-rs`; `lxmd-rs --version` prints `lxmd-rs 1.6.0 (LXMF 1.3.2, Reticulum 1.6.2)`. Configure its LXMF directory and its Reticulum directory separately; see [Infrastructure & Ops](../deployment/infrastructure-and-ops.md). It can attach to a running shared Reticulum instance, or own an in-process runtime. Distinct directories alone do not avoid conflicts over shared-instance names, ports, or radio devices.
+The daemon is `target/release/lxmd-rs`; `lxmd-rs --version` prints `lxmd-rs 1.6.2 (LXMF 1.3.2, Reticulum 1.6.2)`. Configure its LXMF directory and its Reticulum directory separately; see [Infrastructure & Ops](../deployment/infrastructure-and-ops.md). It can attach to a running shared Reticulum instance, or own an in-process runtime. Distinct directories alone do not avoid conflicts over shared-instance names, ports, or radio devices.
 
 ## Mobile and the protocol repos
 

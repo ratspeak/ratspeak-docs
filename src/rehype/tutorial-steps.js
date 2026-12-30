@@ -12,7 +12,7 @@ export default function tutorialSteps() {
       first.value = first.value.slice(m[0].length);
       node.properties.className = [...(node.properties.className || []), 'step'];
       node.children.unshift(
-        {type: 'element', tagName: 'span', properties: {className: ['step-n'], ariaHidden: 'true'}, children: [{type: 'text', value: m[1]}]},
+        {type: 'element', tagName: 'span', properties: {className: ['step-n'], 'data-step': m[1], ariaHidden: 'true'}, children: []},
         {type: 'element', tagName: 'span', properties: {className: ['sr-only']}, children: [{type: 'text', value: `Step ${m[1]}: `}]},
       );
     }

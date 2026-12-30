@@ -1,5 +1,5 @@
 {
-  "label": "Webinstaller flashing",
+  "label": "Web flasher",
   "position": 2,
-  "description": "Use the browser installer for supported RNode boards or Ratspeak Handheld."
+  "description": "Install RNode firmware or Ratspeak Handheld from your browser."
 }

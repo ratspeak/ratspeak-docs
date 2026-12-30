@@ -6,7 +6,9 @@ const sidebars = {
     'welcome',
     {
       type: 'category',
-      label: 'Webinstaller flashing',
+      label: 'Web flasher',
+      description:
+        'Use the browser installer for supported RNode boards or Ratspeak Handheld.',
       collapsed: false,
       items: [
         'webinstaller-flashing/heltec-lora32',
@@ -16,6 +18,8 @@ const sidebars = {
     {
       type: 'category',
       label: 'CLI flashing & source builds',
+      description:
+        'Build Ratspeak Handheld or install upstream RNode with the appropriate tools.',
       collapsed: false,
       items: [
         'flashing-from-source/prerequisites',

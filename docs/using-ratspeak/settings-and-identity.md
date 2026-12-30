@@ -25,7 +25,7 @@ At the bottom of **Settings**, choose **Quit Ratspeak** on desktop (its dialog a
 ## Profile vs. Ratspeak Core Identity
 
 - **Profile** (in Ratspeak, via the desktop sidebar, mobile **Menu**, or **Settings → General**) holds your display name, status, and QR contact card.
-- **Ratspeak Core → Identity** manages your cryptographic identity, switching identities, 12-word recovery phrase, PIN, Auto-lock, YubiKey hardware keys (desktop), and backups. See [Identity, security, and backups](../ratspeak-core/identity.md).
+- **Ratspeak Core → Identity** manages your cryptographic identity, switching identities, 12-word recovery phrase, YubiKey hardware keys (desktop), and backups. See [Identity, security, and backups](../ratspeak-core/identity.md).
 
 ## General
 
@@ -71,6 +71,6 @@ At the bottom of **Settings**, choose **Quit Ratspeak** on desktop (its dialog a
 
 ## Next steps
 
-- Manage recovery phrases, PINs, YubiKeys, and backups in [Identity, security, and backups](../ratspeak-core/identity.md).
+- Manage recovery phrases, the passcode, YubiKeys, and backups in [Identity, security, and backups](../ratspeak-core/identity.md).
 - Manage host preferences, Developer mode, and caches in [Ratspeak Core settings](../ratspeak-core/settings.md).
 - Configure Offline Inbox delivery and stamp protection in [Offline Inbox](offline-inbox.md).

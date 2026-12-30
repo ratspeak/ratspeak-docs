@@ -28,7 +28,7 @@ Attach a suitable LoRa antenna matched to your region's band before powering the
 
 Use `m9-standalone.bin` from [Ratspeak Handheld v2.4.0](https://github.com/ratspeak/ratspeak-handheld/releases/tag/v2.4.0):
 
-- **Browser (recommended):** Select **ThinkNode M9** on the [download page](https://ratspeak.org/download.html), choose **Messenger only** (Standalone), and select **Flash in browser** in Chrome or Edge — or upload `m9-standalone.bin` on the [advanced flasher](https://ratspeak.org/flash.html) **Upload** tab.
+- **Browser (recommended):** Open the [web flasher](https://ratspeak.org/flash.html?device=m9) in Chrome or Edge, click **Connect**, choose the port, then click **Flash**. See [Flashing firmware](flashing-firmware.md#web-flasher).
 - **CLI (`esptool`):** Follow [Flashing firmware](flashing-firmware.md#esptool) at `--baud 115200`.
 
 :::warning[Leave the power switch ON while flashing]

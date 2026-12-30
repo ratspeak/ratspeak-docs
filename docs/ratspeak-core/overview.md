@@ -5,14 +5,14 @@ description: What Ratspeak Core does, how it pairs with Ratspeak, its five secti
 
 # Ratspeak Core overview
 
-**Ratspeak Core** (1.0.0) is the network app and host (`ratspeakd`) that runs beside **Ratspeak** (2.0.0). Install both apps on every computer, phone, or tablet. Source code and releases live at [github.com/ratspeak/ratspeak-core](https://github.com/ratspeak/ratspeak-core).
+**Ratspeak Core** is the network app and host (`ratspeakd`) that runs beside **Ratspeak**. Install both apps on every computer, phone, or tablet. Source code and releases live at [github.com/ratspeak/ratspeak-core](https://github.com/ratspeak/ratspeak-core).
 
 ## How the two apps work together
 
 | App | What it owns |
 |---|---|
-| **Ratspeak Core** (1.0.0) | Your local database, identities, network connections (internet, local Wi-Fi, Bluetooth, and LoRa radios), backups, and hosting (`ratspeakd`). |
-| **Ratspeak** (2.0.0) | The messenger: end-to-end encrypted direct messages (photos, files, and replies), Offline Inbox delivery, Channels, experimental voice calls and voice messages, games (Chess, Tic-Tac-Toe, and Four in a Row), and themes. |
+| **Ratspeak Core** | Your local database, identities, network connections (internet, local Wi-Fi, Bluetooth, and LoRa radios), backups, and hosting (`ratspeakd`). |
+| **Ratspeak** | The messenger: end-to-end encrypted direct messages (photos, files, and replies), Offline Inbox delivery, Channels, experimental voice calls and voice messages, games (Chess, Tic-Tac-Toe, and Four in a Row), and themes. |
 
 You can close Ratspeak while leaving Ratspeak Core running in the background so your device stays connected and reachable.
 
@@ -23,7 +23,7 @@ Ratspeak Core organizes its window into five top-level sections, in this order:
 1. **[Network](./network.md)** — Turn on and manage connections (**Internet**, **Bluetooth Peer**, **Local Network**, and **Radio**), send announces, inspect traffic and active peers, discover servers, and (on iPhone and iPad) manage **Your devices**.
 2. **[Hosting](./hosting.md)** — Run a server (TCP, or Backbone on desktop), a **Channel hub** (desktop only), an **Offline Inbox** (also called a propagation node), and **Phone access** (desktop only). iPhone and iPad can't host servers or an Offline Inbox.
 3. **[Activity](./activity.md)** — View network and service activity.
-4. **[Identity](./identity.md)** — Create, restore, switch, and back up identities; manage 12-word recovery phrases, **PIN** protection, and desktop hardware keys; use **Share address** to share your address as text. (For a QR contact card, open **Profile** in Ratspeak.)
+4. **[Identity](./identity.md)** — Create, restore, switch, and back up identities; manage 12-word recovery phrases and desktop hardware keys; use **Share address** to share your address as text. (For a QR contact card, open **Profile** in Ratspeak.)
 5. **[Settings](./settings.md)** — Configure **Network** options (relaying, discovery, private network, and link MTU discovery), app preferences, and **Developer** options.
 
 ## Where Ratspeak Core runs
@@ -53,7 +53,7 @@ Before copying your desktop profile folder for a manual backup, stop Ratspeak Co
 
 If Ratspeak Core is off, Ratspeak cannot send or receive live traffic.
 
-When your active identity has no **PIN** or hardware-key lock, uses a compatible schema, and has the agreement accepted, you can still open Ratspeak with **Continue anyway** to read saved messages:
+You can still open Ratspeak with **Continue anyway** to read saved messages, unless your identity uses a hardware key:
 
 - Ratspeak displays: `Ratspeak Core is off. Messages you send wait until it’s on.`
 - Messages you send wait with the status `Waiting for Ratspeak Core`.
@@ -66,4 +66,4 @@ Turn Ratspeak Core back on to resume live connections and send queued messages.
 
 - Connect your first interface in [Network](./network.md).
 - Set up servers, a channel hub, an Offline Inbox, or Phone access in [Hosting](./hosting.md).
-- Protect your identity with a **PIN** and make backups in [Identity](./identity.md).
+- Set a [passcode](./identity.md#passcode) and make backups in [Identity](./identity.md).

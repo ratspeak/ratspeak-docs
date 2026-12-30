@@ -40,17 +40,17 @@ The table lists current releases; Ratspeak Core and Ratspeak build on the same p
 
 | Component | Role | Start here |
 |---|---|---|
-| [Ratspeak Core](../ratspeak-core/overview.md) | Network app, host (`ratspeakd`), and `ratspeakctl`; release 1.0.0 | [Install & platform setup](../getting-started/install-and-platform-setup.md) |
-| [Ratspeak](../what-is-ratspeak.mdx) | Messenger app (pairs with Ratspeak Core); release 2.0.0 | [Install & platform setup](../getting-started/install-and-platform-setup.md) |
-| [rsReticulum](../developers/rsreticulum.md) | Rust networking stack and node tools; release 1.6.0 | [Infrastructure & Ops](../deployment/infrastructure-and-ops.md) |
-| [rsLXMF](../developers/rslxmf.md) | Rust messaging library and `lxmd-rs`; release 1.6.0 | [Offline Inbox (`lxmd-rs`)](../deployment/offline-inbox-lxmd.md) |
+| [Ratspeak Core](../ratspeak-core/overview.md) | Network app, host (`ratspeakd`), and `ratspeakctl`; release 1.0.3 | [Install & platform setup](../getting-started/install-and-platform-setup.md) |
+| [Ratspeak](../what-is-ratspeak.mdx) | Messenger app (pairs with Ratspeak Core); release 2.0.3 | [Install & platform setup](../getting-started/install-and-platform-setup.md) |
+| [rsReticulum](../developers/rsreticulum.md) | Rust networking stack and node tools; release 1.6.2 | [Infrastructure & Ops](../deployment/infrastructure-and-ops.md) |
+| [rsLXMF](../developers/rslxmf.md) | Rust messaging library and `lxmd-rs`; release 1.6.2 | [Offline Inbox (`lxmd-rs`)](../deployment/offline-inbox-lxmd.md) |
 | [rsLXST](../developers/rslxst.md) | Experimental voice component; release 0.6.0 | [Voice & calls](../using-ratspeak/voice-and-calls.md) |
 | [Ratspeak Handheld](../hardware/handheld-guide.md) | Beta firmware 2.4.0; supported modes depend on board | [Flashing firmware](../hardware/flashing-firmware.md) |
 | [LRGP](../developers/lrgp.md) | Standalone Rust/Python game protocol; `lrgp-rs` 0.4.3 | [Games](../using-ratspeak/games.md) |
 | [LXMFace](../developers/lxmface.md) | Avatar library for application developers | [Developers overview](../developers/overview.md) |
 | [Ratkey](../developers/ratkey.md) | Experimental hardware identity work and desktop PIV integration | [Identity & backups](../ratspeak-core/identity.md) |
 
-Ratspeak Core 1.0.0 and Ratspeak 2.0.0 use `rsReticulum` 1.6.0, `rsLXMF` 1.6.0, `rsLXST` 0.6.0, and `lrgp-rs` 0.4.3, targeting Reticulum 1.6.2, LXMF 1.3.2, and LXST 0.6.0. Each repository's dependency manifest (`release/dependency-set.json`) selects exact commits; see [Building from source](../reference/building-from-source.md).
+Ratspeak Core 1.0.3 and Ratspeak 2.0.3 use `rsReticulum` 1.6.2, `rsLXMF` 1.6.2, `rsLXST` 0.6.0, and `lrgp-rs` 0.4.3, targeting Reticulum 1.6.2, LXMF 1.3.2, and LXST 0.6.0. Each repository's dependency manifest (`release/dependency-set.json`) selects exact commits; see [Building from source](../reference/building-from-source.md).
 
 ## For users
 

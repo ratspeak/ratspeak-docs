@@ -7,6 +7,8 @@ const sidebars = {
     {
       type: 'category',
       label: 'Getting started',
+      description:
+        'Choose your setup, install Ratspeak and Ratspeak Core, upgrade from 1.x, and send your first message.',
       items: [
         'getting-started/choosing-your-setup',
         'getting-started/install-and-platform-setup',
@@ -17,6 +19,8 @@ const sidebars = {
     {
       type: 'category',
       label: 'Ratspeak Core',
+      description:
+        'Manage your network, hosting, activity, identities, settings, and headless host.',
       items: [
         'ratspeak-core/overview',
         'ratspeak-core/network',
@@ -32,6 +36,8 @@ const sidebars = {
     {
       type: 'category',
       label: 'Using Ratspeak',
+      description:
+        'Day-to-day guides for messaging, Channels, voice, peers, Offline Inbox delivery, settings, and games.',
       items: [
         'using-ratspeak/app-tour',
         'using-ratspeak/messaging-and-contacts',
@@ -47,6 +53,8 @@ const sidebars = {
     {
       type: 'category',
       label: 'Hardware & handhelds',
+      description:
+        'Supported boards, firmware flashing, antennas, and range planning.',
       items: [
         'hardware/rnode-and-supported-boards',
         'hardware/flashing-firmware',
@@ -68,6 +76,8 @@ const sidebars = {
     {
       type: 'category',
       label: 'Networking',
+      description:
+        'Configure LoRa, Bluetooth, serial, IP, and I2P interfaces.',
       items: [
         'networking/interfaces-overview-and-design',
         'networking/shared-instances-and-topologies',
@@ -80,6 +90,8 @@ const sidebars = {
     {
       type: 'category',
       label: 'Running servers',
+      description:
+        'Deployment patterns from friend groups to city-scale meshes.',
       items: [
         'deployment/overview',
         'deployment/infrastructure-and-ops',
@@ -98,6 +110,8 @@ const sidebars = {
     {
       type: 'category',
       label: 'Concepts & protocol',
+      description:
+        'How Reticulum, LXMF, and the Ratspeak ecosystem work under the hood.',
       items: [
         'concepts/ratspeak-ecosystem',
         'concepts/what-is-reticulum',
@@ -113,6 +127,8 @@ const sidebars = {
     {
       type: 'category',
       label: 'Developers',
+      description:
+        'Rust crates, protocol quickstarts, embedded targets, Tauri IPC, and contributing guides.',
       items: [
         'developers/overview',
         'developers/quickstart-reticulum-rust',
@@ -140,6 +156,8 @@ const sidebars = {
     {
       type: 'category',
       label: 'Reference',
+      description:
+        'Configuration reference, IPC API, build instructions, FAQ, and troubleshooting.',
       items: [
         'reference/configuration-reference',
         'reference/lxmd-configuration',

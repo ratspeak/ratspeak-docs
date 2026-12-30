@@ -21,7 +21,7 @@ Attach a suitable LoRa antenna to the Cap LoRa-1262 before powering the radio.
 
 ## Install & modes
 
-Flash via the [download page](https://ratspeak.org/download.html#cardputer) or download from [v2.4.0 releases](https://github.com/ratspeak/ratspeak-handheld/releases/tag/v2.4.0): `cardputer-full.bin` (Standalone + RNode + launcher), `cardputer-standalone.bin`, `cardputer-rnode.bin`, or `cardputer-standalone-launcher.bin` for [bmorcelli's Launcher](flashing-firmware.md#bmorcellis-launcher). Source builds use `DEVICE=cardputer`.
+Use the [web flasher](https://ratspeak.org/flash.html?device=cardputer) or download from [v2.4.0 releases](https://github.com/ratspeak/ratspeak-handheld/releases/tag/v2.4.0): `cardputer-full.bin` (Standalone + RNode + launcher), `cardputer-standalone.bin`, `cardputer-rnode.bin`, or `cardputer-standalone-launcher.bin` for [bmorcelli's Launcher](flashing-firmware.md#bmorcellis-launcher). Source builds use `DEVICE=cardputer`.
 
 :::warning[Back up 8 MB flash and SD card first]
 Compatible web updates preserve data; a factory `esptool` flash wipes internal storage (8 MB = `8,388,608` bytes). See [Flashing firmware](flashing-firmware.md) for backup and download-mode steps.

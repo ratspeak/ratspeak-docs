@@ -18,7 +18,7 @@ import Head from '@docusaurus/Head';
           name: 'What is Ratspeak?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Ratspeak is a desktop and mobile messaging app built on Reticulum and LXMF in Rust (Ratspeak 2.0.0 running with Ratspeak Core 1.0.0). Private messages travel over internet, LAN, Bluetooth, or LoRa radio without a phone number or central account. The app also includes hub-hosted Channels, voice messages, experimental voice calls, and turn-based games.',
+            text: 'Ratspeak is a desktop and mobile messaging app built on Reticulum and LXMF in Rust. It runs with its network app, Ratspeak Core. Private messages travel over internet, LAN, Bluetooth, or LoRa radio without a phone number or central account. The app also includes hub-hosted Channels, voice messages, experimental voice calls, and turn-based games.',
           },
         },
         {
@@ -26,7 +26,7 @@ import Head from '@docusaurus/Head';
           name: 'What is Ratspeak Core?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Ratspeak Core is the network service and companion app that runs Reticulum and LXMF on your device. It manages identities, PIN lock, network connections and radios, live Activity, and optional Hosting (Servers, Channel hub, Offline Inbox, and Phone access), and stays running when you close Ratspeak so messages continue to arrive.',
+            text: 'Ratspeak Core is the network service and companion app that runs Reticulum and LXMF on your device. It manages identities, the passcode, network connections and radios, live Activity, and optional Hosting (Servers, Channel hub, Offline Inbox, and Phone access), and stays running when you close Ratspeak so messages continue to arrive.',
           },
         },
         {
@@ -170,7 +170,7 @@ import Head from '@docusaurus/Head';
           name: 'How do I get the mobile apps?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Install both Ratspeak Core and Ratspeak from ratspeak.org/download.html#mobile: iPhone and iPad apps install from the App Store (iOS 17.0+ for Ratspeak Core, iOS 15.0+ for Ratspeak), and Android APKs (Android 9+ / API 28) can be downloaded from ratspeak.org/download.html#mobile or GitHub releases.',
+            text: 'Install both Ratspeak Core and Ratspeak from ratspeak.org/download.html#mobile: iPhone and iPad apps install from TestFlight (iOS 17.0+ for Ratspeak Core, iOS 15.0+ for Ratspeak), and Android apps (Android 9+) install from Google Play or as APKs.',
           },
         },
         {
@@ -194,7 +194,7 @@ import Head from '@docusaurus/Head';
           name: 'Where can I get help?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Start with Troubleshooting in the docs or ratspeak.org/support.html. Include your Ratspeak Core and Ratspeak versions, OS, and reproduction steps, and never share recovery phrases, private keys, PINs, or RPC control keys.',
+            text: 'Start with Troubleshooting in the docs or ratspeak.org/support.html. Include your Ratspeak Core and Ratspeak versions, OS, and reproduction steps, and never share recovery phrases, private keys, passcodes, or RPC control keys.',
           },
         },
       ],
@@ -205,10 +205,10 @@ import Head from '@docusaurus/Head';
 ## Basics
 
 ### What is Ratspeak?
-Ratspeak is a desktop and mobile messaging app built on Reticulum and LXMF in Rust (current release: **Ratspeak 2.0.0**, running with **Ratspeak Core 1.0.0**). Private messages travel over internet, LAN, Bluetooth, or LoRa radio without a phone number or central account. The app also includes hub-hosted Channels, voice messages, experimental voice calls, and turn-based games.
+Ratspeak is a desktop and mobile messaging app built on Reticulum and LXMF in Rust. It runs with its network app, **Ratspeak Core**. Private messages travel over internet, LAN, Bluetooth, or LoRa radio without a phone number or central account. The app also includes hub-hosted Channels, voice messages, experimental voice calls, and turn-based games.
 
 ### What is Ratspeak Core?
-Ratspeak Core is the network service and companion app that runs Reticulum and LXMF on your device. It manages your identities, PIN lock, network connections and radios, live **Activity**, and optional **Hosting** (Servers, Channel hub, Offline Inbox, and Phone access). It stays running when you close Ratspeak so messages continue to arrive. See [Ratspeak Core overview](../ratspeak-core/overview.md).
+Ratspeak Core is the network service and companion app that runs Reticulum and LXMF on your device. It manages your identities, the passcode, network connections and radios, live **Activity**, and optional **Hosting** (Servers, Channel hub, Offline Inbox, and Phone access). It stays running when you close Ratspeak so messages continue to arrive. See [Ratspeak Core overview](../ratspeak-core/overview.md).
 
 ### Do I need both apps?
 Yes. Install both **Ratspeak Core** and **Ratspeak** on every platform (desktop and mobile). **Ratspeak Core** handles the network, radios, hosting, and identities; **Ratspeak** is the messaging app for chats, Channels, voice calls, and games. See [Install and platform setup](../getting-started/install-and-platform-setup.md).
@@ -290,8 +290,8 @@ Yes — experimental one-to-one live calls over `rsLXST` work over any live Reti
 
 ### How do I get the mobile apps?
 Install both **Ratspeak Core** and **Ratspeak** from the [mobile downloads page](https://ratspeak.org/download.html#mobile):
-- **iPhone and iPad:** Install both from the App Store. **Ratspeak Core** requires iOS 17.0+ and **Ratspeak** iOS 15.0+.
-- **Android:** Download both APKs (Android 9+ / API 28) from [ratspeak.org/download.html#mobile](https://ratspeak.org/download.html#mobile) or GitHub releases ([Ratspeak Core](https://github.com/ratspeak/ratspeak-core/releases) and [Ratspeak](https://github.com/ratspeak/Ratspeak/releases)).
+- **iPhone and iPad:** Install both from TestFlight. **Ratspeak Core** requires iOS 17.0+ and **Ratspeak** iOS 15.0+.
+- **Android:** Install both from Google Play, linked from [ratspeak.org/download.html#mobile](https://ratspeak.org/download.html#mobile), or as APKs from GitHub releases ([Ratspeak Core](https://github.com/ratspeak/ratspeak-core/releases) and [Ratspeak](https://github.com/ratspeak/Ratspeak/releases)).
 
 ### Is my YubiKey or Nitrokey supported?
 Experimental desktop hardware-key identities in **Ratspeak Core** target **YubiKey 5-class PIV tokens**. Do not assume other PIV tokens are supported; mobile uses software identities.
@@ -304,4 +304,4 @@ Experimental desktop hardware-key identities in **Ratspeak Core** target **YubiK
 Yes — **Ratspeak**, **Ratspeak Core**, `rsReticulum`, `rsLXMF`, and `ratspeak-handheld` are published under the **Reticulum License** (free to use, modify, distribute, and sell with three conditions: no harm-built systems, no AI/LLM training, and keeping notices). Two components have separate non-commercial terms: `rsLXST` (voice) is under Mark Qvist's separate non-commercial LXST license, and the **Ratspeak Core** phone-access bridge (`crates/ratspeak-bridge` and `crates/ratspeak-bridge-runtime`) is under the **PolyForm Noncommercial License 1.0.0** (for commercial use, contact `mail@ratspeak.org`). See [Licenses](licenses.md) for the complete component table.
 
 ### Where can I get help?
-Start with [Troubleshooting](troubleshooting.md) or the [support page](https://ratspeak.org/support.html). Include your **Ratspeak Core** and **Ratspeak** versions, OS, and reproduction steps — never share recovery phrases, private keys, PINs, or RPC control keys.
+Start with [Troubleshooting](troubleshooting.md) or the [support page](https://ratspeak.org/support.html). Include your **Ratspeak Core** and **Ratspeak** versions, OS, and reproduction steps — never share recovery phrases, private keys, passcodes, or RPC control keys.

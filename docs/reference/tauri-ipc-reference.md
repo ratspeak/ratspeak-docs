@@ -6,11 +6,11 @@ description: Host IPC contract for Ratspeak Core (ratspeak-api 1.1, ratspeak-ipc
 
 # Host IPC reference
 
-This is a contributor reference for the local IPC contract between **Ratspeak Core's host** (`ratspeakd`, version `1.0.0`) and its clients: the **Ratspeak Core** app, **Ratspeak** (`2.0.0`), and **`ratspeakctl`**. It is a local per-profile socket protocol, not a remote API or a localhost HTTP server.
+This is a contributor reference for the local IPC contract between **Ratspeak Core's host** (`ratspeakd`, version `1.0.3`) and its clients: the **Ratspeak Core** app, **Ratspeak** (`2.0.3`), and **`ratspeakctl`**. It is a local per-profile socket protocol, not a remote API or a localhost HTTP server.
 
 Authoritative sources:
 
-- [Host protocol specification (`docs/host-protocol.md`)](https://github.com/ratspeak/ratspeak-core/blob/v1.0.0/docs/host-protocol.md) — wire framing, handshake, endpoints, client kinds, and lifecycle rules.
+- [Host protocol specification (`docs/host-protocol.md`)](https://github.com/ratspeak/ratspeak-core/blob/v1.0.3/docs/host-protocol.md) — wire framing, handshake, endpoints, client kinds, and lifecycle rules.
 - [`crates/ratspeak-api`](https://github.com/ratspeak/ratspeak-core/tree/main/crates/ratspeak-api) and `api/wire-contract.json` in `ratspeak-core` — Rust types and JSON Schema for every command's arguments, reply, and event payload.
 - `ratspeakctl` — live contract inspection directly from the host (`ratspeakctl commands`, `ratspeakctl help <command>`, `ratspeakctl events`).
 
@@ -60,7 +60,7 @@ Every frame starts with a 4-byte big-endian body length (maximum 4 MiB), followe
 | `2` | Binary reply: big-endian `u64` call ID followed by raw bytes. |
 | `3` | Stream frame (protocol `1.1`, either direction): big-endian `u32` stream ID followed by raw bytes (used for audio-device streaming on Android). |
 
-Key message rules (see [`docs/host-protocol.md`](https://github.com/ratspeak/ratspeak-core/blob/v1.0.0/docs/host-protocol.md) for full JSON shapes):
+Key message rules (see [`docs/host-protocol.md`](https://github.com/ratspeak/ratspeak-core/blob/v1.0.3/docs/host-protocol.md) for full JSON shapes):
 
 - **Handshake:** The client sends `hello` with its supported `protocol` version, `app_version`, `client` kind, and `api` range (`min` and `max`). The host replies with `welcome` (including `epoch`, `igen`, `rgen`, `host_version`, and active/locked `identity`) or `rejected`.
 - **Calls:** Each call supplies a client-chosen `id`, the command `name`, `payload` (camelCase keys matching the contract), and the latest `igen` (identity session generation). Replies may arrive out of order. A call carrying an old `igen` returns `conflict` and changes nothing.
@@ -133,10 +133,10 @@ Errors carry a machine-readable `code` and a human-readable `message`. Always ma
 | `unknown_command` | The host does not recognize this command name (for example, an older host). |
 | `conflict` | The identity session ended or is switching; reload state and retry with the new `igen`. |
 | `not_ready` | The host is still starting. |
-| `locked` | The active identity is locked behind its PIN or hardware key. |
+| `locked` | Ratspeak is locked by its passcode, or the active identity by its hardware key. |
 | `core_off` | Ratspeak Core is off and the requested action requires the full host (API `1.1`). |
 | `bad_request` | Invalid arguments or preconditions. |
-| `unauthorized` | Missing or wrong PIN. From three tries left on a software identity vault, the error includes `tries_left`; ten consecutive wrong PINs across restarts erase the identity and return `identity_erased`. |
+| `unauthorized` | Wrong passcode or PIN. After several in a row, counted across restarts, each next try has a longer wait. Nothing is erased. |
 | `forbidden` | This client kind is not permitted to run the command or receive the secret. |
 | `not_found` | Referenced entity does not exist. |
 | `internal_error` | Unexpected host failure. |
@@ -149,4 +149,4 @@ Individual commands may return additional domain-specific codes, such as `databa
 - **Track `igen`.** Pass the newest `igen` on every call and discard stale async responses after an identity switch.
 - **Report visibility.** Sending `set_visibility` controls host polling cadence (15 seconds with no visible window; 2.5 seconds when a client window is visible) and gates periodic events such as `stats_update` and `path_index_delta`.
 - **Profile state files.** Alongside `.ratspeak-host.lock` and `.ratspeak-host.owner`, the host may write `.ratspeak-host.off` (when stopped intentionally) and `.ratspeak-host.failure` (`newer_schema`, `legacy_profile`, `no_space`, or `adoption_failed`).
-- **Audio streaming and offline host.** See [`docs/host-protocol.md`](https://github.com/ratspeak/ratspeak-core/blob/v1.0.0/docs/host-protocol.md) for the Android `audio_*` stream protocol (48 kHz mono 16-bit PCM, 20 ms frames) and the read/queue-only offline host mode (`ratspeakd --offline`) used while Ratspeak Core is off.
+- **Audio streaming and offline host.** See [`docs/host-protocol.md`](https://github.com/ratspeak/ratspeak-core/blob/v1.0.3/docs/host-protocol.md) for the Android `audio_*` stream protocol (48 kHz mono 16-bit PCM, 20 ms frames) and the read/queue-only offline host mode (`ratspeakd --offline`) used while Ratspeak Core is off.

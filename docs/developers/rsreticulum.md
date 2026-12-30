@@ -9,7 +9,7 @@ description: Pure-Rust Reticulum network stack with standalone node tools (rnsd-
 
 rsReticulum is the Rust implementation of the Reticulum network stack. Use its standalone tools to operate a node, or embed its libraries in a Rust application. It does not need a Python runtime to carry traffic.
 
-The current release is [**1.6.0**](https://github.com/ratspeak/rsReticulum/releases/tag/v1.6.0), which follows Python Reticulum **1.6.2**. Every tool's `--version` names both, for example `rnsd-rs 1.6.0 (Reticulum 1.6.2)`. See the [changelog](https://github.com/ratspeak/rsReticulum/blob/main/CHANGELOG.md) for each release. The project remains experimental; wire compatibility does not mean every interface, tool, or public Rust item has identical support across implementations.
+The current release is [**1.6.2**](https://github.com/ratspeak/rsReticulum/releases/tag/v1.6.2), which follows Python Reticulum **1.6.2**. Every tool's `--version` names both, for example `rnsd-rs 1.6.2 (Reticulum 1.6.2)`. See the [changelog](https://github.com/ratspeak/rsReticulum/blob/main/CHANGELOG.md) for each release. The project remains experimental; wire compatibility does not mean every interface, tool, or public Rust item has identical support across implementations.
 
 ## For node operators
 
@@ -60,15 +60,15 @@ rnid-rs -i ./identity -H lxmf.delivery
 rnid-rs -i ./identity -w ./identity.pub
 ```
 
-`-w` writes public data unless private export is explicitly requested with `-X`. Use a new output path or review the file before choosing an overwrite option. The [tool reference](https://github.com/ratspeak/rsReticulum/blob/v1.6.0/README.md#tool-usage) covers generation, public/private import, `.rsg` signatures, and file encryption.
+`-w` writes public data unless private export is explicitly requested with `-X`. Use a new output path or review the file before choosing an overwrite option. The [tool reference](https://github.com/ratspeak/rsReticulum/blob/v1.6.2/README.md#tool-usage) covers generation, public/private import, `.rsg` signatures, and file encryption.
 
 ## For Rust application developers
 
-Start with **`rns_runtime::prelude`** and the [API guide](https://github.com/ratspeak/rsReticulum/blob/v1.6.0/api/README.md). The [runtime examples](https://github.com/ratspeak/rsReticulum/tree/v1.6.0/crates/rns-runtime/examples) show complete startup, destination, announce, packet-proof, Link, Channel, and Resource flows. An application can receive a Resource of any size straight to a file with `DestinationHandle::receive_resource_files` or `LinkSessionResourceOffer::accept_to_file`.
+Start with **`rns_runtime::prelude`** and the [API guide](https://github.com/ratspeak/rsReticulum/blob/v1.6.2/api/README.md). The [runtime examples](https://github.com/ratspeak/rsReticulum/tree/v1.6.2/crates/rns-runtime/examples) show complete startup, destination, announce, packet-proof, Link, Channel, and Resource flows. An application can receive a Resource of any size straight to a file with `DestinationHandle::receive_resource_files` or `LinkSessionResourceOffer::accept_to_file`.
 
 The workspace separates cryptography, wire format, identities, transport, links, protocol transfers, carrier interfaces, and runtime ownership into `rns-*` crates. `rns-runtime` is the usual entry point for a host application; lower layers are available when you need a narrower boundary. MCU work uses the separate Lite ports and their toolchains.
 
-The application prelude does not make every actor, RPC, transport table, or concrete driver a stable API. Breaking changes are listed in the [1.6 migration guide](https://github.com/ratspeak/rsReticulum/blob/v1.6.0/api/migrations/1.6.md); use the `~1.6.0` dependency line or an immutable source commit. An interface that fails to start stops start-up, as in Python Reticulum; an embedder can keep going with `InitOptions::keep_starting_after_interface_failure`.
+The application prelude does not make every actor, RPC, transport table, or concrete driver a stable API. Breaking changes are listed in the [1.6 migration guide](https://github.com/ratspeak/rsReticulum/blob/v1.6.2/api/migrations/1.6.md); use the `~1.6.0` dependency line or an immutable source commit. An interface that fails to start stops start-up, as in Python Reticulum; an embedder can keep going with `InitOptions::keep_starting_after_interface_failure`.
 
 An embedder that must accept unstamped traffic sets its own `StampPolicy` (`rns_transport::stamps`) and `LinkStampPolicy` (`rns_link::stamp`). `ReticulumHandle::subscribe_stamp_events` reports stamp work as it happens: destination, link-request, and path-request stamps started, finished, cancelled, or timed out, and announces held until their stamp is ready.
 
@@ -84,4 +84,4 @@ See [Network interfaces](../networking/interfaces-overview-and-design.md) for se
 
 ## Build and license
 
-The host workspace requires **Rust 1.89+**. The default build compiles a bundled SQLite for the stores in `storage/`, so it also needs a C compiler. Build 1.6.0 from its tag using the [source instructions](../reference/building-from-source.md#build-rsreticulum); the binaries use `*-rs` names. The source is under the [Reticulum License](https://github.com/ratspeak/rsReticulum/blob/main/LICENSE), the license of the reference implementation it is ported from; see [Licenses](../reference/licenses.md). Use the repository API guide and local tests when changing an integration; wire compatibility and platform behavior still need their own verification.
+The host workspace requires **Rust 1.89+**. The default build compiles a bundled SQLite for the stores in `storage/`, so it also needs a C compiler. Build 1.6.2 from its tag using the [source instructions](../reference/building-from-source.md#build-rsreticulum); the binaries use `*-rs` names. The source is under the [Reticulum License](https://github.com/ratspeak/rsReticulum/blob/main/LICENSE), the license of the reference implementation it is ported from; see [Licenses](../reference/licenses.md). Use the repository API guide and local tests when changing an integration; wire compatibility and platform behavior still need their own verification.

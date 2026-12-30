@@ -1,5 +1,5 @@
-// Reflects the current docs shell onto an attribute on <html>, so the custom
-// HTML navbar highlights the matching link via CSS across SPA navigations.
+// Reflects the current docs shell onto an attribute on <html>, syncs sticky
+// navbar scrolled state, and keeps <meta name="theme-color"> aligned with data-theme.
 
 import ExecutionEnvironment from '@docusaurus/ExecutionEnvironment';
 
@@ -9,6 +9,9 @@ function sectionFor(pathname) {
   }
   if (pathname === '/docs' || pathname.startsWith('/docs/')) {
     return 'docs';
+  }
+  if (pathname === '/search' || pathname.startsWith('/search/')) {
+    return 'search';
   }
   if (pathname === '/') {
     return 'hub';
@@ -25,10 +28,53 @@ function updateSection(pathname) {
   }
 }
 
-export function onRouteDidUpdate({ location }) {
+let cachedNavbar = null;
+let lastScrolled = null;
+let scrollRaf = 0;
+
+function syncScrolled() {
+  if (!cachedNavbar || !cachedNavbar.isConnected) {
+    cachedNavbar = document.querySelector('.navbar');
+    lastScrolled = null;
+  }
+  if (!cachedNavbar) return;
+  const scrolled = window.scrollY > 8;
+  if (scrolled !== lastScrolled) {
+    cachedNavbar.classList.toggle('navbar--scrolled', scrolled);
+    lastScrolled = scrolled;
+  }
+}
+
+function onScroll() {
+  if (scrollRaf) return;
+  scrollRaf = window.requestAnimationFrame(() => {
+    scrollRaf = 0;
+    syncScrolled();
+  });
+}
+
+function syncThemeColor() {
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (!meta) return;
+  const theme = document.documentElement.getAttribute('data-theme');
+  meta.setAttribute('content', theme === 'light' ? '#fbfcff' : '#111b2e');
+}
+
+export function onRouteDidUpdate({location}) {
   updateSection(location.pathname);
+  syncScrolled();
 }
 
 if (ExecutionEnvironment.canUseDOM) {
   updateSection(window.location.pathname);
+  syncScrolled();
+  syncThemeColor();
+
+  window.addEventListener('scroll', onScroll, {passive: true});
+
+  const observer = new MutationObserver(syncThemeColor);
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme'],
+  });
 }

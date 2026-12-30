@@ -72,16 +72,10 @@ Do not substitute an intermediate application binary from the build directory.
 if it holds an identity, messages or settings you need to keep. Copy the SD card
 as well; it does not contain the complete internal backup.
 
-1. Open the [Ratspeak advanced flasher](https://ratspeak.org/flash.html) in
-   Chrome or Edge on a computer.
-2. On the **Upload** tab, choose `dist/tdeck-full.bin`, or the complete
-   single-mode image you built.
-3. With the T-Deck's main power off, connect USB. Hold the trackball button,
-   switch power on, then release the button after a few seconds.
-4. Choose **Select USB device**, select the board's port, then **Install firmware**.
-   Read the installation notice. Cancel if it calls for erasing data you have
-   not backed up. Keep USB connected until the operation finishes.
-5. Restart the handheld. A Full image opens the mode launcher; choose Standalone.
+1. Open the [**Custom** tab of the web flasher](https://ratspeak.org/flash.html#custom) in Chrome or Edge on a computer, and add `dist/tdeck-full.bin` or the single-mode image you built.
+2. Plug in the T-Deck, click **Connect**, and choose its port. If it isn't listed, switch it off, hold the trackball button, switch it on, and let go after a few seconds.
+3. Click **Flash**. If it asks to erase, cancel unless you have a backup. Leave the cable in until it finishes.
+4. Restart the T-Deck. With the Full image, choose **Standalone** at startup to use the messenger.
 
 For a deliberate factory installation from the terminal, use the
 [esptool procedure](/docs/hardware/flashing-firmware#esptool) with your complete

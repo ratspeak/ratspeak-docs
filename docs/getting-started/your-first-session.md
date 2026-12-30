@@ -26,7 +26,7 @@ Ratspeak Core stays running in the macOS menu bar or the Windows and Linux syste
 :::warning[Protect your recovery phrase]
 Anyone with your 12-word recovery phrase can restore and use your identity. Your LXMF address is safe to share; the phrase is not. A display name is public and is not unique, so confirm someone's address rather than relying on their name alone.
 
-The recovery phrase restores **your identity only** — not your message history, contacts, or settings. To add a **PIN** or export a backup, see [Identity and backups](../ratspeak-core/identity.md).
+The recovery phrase restores **your identity only** — not your message history, contacts, or settings. To set a passcode or export a backup, see [Identity and backups](../ratspeak-core/identity.md).
 :::
 
 ## First run on a phone or tablet
@@ -74,7 +74,7 @@ You can turn on more than one connection at a time.
 **Delivered** confirms receipt by the destination. A message marked **In the Offline Inbox** has been accepted by an Offline Inbox (also called a propagation node) for later pickup; it is not confirmation that the recipient has read or received it yet. See [delivery states](../using-ratspeak/messaging-and-contacts.md#delivery-states) for details.
 
 :::note[Keep Ratspeak Core running]
-If Ratspeak Core is off and your active identity is not locked with a **PIN** or hardware key, you can still open Ratspeak with **Continue anyway** to read saved messages. New messages show `Waiting for Ratspeak Core` until you turn it back on. See [Ratspeak Core overview](../ratspeak-core/overview.md).
+If Ratspeak Core is off, you can still open Ratspeak with **Continue anyway** to read saved messages, unless your identity uses a hardware key. New messages show `Waiting for Ratspeak Core` until you turn it back on. See [Ratspeak Core overview](../ratspeak-core/overview.md).
 :::
 
 If delivery fails, keep the message and check your connection in Ratspeak Core before retrying. Creating a new identity does not fix a connection problem.
@@ -88,4 +88,4 @@ Open your peer's details in **Ratspeak** and add them to **Contacts**. Saved con
 - Learn the five sections of Ratspeak Core in [Ratspeak Core overview](../ratspeak-core/overview.md).
 - Configure connections, discovery, and radios in [Network](../ratspeak-core/network.md).
 - Read [Messaging and contacts](../using-ratspeak/messaging-and-contacts.md) for attachments, delivery modes, and contacts.
-- Set a **PIN** and back up your profile in [Identity and backups](../ratspeak-core/identity.md).
+- Set a passcode and back up your profile in [Identity and backups](../ratspeak-core/identity.md).

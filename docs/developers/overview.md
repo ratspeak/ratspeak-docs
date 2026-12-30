@@ -18,8 +18,8 @@ The Ratspeak ecosystem is organized as independent Rust workspaces (edition 2024
 | [`lxmface`](lxmface.md) | Deterministic SVG identicons from LXMF hashes (Rust & JS) | `1.85+` | Crate root | MIT |
 | `rsReticulumLite` / `rsLXMFLite` | `no_std`, zero-allocation MCU protocol ports (`rns-lite-core`, `lxmf-lite-core`) | `1.87+` | `MicroNode` / `SmallNode` / `LiteNode` | Reticulum License |
 | `ratspeak-handheld` | Unified ESP32-S3 firmware + Rust→C staticlib FFI (`libratspeak_protocol.a`) | Pinned Xtensa / ESP32 | `protocol/include/ratspeak_protocol.h` | Reticulum License (+ LXST / GPLv3) |
-| [`ratspeak-core`](https://github.com/ratspeak/ratspeak-core) (`1.0.0`) | Network host (`ratspeakd`), CLI (`ratspeakctl`), API/IPC crates, and desktop/mobile Core app (14 workspace members plus `ratspeak-shell` and `src-tauri`) | `1.90+` (release `1.96.0`) | `ratspeak-api`, `ratspeak-ipc-client`, or `ratspeakctl` | Reticulum License (+ LXST; PolyForm Noncommercial 1.0.0 for bridge crates) |
-| [`Ratspeak`](https://github.com/ratspeak/Ratspeak) (`2.0.0`) | Desktop & mobile Tauri 2 messenger app (client of `ratspeak-core`) | `1.90+` (release `1.96.0`) | Connects to `ratspeak-core` over host IPC | Reticulum License (see [Licenses](../reference/licenses.md)) |
+| [`ratspeak-core`](https://github.com/ratspeak/ratspeak-core) (`1.0.3`) | Network host (`ratspeakd`), CLI (`ratspeakctl`), API/IPC crates, and desktop/mobile Core app (14 workspace members plus `ratspeak-shell` and `src-tauri`) | `1.90+` (release `1.96.0`) | `ratspeak-api`, `ratspeak-ipc-client`, or `ratspeakctl` | Reticulum License (+ LXST; PolyForm Noncommercial 1.0.0 for bridge crates) |
+| [`Ratspeak`](https://github.com/ratspeak/Ratspeak) (`2.0.3`) | Desktop & mobile Tauri 2 messenger app (client of `ratspeak-core`) | `1.90+` (release `1.96.0`) | Connects to `ratspeak-core` over host IPC | Reticulum License (see [Licenses](../reference/licenses.md)) |
 
 ## Crate stability tiers (`api/stability.json`)
 
@@ -35,22 +35,21 @@ Each host Rust repository tracks its public API snapshots and per-crate stabilit
 
 ## Depending on Ratspeak crates
 
-Protocol crates are distributed from Git rather than crates.io. Choose either **tagged Git dependencies** (for standalone external projects) or **sibling path dependencies** (when hacking across multiple repos locally).
+Protocol crates are distributed from Git rather than crates.io. `rsReticulum` and `lrgp-rs` work as **tagged Git dependencies**. `rsLXMF` needs `rsReticulum` in the folder beside it, so use **sibling path dependencies** for it.
 
 ### Option A: Pin release tags in `Cargo.toml`
 
-Pin a matching minor line so `rsReticulum` and `rsLXMF` share the same wire/storage contract (check each repo's [releases](https://github.com/ratspeak) for the latest patch tag, e.g. `v1.6.0`):
+For projects that don't use `rsLXMF`. Check each repo's [releases](https://github.com/ratspeak) for the latest tag:
 
 ```toml
 [dependencies]
-rns-runtime = { git = "https://github.com/ratspeak/rsReticulum.git", tag = "v1.6.0" }
-lxmf-core   = { git = "https://github.com/ratspeak/rsLXMF.git", tag = "v1.6.0" }
+rns-runtime = { git = "https://github.com/ratspeak/rsReticulum.git", tag = "v1.6.2" }
 lrgp        = { git = "https://github.com/ratspeak/lrgp-rs.git", tag = "v0.4.3" }
 ```
 
 ### Option B: Local sibling path dependencies
 
-The workspaces use relative sibling paths (`../rsReticulum/crates/...`) when checked out side-by-side:
+Clone the repositories side by side, with `rsReticulum` and `rsLXMF` on the same release:
 
 ```toml
 [dependencies]
@@ -59,7 +58,7 @@ lxmf-core   = { path = "../rsLXMF/crates/lxmf-core" }
 lrgp        = { path = "../lrgp-rs" }
 ```
 
-When rebuilding `ratspeak-core` (`1.0.0`) or `Ratspeak` (`2.0.0`), assemble the six-repository sibling layout using the offline source archives or `release/dependency-set.json` as shown in [Building from source](../reference/building-from-source.md).
+When rebuilding `ratspeak-core` (`1.0.3`) or `Ratspeak` (`2.0.3`), assemble the six-repository sibling layout using the offline source archives or `release/dependency-set.json` as shown in [Building from source](../reference/building-from-source.md).
 
 ## Generating local rustdoc & running API checks
 

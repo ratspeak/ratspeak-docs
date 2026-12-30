@@ -5,7 +5,7 @@ description: Two-app workspace layout for ratspeak-core and Ratspeak, 14-crate c
 
 # App architecture and contributing
 
-Ratspeak runs as two paired applications over local IPC, built from six sibling repositories (the two app repos plus four protocol repos). **`ratspeak-core` (1.0.0)** provides the network host (`ratspeakd`), the `ratspeakctl` CLI, the IPC/API crates, and the Ratspeak Core app. **`Ratspeak` (2.0.0)** provides the messenger app, depending on `../ratspeak-core/crates/...` and connecting to the running host.
+Ratspeak runs as two paired applications over local IPC, built from six sibling repositories (the two app repos plus four protocol repos). **`ratspeak-core` (1.0.3)** provides the network host (`ratspeakd`), the `ratspeakctl` CLI, the IPC/API crates, and the Ratspeak Core app. **`Ratspeak` (2.0.3)** provides the messenger app, depending on `../ratspeak-core/crates/...` and connecting to the running host.
 
 Both app repositories target Rust MSRV **1.90.0** (release toolchain **1.96.0**), use Tauri 2 for desktop and mobile shells, and ship vanilla HTML/CSS/JS frontends (`dashboard/`) with no bundler or `npm install`.
 
@@ -73,7 +73,7 @@ Non-Cargo directories:
 - **`dashboard/`**: vanilla HTML/CSS/JS frontend (no bundler or `npm install`). Modular CSS files concatenate into `dashboard/static/style.css` via `bash dashboard/build-css.sh`.
 - **`android/`** and **`ios/`**: native mobile packaging and build scripts (`android/build-network-apk.sh`, `ios/build-device.sh`).
 
-### `Ratspeak` repository (2.0.0)
+### `Ratspeak` repository (2.0.3)
 
 `Ratspeak` is a Tauri 2 desktop and mobile messenger repository that depends on `../ratspeak-core/crates/...` and renders its own messenger `dashboard/` frontend. It runs no independent network stack on normal installs; instead, it connects to Ratspeak Core's host over IPC.
 
@@ -85,7 +85,7 @@ Non-Cargo directories:
 4. Both **Ratspeak Core** (`network_app`) and **Ratspeak** (`messenger`) connect through `ratspeak-shell`'s `HostLink`. Their WebViews load `dashboard/index.html` over Tauri's asset protocol and forward host commands through `host_call` — there is no embedded localhost HTTP server for IPC.
 5. `ratspeak-api` is versioned `1.x` (currently `1.1`). Changes within `1.x` are additive, and a host accepts clients on its own minor version and `N-1`. Mismatched clients receive a rejection stating which app to update.
 
-See [Host IPC reference](../reference/tauri-ipc-reference.md) and the wire specification in [`docs/host-protocol.md`](https://github.com/ratspeak/ratspeak-core/blob/v1.0.0/docs/host-protocol.md).
+See [Host IPC reference](../reference/tauri-ipc-reference.md) and the wire specification in [`docs/host-protocol.md`](https://github.com/ratspeak/ratspeak-core/blob/v1.0.3/docs/host-protocol.md).
 
 ## 4. SQLite lock and migration contract
 
@@ -93,7 +93,7 @@ Contributors changing storage or host lifecycle code must preserve three invaria
 
 - **Single-instance profile lock (`.ratspeak-host.lock`):** One host holds the lock per data root, paired with `.ratspeak-host.owner` (`{app, version, pid, phase}`). A second host refuses to open a locked profile so two writers never touch the same database.
 - **WAL mode and `r2d2` pooling:** `ratspeak.db` runs in SQLite WAL mode (`ratspeak.db-wal` and `ratspeak.db-shm`). Keep blocking SQLite calls on dedicated worker threads rather than Tokio executor threads. Never delete `-wal` files from under a profile.
-- **Sequential, one-way migrations (`SCHEMA_VERSION`):** `SCHEMA_VERSION` in `ratspeak-db/src/db.rs` is **`100`** in Ratspeak Core 1.0.0. Profiles below schema `100` (from Ratspeak 1.x) are adopted once: Ratspeak Core does it at first start, and a headless host does it with `ratspeakd --adopt`. Adoption verifies free space and writes a backup copy under `.ratspeak/backups/before-2/` (kept for seven days) before updating in one transaction. Opening a profile with a newer schema fails closed with `newer_schema` in `.ratspeak-host.failure`.
+- **Sequential, one-way migrations (`SCHEMA_VERSION`):** `SCHEMA_VERSION` in `ratspeak-db/src/db.rs` is **`100`** in Ratspeak Core 1.0.3. Profiles below schema `100` (from Ratspeak 1.x) are adopted once: Ratspeak Core does it at first start, and a headless host does it with `ratspeakd --adopt`. Adoption verifies free space and writes a backup copy under `.ratspeak/backups/before-2/` (kept for seven days) before updating in one transaction. Opening a profile with a newer schema fails closed with `newer_schema` in `.ratspeak-host.failure`.
 
 ## 5. Cargo feature gates (`ratspeak-host`)
 

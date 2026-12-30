@@ -13,7 +13,7 @@ Pin a tagged release of `rsReticulum` (MSRV **Rust 1.89+**, C compiler required 
 
 ```toml
 [dependencies]
-rns-runtime = { git = "https://github.com/ratspeak/rsReticulum.git", tag = "v1.6.0" }
+rns-runtime = { git = "https://github.com/ratspeak/rsReticulum.git", tag = "v1.6.2" }
 tokio = { version = "1", features = ["full"] }
 hex = "0.4"
 ```
@@ -169,7 +169,7 @@ Check availability before starting a runtime with `credentials.test().await`, mo
 
 ## 5. Explore the 13 CI-compiled examples
 
-Every example in [`crates/rns-runtime/examples/`](https://github.com/ratspeak/rsReticulum/tree/v1.6.0/crates/rns-runtime/examples) is compiled in CI:
+Every example in [`crates/rns-runtime/examples/`](https://github.com/ratspeak/rsReticulum/tree/v1.6.2/crates/rns-runtime/examples) is compiled in CI:
 
 | Example | What it demonstrates |
 |---|---|

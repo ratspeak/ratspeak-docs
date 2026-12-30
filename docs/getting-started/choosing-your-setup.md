@@ -5,7 +5,7 @@ description: Pick the right Ratspeak setup for desktop, Android, iPhone and iPad
 
 # Choosing your setup
 
-On computers, phones, and tablets, install **Ratspeak Core** (1.0.0) and **Ratspeak** (2.0.0) together as a pair. Ratspeak Core owns your database, identities, connections, backups, and hosting. Ratspeak is the messenger.
+On computers, phones, and tablets, install **Ratspeak Core** and **Ratspeak** together as a pair. Ratspeak Core owns your database, identities, connections, backups, and hosting. Ratspeak is the messenger.
 
 If you want a self-contained device with a built-in radio, run **Ratspeak Handheld** on supported hardware. For an always-on server without a window, run headless `ratspeakd` and `ratspeakctl`.
 
@@ -14,8 +14,8 @@ If you want a self-contained device with a built-in radio, run **Ratspeak Handhe
 | Platform | What to install | How it stays connected | Best for |
 |---|---|---|---|
 | **macOS, Windows, Linux** | Ratspeak Core + Ratspeak | Menu bar or system tray; starts at login by default | Daily messaging, hosting a server, channel hub, Offline Inbox, or Phone access |
-| **Android** | Ratspeak Core + Ratspeak (APKs) | Foreground service (`Ratspeak Core`) | Mobile messaging with internet, Wi-Fi, Bluetooth Peer, or USB/Bluetooth/Wi-Fi RNode |
-| **iPhone and iPad** | Ratspeak Core + Ratspeak (App Store) | System VPN setting (`NEPacketTunnelProvider`) | Mobile messaging with internet, Wi-Fi, Bluetooth Peer, or Bluetooth/Wi-Fi RNode |
+| **Android** | Ratspeak Core + Ratspeak (Google Play or APKs) | Foreground service (`Ratspeak Core`) | Mobile messaging with internet, Wi-Fi, Bluetooth Peer, or USB/Bluetooth/Wi-Fi RNode |
+| **iPhone and iPad** | Ratspeak Core + Ratspeak (TestFlight) | System VPN setting (`NEPacketTunnelProvider`) | Mobile messaging with internet, Wi-Fi, Bluetooth Peer, or Bluetooth/Wi-Fi RNode |
 | **Servers (headless)** | `ratspeakd` and `ratspeakctl` (or `rnsd-rs` / `lxmd-rs`) | Background service with no window | Always-on network hosts, relays, and infrastructure |
 | **Handhelds** | Ratspeak Handheld firmware | Built-in LoRa radio (varies by board) | Self-contained off-grid messaging, or acting as an RNode for another device |
 
@@ -37,8 +37,8 @@ A server connects you to the Reticulum destinations it can reach; it does not ma
 
 Install both **Ratspeak Core** and **Ratspeak** on your phone or tablet:
 
-- **Android (9+ / API 28):** Install both APKs from [ratspeak.org/download.html#mobile](https://ratspeak.org/download.html#mobile) or each app's GitHub releases. Both APKs must be signed with the same key, which is true for official releases. Ratspeak Core supports USB-OTG, Bluetooth, and Wi-Fi RNode radios where your device and radio support them. See [Android](../ratspeak-core/android.md).
-- **iPhone and iPad:** Install **Ratspeak Core** and **Ratspeak** from the App Store. Ratspeak Core requires iOS 17.0 or later and Ratspeak requires iOS 15.0 or later, so running the pair requires iOS 17.0 or later. iPhone and iPad do not support general USB serial radios; connect an RNode over Bluetooth or a Wi-Fi TCP bridge. See [iPhone and iPad](../ratspeak-core/iphone-and-ipad.md).
+- **Android (9+ / API 28):** Install both from Google Play or as APKs, linked from [ratspeak.org/download.html#mobile](https://ratspeak.org/download.html#mobile). Use the same source for both. Ratspeak Core supports USB-OTG, Bluetooth, and Wi-Fi RNode radios where your device and radio support them. See [Android](../ratspeak-core/android.md).
+- **iPhone and iPad:** Install **Ratspeak Core** and **Ratspeak** from TestFlight, linked from [ratspeak.org/download.html#mobile](https://ratspeak.org/download.html#mobile). Ratspeak Core requires iOS 17.0 or later and Ratspeak requires iOS 15.0 or later, so running the pair requires iOS 17.0 or later. iPhone and iPad do not support general USB serial radios; connect an RNode over Bluetooth or a Wi-Fi TCP bridge. See [iPhone and iPad](../ratspeak-core/iphone-and-ipad.md).
 
 Bluetooth Peer connects compatible nearby devices without a radio or Wi-Fi router. Capabilities vary by platform: on Windows, Bluetooth Peer cannot advertise yet, and on Linux it requires BlueZ with GATT server and LE advertising support. Check [Bluetooth interfaces](../networking/bluetooth-interfaces.md) before relying on it.
 

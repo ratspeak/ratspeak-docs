@@ -34,7 +34,7 @@ If Ratspeak shows `Ratspeak Core isn't running` or `Ratspeak Core is off` (`Mess
 - Open the **Ratspeak Core** app.
 - On headless machines, start `ratspeakd` (see [Headless setup](../ratspeak-core/headless.md)).
 
-To read saved messages while Ratspeak Core stays off, select **Continue anyway**. This is available only when the active identity has no PIN or hardware key lock, the database schema is compatible, and the Ratspeak Core agreement is accepted. Identities protected by a PIN or hardware key stay locked until Ratspeak Core is on. While Ratspeak Core is off, new messages wait with the status `Waiting for Ratspeak Core`, Channels shows `Turn on Ratspeak Core to chat in channels.`, and Calls shows **Turn on Ratspeak Core to call**.
+To read saved messages while Ratspeak Core stays off, select **Continue anyway**. It isn't offered for hardware-key identities, or before Ratspeak Core has been set up. While Ratspeak Core is off, new messages wait with the status `Waiting for Ratspeak Core`, Channels shows `Turn on Ratspeak Core to chat in channels.`, and Calls shows **Turn on Ratspeak Core to call**.
 
 ### Ratspeak says it needs Ratspeak Core
 If you see `Ratspeak needs Ratspeak Core`, `Ratspeak now uses Ratspeak Core`, `Get Ratspeak Core to start`, `Get Ratspeak Core first`, `Finish setting up Ratspeak Core`, `Open Ratspeak Core to finish setting it up`, or `Ratspeak Core was deleted`:
@@ -174,7 +174,10 @@ Confirm both sides granted microphone permission, check OS default input/output 
 
 ## Identity and database \{#identity-and-database}
 ### I lost my identity
-Restore it in **Ratspeak Core** via **Restore an identity** (setup) or **Identity → Import or restore** using your 12-word recovery phrase, `.rsi` backup, or raw Reticulum key. Entering the wrong PIN 10 times wipes the encrypted identity; restore it from a backup or recovery phrase. Without a backup or phrase, a lost private key cannot be recovered. See [Identity and backups](../ratspeak-core/identity.md).
+Restore it in **Ratspeak Core** via **Restore an identity** (setup) or **Identity → Import or restore** using your 12-word recovery phrase, `.rsi` backup, or raw Reticulum key. Without one of these, a lost identity cannot be recovered. See [Identity and backups](../ratspeak-core/identity.md).
+
+### I forgot my passcode, or it says "Your data is locked"
+Choose **Forgot passcode?** or **Enter recovery phrase**, and use the recovery phrase or backup of any identity on that device. Your messages and contacts are kept. **Start over** deletes them, so use it only if you have neither.
 
 ### "Ratspeak 1.1 is still open" \{#ratspeak-is-already-open}
 Ratspeak 1.x and Ratspeak Core can't use your profile (`org.ratspeak.desktop`) at the same time. Quit Ratspeak 1.1 (on macOS, select **Quit Ratspeak 1.1**), and Ratspeak Core picks up your data by itself.
@@ -209,7 +212,7 @@ File bug reports in the matching repository:
 - **Ratspeak (messenger bugs):** [github.com/ratspeak/Ratspeak/issues](https://github.com/ratspeak/Ratspeak/issues)
 - **Ratspeak Core (network, connection, hosting, or `ratspeakd` bugs):** [github.com/ratspeak/ratspeak-core/issues](https://github.com/ratspeak/ratspeak-core/issues)
 
-Include both app versions (**Ratspeak Core** and **Ratspeak**), OS, device or radio model, connection type, and exact error. **Never include recovery phrases, private keys, PINs, or shared-instance control keys.**
+Include both app versions (**Ratspeak Core** and **Ratspeak**), OS, device or radio model, connection type, and exact error. **Never include recovery phrases, private keys, passcodes, or shared-instance control keys.**
 
 On desktop, turn on **Ratspeak Core → Settings → Developer → Diagnostic log** and select **View** to inspect recent logs (message text and keys are omitted). You can also enable diagnostic logs for one session from a terminal:
 

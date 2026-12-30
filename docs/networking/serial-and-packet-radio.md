@@ -5,7 +5,7 @@ description: Configure SerialInterface, KISSInterface, AX25KISSInterface, HDLC f
 
 # Serial and packet radio
 
-Serial interfaces carry Reticulum over a cable or a compatible modem/TNC. Match the framing and serial settings to both endpoints. These configuration details target **standalone rsReticulum 1.6.0**; [Ratspeak Core](../ratspeak-core/network.md) **1.0.0** exposes a smaller set of radio setup controls, described below.
+Serial interfaces carry Reticulum over a cable or a compatible modem/TNC. Match the framing and serial settings to both endpoints. These configuration details target **standalone rsReticulum 1.6.2**; [Ratspeak Core](../ratspeak-core/network.md) exposes a smaller set of radio setup controls, described below.
 
 ## Why serial interfaces matter
 

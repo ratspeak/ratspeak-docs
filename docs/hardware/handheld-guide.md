@@ -171,7 +171,7 @@ Manual **Announce** remains available when automatic announcements are off.
 Announces, path requests, and links carry the [stamps](../concepts/stamps-ingress-and-blackholes.md#how-stamps-work)
 that Reticulum 1.6.2 networks ask for. The device makes its announce stamp once
 and keeps it. Installing or updating with the
-[web flasher](https://ratspeak.org/download.html) makes it in your browser,
+[web flasher](https://ratspeak.org/flash.html#handhelds) makes it in your browser,
 usually in a few seconds, so the first announce goes out right away; your private
 key stays on the device. Installed another way, such as with esptool or
 Launcher, the device makes the stamp itself and holds its first announce until

@@ -5,7 +5,7 @@ description: How Reticulum 1.6.2 and LXMF 1.3.2 resist floods and spam using pro
 
 # Stamps, ingress control, and blackholes
 
-Open Reticulum meshes have no central account authority or global gatekeeper. Instead, Reticulum (`1.6.2` / `rsReticulum 1.6.0`) and LXMF (`1.3.2` / `rsLXMF 1.6.0`) layer independent, local defenses so every operator can resist traffic floods and spam without sacrificing decentralization.
+Open Reticulum meshes have no central account authority or global gatekeeper. Instead, Reticulum (`1.6.2` / `rsReticulum 1.6.2`) and LXMF (`1.3.2` / `rsLXMF 1.6.2`) layer independent, local defenses so every operator can resist traffic floods and spam without sacrificing decentralization.
 
 ## How stamps work \{#how-stamps-work}
 
@@ -61,7 +61,7 @@ Network stamps protect transport routers against mass announce floods, path-requ
 | **Path requests (PR)** | `15.8` | `15.8` | Raises cost of path-request amplification storms |
 | **Link requests (LR)** | `12.5` | *(per destination)* | Protects link responders from handshake floods (`lr_cost`, max `40`) |
 
-Reticulum `1.6.2` (`rsReticulum 1.6.0`) stamps announces and path requests, always stamps link requests, and enforces all three by default: traffic without a stamp that meets its cost is dropped. Announces wait until their stamp is ready. As in Python, the `[stamps]` switches only turn these behaviors on; see [`[stamps]`](../reference/configuration-reference.md#stamps).
+Reticulum `1.6.2` (`rsReticulum 1.6.2`) stamps announces and path requests, always stamps link requests, and enforces all three by default: traffic without a stamp that meets its cost is dropped. Announces wait until their stamp is ready. As in Python, the `[stamps]` switches only turn these behaviors on; see [`[stamps]`](../reference/configuration-reference.md#stamps).
 
 ### LXMF 1.3.2 message & propagation stamps + tickets
 

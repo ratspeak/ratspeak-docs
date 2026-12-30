@@ -1,7 +1,7 @@
 ---
 title: Flash Reticulum LoRa Handheld & RNode Firmware
 sidebar_label: Flashing & backups
-description: Flash Ratspeak Handheld v2.4.0 or RNode firmware via browser, esptool, bmorcelli's Launcher, or source, and back up/restore flash safely.
+description: Install Ratspeak Handheld or RNode firmware from your browser, esptool, bmorcelli's Launcher, or source, and back up and restore a handheld.
 ---
 
 import Tabs from '@theme/Tabs';
@@ -9,22 +9,22 @@ import TabItem from '@theme/TabItem';
 
 # Flashing firmware and backups
 
-Install **Ratspeak Handheld v2.4.0 beta** on [T-Deck Plus](t-deck-plus.md), [T-Pager](t-pager.md) (SX1262), [Cardputer Adv](cardputer-adv.md) (requires Cap LoRa-1262), or [ThinkNode M9](thinknode-m9.md), or flash upstream RNode firmware onto a dedicated LoRa board.
+Install **Ratspeak Handheld** on a [T-Deck Plus](t-deck-plus.md), [T-Pager](t-pager.md) (SX1262), [Cardputer Adv](cardputer-adv.md) (with the Cap LoRa-1262), or [ThinkNode M9](thinknode-m9.md), or RNode firmware on a LoRa board.
 
-:::danger[Attach an antenna before transmitting]
-Attach a suitable LoRa antenna before powering the radio. Transmitting without an antenna can permanently damage the RF stage.
+:::danger[Attach an antenna first]
+Transmitting without a LoRa antenna can permanently damage the radio.
 :::
 
 ## Before flashing \{#before-flashing}
-**Back up an existing handheld first.** Compatible web flasher updates preserve identity, messages, and settings; if an installation cannot be updated safely, the flasher prompts for **Erase and install** or **Cancel**.
+If the handheld already has messages or an identity you want to keep, [back it up](#back-up-an-existing-handheld).
 
-| Package | Download page label | Included modes | Available devices |
-|---|---|---|---|
-| **Full** | Messenger and radio | Standalone + RNode + mode launcher | T-Deck Plus, T-Pager, Cardputer Adv |
-| **Standalone** | Messenger only | On-device LXMF messenger (LoRa/Wi-Fi) | All four (T-Deck, T-Pager, Cardputer, M9) |
-| **RNode** | Radio for your phone or computer | USB/BLE RNode for a host app | T-Deck Plus, T-Pager, Cardputer Adv |
+| Firmware | What it does | File |
+|---|---|---|
+| **Messenger & radio** (Full) | Both of the below. Pick one each time the device starts. | `*-full.bin` |
+| **Messenger only** (Standalone) | Send and read messages on the device itself. | `*-standalone.bin` |
+| **Radio for phone or computer** (RNode) | LoRa radio for Ratspeak or another Reticulum app, over USB or Bluetooth. | `*-rnode.bin` |
 
-Complete `.bin` filenames: `tdeck-full.bin`, `pager-standalone.bin`, `cardputer-rnode.bin`, `m9-standalone.bin` (from [v2.4.0 releases](https://github.com/ratspeak/ratspeak-handheld/releases/tag/v2.4.0)).
+ThinkNode M9 has **Messenger only**. File names start with `tdeck-`, `pager-`, `cardputer-`, or `m9-`, and are on the [v2.4.0 release page](https://github.com/ratspeak/ratspeak-handheld/releases/tag/v2.4.0).
 
 ## Choose an installation method
 
@@ -32,27 +32,26 @@ Complete `.bin` filenames: `tdeck-full.bin`, `pager-standalone.bin`, `cardputer-
 <TabItem value="web" label="Web flasher (recommended)" default>
 
 ### Web flasher \{#web-flasher}
-Use **Chrome or Edge** on desktop with a USB data cable.
+You need Chrome or Edge on a computer, and a USB data cable.
 
-1. Open [ratspeak.org/download.html](https://ratspeak.org/download.html), select your device, choose its package under **Firmware**, and click **Flash in browser**.
-2. Confirm the version and package (M9 supports Standalone only).
-3. Connect USB and click **Select USB device** (enter [download mode](#recovery-download-mode) if it does not connect).
-4. Click **Install Ratspeak** and keep the tab open until verification completes.
+1. Open the [web flasher](https://ratspeak.org/flash.html#handhelds), then pick your device and firmware.
+2. Plug in the device, click **Connect**, and choose its port. If it isn't listed, use [download mode](#recovery-download-mode).
+3. Click **Flash**. Leave the cable in and the tab open until it finishes.
 
-After installing, the flasher restarts the device and shows **Finding stamps…** while your browser makes the device's announce stamp, usually in a few seconds; some computers take up to a minute. Your private key stays on the device. If the board comes back on a new port, choose **Finish stamps** and pick it again. A device installed another way makes its stamp itself, which takes several minutes; see [stamps](handheld-guide.md#network-and-radio-settings).
+**Updates keep your identity, messages, and settings.** Changing to a different firmware option erases them. The flasher always asks before erasing, and nothing is written if you cancel.
 
-To flash a local `.bin`, open the [advanced flasher](https://ratspeak.org/flash.html) **Upload** tab and click **Install firmware**.
+At the end, the flasher restarts the device and makes its [stamps](handheld-guide.md#network-and-radio-settings), usually in a few seconds. If it shows **Finish stamps**, click it and choose the port again.
 
-**Illustrated browser tutorials (with screenshots):**
-- [Flash Ratspeak Handheld on T-Deck Plus](/tutorials/webinstaller-flashing/lilygo-tdeck)
-- [Flash upstream RNode on Heltec LoRa32](/tutorials/webinstaller-flashing/heltec-lora32)
+To install a `.bin` you downloaded or built, use the **Custom** tab.
+
+**With screenshots:** [T-Deck Plus](/tutorials/webinstaller-flashing/lilygo-tdeck) · [RNode on Heltec LoRa32](/tutorials/webinstaller-flashing/heltec-lora32)
 
 </TabItem>
 <TabItem value="esptool" label="esptool (CLI)">
 
 ### esptool \{#esptool}
 :::danger[Factory installation erases internal data]
-Running `erase-flash` wipes all internal data, including identity, messages, and settings. [Back up first](#back-up-an-existing-handheld). Use the web flasher to preserve compatible installations.
+`erase-flash` wipes your identity, messages, and settings. [Back up first](#back-up-an-existing-handheld), or update with the web flasher to keep them.
 :::
 
 Install `esptool` in a virtual environment (Linux/macOS; on Windows use `py -m venv` and `handheld-tools\Scripts\python.exe`):
@@ -63,7 +62,7 @@ python3 -m venv handheld-tools
 python3 -m pip install esptool==5.2.0
 ```
 
-Put the device into [download mode](#recovery-download-mode), close any browser flasher or serial monitor, replace `PORT` and `IMAGE.bin` (never use `-standalone-launcher.bin` here), and flash:
+Put the device in [download mode](#recovery-download-mode) and close anything else using its port. Replace `PORT` and `IMAGE.bin`, then flash. Don't use a `-standalone-launcher.bin` file here.
 
 ```bash
 python3 -m esptool --chip esp32s3 --port PORT --baud 115200 erase-flash
@@ -135,10 +134,12 @@ Restore the matching SD card copy before rebooting. Never restore a full backup 
 | **Cardputer Adv** | Side power OFF, hold **G0** while plugging in USB, release **G0**. |
 | **ThinkNode M9** | Leave power switch **ON** and connect USB; `esptool` enters download mode automatically (`--baud 115200`). |
 
-The screen stays black in download mode; entering download mode does not erase data.
+The screen stays black in download mode. Nothing is erased by entering it.
 
 ## After installation \{#verifying-the-flash-worked}
-A Full install boots the mode launcher; single-mode builds start directly. Set your display name, timezone, and radio settings, then send a test message to a peer. If startup fails, capture a 115200-baud serial log and see [Handheld recovery](handheld-guide.md#restart-erase-and-recovery).
+**Messenger & radio** starts with a menu to pick the mode; the others start directly. Set your name, timezone, and radio settings, then send a test message. If the device doesn't start, see [Handheld recovery](handheld-guide.md#restart-erase-and-recovery).
 
-## Dedicated RNode boards (`rnodeconf-rs` / `rnodeconf`) \{#rnode-rnodeconf}
-For standalone RNode boards (Heltec LoRa32, T-Beam, RAK4631, etc.), use `rnodeconf-rs -a` (from [rsReticulum](../developers/rsreticulum.md)) or Python `rnodeconf --autoinstall`. Follow the [Heltec `rnodeconf` tutorial](/tutorials/flashing-from-source/heltec-lora32) for step-by-step instructions.
+## RNode boards \{#rnode-rnodeconf}
+For boards such as Heltec LoRa32, T-Beam, and RAK4631, use the **RNode** tab of the [web flasher](https://ratspeak.org/flash.html#rnode) ([walkthrough](/tutorials/webinstaller-flashing/heltec-lora32)).
+
+From a terminal, use `rnodeconf-rs -a` from [rsReticulum](../developers/rsreticulum.md), or Python's `rnodeconf --autoinstall` ([walkthrough](/tutorials/flashing-from-source/heltec-lora32)).
