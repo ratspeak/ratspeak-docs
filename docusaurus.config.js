@@ -8,7 +8,7 @@ import {socialLinksHtml} from './src/components/socialLinks.js';
 const siteUrl = 'https://docs.ratspeak.org';
 const siteDescription =
   'Guides for using Ratspeak, Ratspeak Core, Reticulum, LoRa, hardware devices, deployment, and private mesh networking.';
-const docsImage = 'https://ratspeak.org/assets/seo/og-docs.png';
+const docsImage = 'https://ratspeak.org/assets/seo/og-docs.png?v=ab7b1795';
 const site = 'https://ratspeak.org';
 const ext = '<span aria-hidden="true">&nbsp;↗</span>';
 const mark = readFileSync('static/img/ratspeak-mark-band.svg', 'utf8').trim()
