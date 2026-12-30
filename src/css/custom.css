@@ -338,24 +338,24 @@ a {
   height: auto;
   min-height: var(--ifm-navbar-height);
   padding: 0;
-  background: transparent;
+  /* iOS Safari colors the strip behind the clock from this, so it stays on the element itself */
+  background: var(--header-bg);
   border-bottom: 1px solid var(--hm-h-line);
   box-shadow: none;
   color: var(--text);
 }
-/* Frosted glass lives on ::before so position:fixed .navbar-sidebar is NEVER clipped */
+/* The blur lives on ::before so position:fixed .navbar-sidebar is NEVER clipped */
 .navbar::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: var(--header-bg);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .navbar::before {
+  .navbar {
     background: var(--bg-page);
   }
 }
@@ -661,8 +661,10 @@ html[data-rs-section='search'] .navbar__inner .rs-nav a[data-section='docs']::af
 
 /* Exact 81px two-row sticky header on phones (<= 679px) */
 @media (max-width: 679px) {
-  .navbar::before {
+  .navbar {
     background: var(--header-bg-mobile);
+  }
+  .navbar::before {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
