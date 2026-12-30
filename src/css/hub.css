@@ -689,14 +689,17 @@
     letter-spacing: -.022em;
   }
 
-  /* Compact 2x2 role launchpad (fits above the fold, zero tall box fatigue) */
+  /* Compact role rows: icon, title, and arrow on one line */
   .hub-roles {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
 
   .hub-role {
-    padding: 14px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: 12px;
+    align-items: center;
+    padding: 12px 14px;
     border-radius: 14px;
     box-shadow: none;
   }
@@ -707,18 +710,12 @@
   }
 
   .hub-role-top {
-    margin-bottom: 10px;
+    display: contents;
   }
 
   .hub-role-ic {
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
-  }
-
-  .hub-role-ic svg {
-    width: 15px;
-    height: 15px;
+    grid-column: 1;
+    grid-row: 1 / span 2;
   }
 
   .hub-role-desc,
@@ -728,6 +725,8 @@
 
   .hub-role-mob-arrow {
     display: inline-flex;
+    grid-column: 3;
+    grid-row: 1 / span 2;
     color: var(--muted);
   }
 
@@ -737,13 +736,15 @@
   }
 
   .hub-role-title {
+    grid-column: 2;
     font-size: 15px;
     line-height: 1.25;
   }
 
   .hub-role-short {
+    grid-column: 2;
     display: block;
-    margin-top: 4px;
+    margin-top: 2px;
     font-size: 12.5px;
     line-height: 1.35;
     color: var(--muted);
@@ -873,6 +874,12 @@
   .hub-help-card > span:last-child {
     font-size: 13px;
     line-height: 1.42;
+  }
+}
+
+@media (max-width: 519px) {
+  .hub-roles {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
