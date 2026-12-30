@@ -1,12 +1,21 @@
-// Carries an explicit light/dark preference across docs.ratspeak.org <-> ratspeak.org
+// Carries a light, dark, or follow-the-device choice across docs.ratspeak.org <-> ratspeak.org
 // via a one-shot ?theme= query param (stripped on arrival) with zero cookies.
 
 import ExecutionEnvironment from '@docusaurus/ExecutionEnvironment';
 import SiteStorage from '@generated/site-storage';
 
-if (ExecutionEnvironment.canUseDOM) {
-  const storageKey = `theme${SiteStorage.namespace}`;
+const storageKey = `theme${SiteStorage.namespace}`;
+const autoKey = `${storageKey}-auto`;
 
+// Remembers that the button was used to go back to the device's theme, so ratspeak.org does too.
+export function followDevice(auto) {
+  try {
+    if (auto) window.localStorage.setItem(autoKey, '1');
+    else window.localStorage.removeItem(autoKey);
+  } catch {}
+}
+
+if (ExecutionEnvironment.canUseDOM) {
   document.addEventListener('click', (event) => {
     if (event.defaultPrevented || event.button !== 0) return;
     const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
@@ -29,14 +38,9 @@ if (ExecutionEnvironment.canUseDOM) {
     }
     let saved = null;
     try {
-      saved = window.localStorage.getItem(storageKey);
+      saved = window.localStorage.getItem(storageKey) ?? (window.localStorage.getItem(autoKey) ? 'auto' : null);
     } catch {}
-    if (saved !== 'light' && saved !== 'dark') return;
-    if (saved === 'dark') {
-      try {
-        window.localStorage.removeItem(storageKey);
-      } catch {}
-    }
+    if (saved !== 'light' && saved !== 'dark' && saved !== 'auto') return;
     url.searchParams.set('theme', saved);
     const original = link.getAttribute('href');
     link.href = url.href;

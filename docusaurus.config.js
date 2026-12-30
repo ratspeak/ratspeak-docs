@@ -281,7 +281,7 @@ const config = {
             headTags: [
               {
                 tagName: 'script',
-                innerHTML: `(()=>{try{const k=${JSON.stringify(key)},u=new URL(location.href),q=u.searchParams.get('theme');let t;if(q==='light'||q==='dark'){t=q;try{if(q==='light')localStorage.setItem(k,'light');else localStorage.removeItem(k)}catch(e){}u.searchParams.delete('theme');history.replaceState(null,'',u.pathname+u.search+u.hash)}else{try{t=localStorage.getItem(k)}catch(e){}}const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#fbfcff':'#111b2e')}catch(e){}})()`,
+                innerHTML: `(()=>{try{const k=${JSON.stringify(key)},u=new URL(location.href),q=u.searchParams.get('theme');let t;if(q==='light'||q==='dark'||q==='auto'){t=q;try{if(q==='auto'){localStorage.removeItem(k);localStorage.setItem(k+'-auto','1')}else{localStorage.setItem(k,q);localStorage.removeItem(k+'-auto')}}catch(e){}u.searchParams.delete('theme');history.replaceState(null,'',u.pathname+u.search+u.hash)}else{try{t=localStorage.getItem(k)}catch(e){}}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#fbfcff':'#111b2e')}catch(e){}})()`,
               },
             ],
           };
@@ -354,7 +354,7 @@ const config = {
       colorMode: {
         defaultMode: 'dark',
         disableSwitch: false,
-        respectPrefersColorScheme: false,
+        respectPrefersColorScheme: true,
       },
       mermaid: {
         theme: {
